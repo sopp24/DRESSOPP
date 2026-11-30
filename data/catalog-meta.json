@@ -2,17 +2,18 @@
   "schemaVersion": 3,
   "provider": "Pages produits publiques autorisées (Schema.org / Open Graph)",
   "status": "partial",
-  "syncedAt": "2026-11-29T16:19:48.617Z",
-  "productCount": 490,
-  "liveProductCount": 153,
-  "publicProductCount": 153,
+  "syncedAt": "2026-11-30T20:19:09.301Z",
+  "productCount": 498,
+  "liveProductCount": 142,
+  "publicProductCount": 142,
   "curatedProductCount": 16,
-  "staleProductCount": 321,
+  "staleProductCount": 340,
   "sourceCount": 23,
   "attemptedSourceCount": 255,
   "scannedSourceCount": 36,
-  "pagesChecked": 369,
+  "pagesChecked": 353,
   "sources": [
+    "Armor Lux",
     "Asket",
     "Asphalte",
     "Beige Habilleur",
@@ -20,14 +21,14 @@
     "Carhartt WIP",
     "Courir",
     "Drôle de Monsieur",
+    "Edwin",
     "Jules",
     "L'Exception",
-    "LEMAIRE",
     "Lothaire",
+    "Montlimart",
     "Patta",
     "Slam Jam",
-    "VEJA",
-    "Valentino"
+    "VEJA"
   ],
   "sourceResults": [
     {
@@ -92,7 +93,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-25T18:01:35.597Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "BZB",
@@ -104,11 +105,11 @@
     },
     {
       "name": "Levi's",
-      "status": "no-structured-products",
+      "status": "unavailable",
       "products": 0,
-      "pages": 20,
+      "pages": 0,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-25T18:01:35.597Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Jack & Jones",
@@ -116,7 +117,7 @@
       "products": 0,
       "pages": 1,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-24T18:56:28.152Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Celio",
@@ -124,7 +125,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-24T18:56:28.152Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "COS",
@@ -132,7 +133,7 @@
       "products": 0,
       "pages": 1,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-24T18:56:28.152Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Carhartt WIP",
@@ -140,7 +141,7 @@
       "products": 8,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-11-25T18:01:35.597Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Weekday",
@@ -148,7 +149,7 @@
       "products": 0,
       "pages": 0,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-25T18:01:35.597Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Jules",
@@ -156,7 +157,7 @@
       "products": 18,
       "pages": 21,
       "reason": "",
-      "checkedAt": "2026-11-24T18:56:28.152Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "New Balance",
@@ -196,7 +197,7 @@
       "products": 0,
       "pages": 0,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-24T18:56:28.152Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "ASICS",
@@ -260,7 +261,7 @@
       "products": 0,
       "pages": 3,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-20T16:13:05.905Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Lacoste",
@@ -332,7 +333,7 @@
       "products": 0,
       "pages": 0,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-20T16:13:05.905Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "C&A",
@@ -396,7 +397,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-24T18:56:28.152Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "END.",
@@ -668,7 +669,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-20T16:13:05.905Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Barbour",
@@ -676,7 +677,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-20T16:13:05.905Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Maison Kitsuné",
@@ -684,7 +685,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Paul Smith",
@@ -692,15 +693,15 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Sandro",
       "status": "no-structured-products",
       "products": 0,
-      "pages": 20,
+      "pages": 21,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "A.P.C.",
@@ -708,7 +709,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Our Legacy",
@@ -716,7 +717,7 @@
       "products": 0,
       "pages": 18,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Acne Studios",
@@ -724,7 +725,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Norse Projects",
@@ -732,7 +733,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Stone Island",
@@ -756,7 +757,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Folk",
@@ -764,7 +765,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Percival",
@@ -772,7 +773,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "G-Star RAW",
@@ -780,7 +781,7 @@
       "products": 0,
       "pages": 3,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Wrangler",
@@ -788,7 +789,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Lee",
@@ -796,7 +797,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Dickies",
@@ -804,7 +805,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Nudie Jeans",
@@ -812,7 +813,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Diesel",
@@ -820,7 +821,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Filson",
@@ -916,7 +917,7 @@
       "products": 6,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-11-21T15:26:36.643Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Canada Goose",
@@ -1660,7 +1661,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-20T16:13:05.905Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Armor Lux",
@@ -1668,7 +1669,7 @@
       "products": 18,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-11-20T16:13:05.905Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Montlimart",
@@ -1676,7 +1677,7 @@
       "products": 1,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-11-20T16:13:05.905Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Hast",
@@ -1812,7 +1813,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-24T18:56:28.152Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "Asphalte",
@@ -1820,7 +1821,7 @@
       "products": 3,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-11-24T18:56:28.152Z"
+      "checkedAt": "2026-11-30T20:19:09.301Z"
     },
     {
       "name": "LEMAIRE",
@@ -2079,8 +2080,8 @@
     "Les prix et stocks sont datés ; vérification finale sur la boutique avant achat.",
     "Les notes produit ne sont jamais présentées comme une note de fiabilité du marchand."
   ],
-  "priorityCursor": 15,
-  "regularCursor": 42,
+  "priorityCursor": 27,
+  "regularCursor": 66,
   "directoryCount": 255,
   "nextBatchSize": 36,
   "pageSize": 120,
