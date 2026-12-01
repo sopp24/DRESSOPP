@@ -312,3 +312,10 @@ Les secrets du Worker doivent être configurés séparément sur Cloudflare. Le 
 - [Déploiement](./docs/DEPLOYMENT.md)
 
 Les compteurs et dates de ce README sont issus des fichiers JSON publiés au 27 novembre 2026. Pour les chiffres les plus récents, les sources de vérité sont `data/catalog-manifest.json`, `data/catalog-meta.json`, `data/merchant-directory.json` et `data/pinterest-pins.json`. Certains guides techniques peuvent conserver des exemples ou compteurs historiques ; les données JSON publiées font foi pour l'état courant.
+
+## Verrouillage d’accès
+
+DRESSOPP est conçu pour être ouvert depuis [SOPP Agents](https://sopp24.github.io/SOPP-agents/), qui se déverrouille par un code d’accès puis par Face ID / Touch ID, et ouvre l’application avec un jeton signé dans le fragment d’URL (`#sopp-access=…`). Ouverte directement, l’application affiche un écran de verrouillage (module `sopp-gate.js`, chargé en premier dans `index.html` et `privacy.html`). Le fragment est retiré de l’adresse avant le démarrage de l’application.
+
+- En développement, `localhost`, `127.0.0.1` et `file:` contournent le verrou ; `?soppgate=force` force son activation.
+- Un dépôt statique public ne peut pas réellement cacher son code : une vraie protection nécessite un dépôt privé derrière un serveur authentifié (voir `SECURITY.md` de SOPP Agents).
