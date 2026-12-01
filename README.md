@@ -211,7 +211,7 @@ Le dépôt étant public et les workflows utilisant `ubuntu-latest`, les runners
 
 ## Verrouillage d’accès
 
-DRESSOPP est conçu pour être ouvert depuis [SOPP Agents](https://sopp24.github.io/SOPP-agents/), qui se déverrouille par Face ID / Touch ID puis ouvre l’application avec un jeton dans le fragment d’URL (`#sopp-access=…`). Ouverte directement, l’application affiche un écran de verrouillage.
+DRESSOPP est conçu pour être ouvert depuis [SOPP Agents](https://sopp24.github.io/SOPP-agents/), qui se déverrouille par Face ID / Touch ID puis ouvre l’application avec un jeton signé dans le fragment d’URL (`#sopp-access=…`). Ouverte directement, l’application affiche un écran de verrouillage.
 
 - Le module `sopp-gate.js` est chargé en premier script de `index.html` et de `privacy.html`, qui portent aussi `noindex, nofollow`. Il retire le fragment de l’adresse avant le démarrage de l’application.
 - En développement local (`localhost`, `127.0.0.1`, `file:`), le verrou est ignoré ; `?soppgate=force` le force pour le tester.
