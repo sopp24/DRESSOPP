@@ -8,6 +8,9 @@ const outfits = readFileSync(new URL("../modules/outfits.js", import.meta.url), 
 const visionWorker = readFileSync(new URL("../workers/dressopp-agent/src/index.js", import.meta.url), "utf8");
 const pinterestSync = readFileSync(new URL("../scripts/sync-pinterest.mjs", import.meta.url), "utf8");
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+const board = readFileSync(new URL("../board.html", import.meta.url), "utf8");
+const workflow = readFileSync(new URL("../.github/workflows/deploy-pages.yml", import.meta.url), "utf8");
+const boardPdfScript = readFileSync(new URL("../scripts/generate-board-pdf.mjs", import.meta.url), "utf8");
 const index = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const sw = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
 const visualQA = readFileSync(new URL("../scripts/visual-qa.mjs", import.meta.url), "utf8");
@@ -78,7 +81,7 @@ test("all local files referenced by the application shell exist", function() {
 });
 
 test("the PWA refreshes its cache and preloads the app icons and first catalogue page", function() {
-  assert.ok(sw.includes('dressopp-static-v23'));
+  assert.ok(sw.includes('dressopp-static-v26'));
   for (const path of [
     "./assets/logo-horizontal.png",
     "./assets/logo-square.png",
@@ -333,4 +336,252 @@ test("le verrou d'accès SOPP Agents est chargé en premier sur chaque page et p
 test("le service worker précache le module de diversification des cartes", function() {
   assert.ok(sw.includes('"./modules/diversify.js"'));
   assert.ok(existsSync(new URL("modules/diversify.js", root)));
+});
+
+test("les vues de démonstration du board n'écrivent jamais dans le stockage personnel", function() {
+  const persistStart = app.indexOf("function persist()");
+  const persistEnd = app.indexOf("function imageMarkup", persistStart);
+  const persistBody = app.slice(persistStart, persistEnd);
+  assert.ok(app.includes('const stored = showcaseView ? null : await loadState();'));
+  assert.ok(persistBody.indexOf("if (showcaseView)") >= 0);
+  assert.ok(persistBody.indexOf("if (showcaseView)") < persistBody.indexOf("saveState(state)"));
+  assert.ok(persistBody.includes("persisted:false"));
+  assert.ok(app.includes("if (showcaseView || !state || !state.settings.communitySharing) return;"));
+  assert.ok(app.includes("if (!showcaseView && state.settings.aiAgentConsent && remoteConfigured)"));
+  assert.ok(app.includes('communityConfig = { enabled:false, apiKey:"", projectId:"" };'));
+  assert.ok(app.includes('aiAgentConfig = { enabled:false, endpoint:"" };'));
+
+});
+
+test("le libellé MODE DÉMO reste visible une seule fois au-dessus du board", function() {
+  assert.ok(css.includes("body.showcase-embed #save-status"));
+  assert.ok(board.includes('<strong>MODE DÉMO</strong>'));
+  assert.equal((board.match(/MODE DÉMO/g) || []).length, 1);
+  assert.ok(board.includes("10 articles et 6 inspirations fixes"));
+  assert.ok(board.includes(".board-toolbar,.demo-mode-banner{display:none!important}"));
+  const boardMarkup = board.slice(board.indexOf('<main class="board"'), board.indexOf("</main>"));
+  assert.ok(!/mode démo/i.test(boardMarkup));
+});
+
+
+test("la démonstration utilise une base fixe de dix articles et six inspirations", function() {
+  const demoCatalog = JSON.parse(readFileSync(new URL("../data/demo-catalog.json", import.meta.url), "utf8"));
+  const demoPins = JSON.parse(readFileSync(new URL("../data/demo-pinterest-pins.json", import.meta.url), "utf8"));
+  assert.equal(demoCatalog.products.length, 10);
+  assert.equal(new Set(demoCatalog.products.map(product => product.id)).size, 10);
+  assert.ok(demoCatalog.products.every(product => product.imageUrl && product.url && Number.isFinite(Number(product.price))));
+  assert.ok(demoCatalog.products.every(product => product.gender === "men" && product.catalogStatus === "active"));
+  assert.ok(new Set(demoCatalog.products.map(product => product.category)).size >= 9);
+  assert.equal(demoPins.pins.length, 6);
+  assert.equal(new Set(demoPins.pins.map(pin => String(pin.id))).size, 6);
+});
+
+test("les aperçus du board ne chargent que les fichiers démo et ne paginent jamais le catalogue réel", function() {
+  const start = app.indexOf("async function boot()");
+  const end = app.indexOf("boot().catch", start);
+  const boot = app.slice(start, end);
+  const demoStart = boot.indexOf("if (showcaseView) {");
+  const demoEnd = boot.indexOf("} else {", demoStart);
+  const demoBranch = boot.slice(demoStart, demoEnd);
+  assert.ok(demoBranch.includes('fetch("./data/demo-catalog.json"'));
+  assert.ok(demoBranch.includes('fetch("./data/demo-pinterest-pins.json"'));
+  assert.ok(demoBranch.includes("catalogManifest = null;"));
+  assert.ok(!demoBranch.includes("refreshCatalogManifest("));
+  assert.ok(!demoBranch.includes("catalog-pages/"));
+  assert.ok(app.includes("state.products = state.products.slice(0, 10);"));
+  assert.ok(app.includes('state.settings.objective = "Tout";'));
+  assert.ok(app.includes('state.settings.season = "Toute saison";'));
+  assert.ok(!app.includes("showcase-demo-badge"));
+});
+
+
+test("le nombre d’enseignes affiché correspond au répertoire des marchands", function() {
+  const directory = JSON.parse(readFileSync(new URL("../data/merchant-directory.json", import.meta.url), "utf8")).entries;
+  assert.equal(directory.length, 255);
+  assert.ok(board.includes("<strong>" + directory.length + "</strong>"));
+  assert.ok(board.includes('aria-label="' + directory.length + ' enseignes représentées"'));
+  assert.ok(board.includes("ENSEIGNES<br>REPRÉSENTÉES"));
+});
+
+test("le board est allégé et ne présente plus de statistiques en pied de page", function() {
+  const boardMarkup = board.slice(board.indexOf('<main class="board"'), board.indexOf("</main>"));
+  assert.ok(!boardMarkup.includes('class="head-facts"'));
+  assert.ok(!boardMarkup.includes('class="board-foot"'));
+  assert.ok(!boardMarkup.includes('class="foot-stats"'));
+  assert.equal((boardMarkup.match(/class="proof-card"/g) || []).length, 3);
+});
+
+
+test("les trois écrans du board ouvrent les vues de démonstration normales", function() {
+  assert.ok(board.includes('src="./?showcase=discover&amp;boardExport=1"'));
+  assert.ok(board.includes('src="./?showcase=training&amp;boardExport=1"'));
+  assert.ok(board.includes('src="./?showcase=outfits&amp;boardExport=1"'));
+  assert.ok(!board.includes("demoProductId="));
+  assert.ok(app.includes('const showcaseView = ["discover", "training", "wardrobe", "outfits"]'));
+  assert.ok(app.includes('fetch("./data/demo-catalog.json"'));
+  assert.ok(app.includes('fetch("./data/demo-pinterest-pins.json"'));
+});
+
+test("le board reprend la composition du document A3 fourni", function() {
+  const markup = board.slice(board.indexOf('<main class="board"'), board.indexOf("</main>"));
+  assert.ok(markup.includes("Ton style.<br>Pas une<br>tendance."));
+  assert.ok(markup.includes(">Contexte</span>"));
+  assert.ok(markup.includes(">L’idée</span>"));
+  assert.ok(markup.includes("Moins chercher.<br>Mieux choisir."));
+  assert.ok(markup.includes("Le swipe sur ordinateur"));
+  assert.ok(markup.includes("Affiner ses goûts"));
+  assert.ok(markup.includes("Composer un look"));
+  assert.equal((markup.match(/<iframe /g) || []).length, 3);
+  assert.ok(markup.includes('class="copy-col"'));
+  assert.ok(markup.includes('class="screen-area"'));
+  assert.ok(markup.includes('class="phone-area"'));
+  assert.ok(markup.includes("La sélection s’affine"));
+  assert.ok(markup.includes("Les inspirations prennent vie"));
+  assert.ok(markup.includes("Les tenues se composent"));
+});
+
+
+test("la vue ordinateur et les vues mobiles gardent leurs largeurs propres", function() {
+  assert.ok(board.includes("width:1200px;height:1152px;transform:scale(var(--preview-scale,.48))"));
+  assert.ok(board.includes("width:390px;height:844px;transform:scale(var(--preview-scale,.58))"));
+  assert.ok(board.includes('const viewportWidth = desktopPreview ? 1200 : 390'));
+  assert.ok(board.includes('const viewportHeight = desktopPreview ? (landscapeMode ? 760 : 1152) : 844'));
+  assert.ok(board.includes("availableHeight / viewportHeight"));
+  assert.ok(board.includes("container.clientWidth"));
+  assert.ok(board.includes("new ResizeObserver(fit)"));
+  assert.ok(board.includes("@media (max-width:760px)"));
+  assert.ok(boardPdfScript.includes("async function verifyShowcaseViews"));
+  assert.ok(boardPdfScript.includes("async function verifyExportEmbedVisibility"));
+  assert.ok(boardPdfScript.includes('const expected = ["discover","training","outfits"]'));
+});
+
+
+test("les boutons PDF du header pointent vers les fichiers canoniques à la racine", function() {
+  assert.ok(board.includes('href="./DRESSOPP-Board-A3.pdf"'));
+  assert.ok(board.includes('href="./DRESSOPP-Board-Imprimeur-SRA3.pdf"'));
+  assert.ok(!board.includes('href="./board.pdf"'));
+  assert.ok(!board.includes('href="./board-print-a3.pdf"'));
+  assert.ok(board.includes('class="pdf-reader-button"'));
+  assert.ok(board.includes('class="pdf-crop-button"'));
+});
+
+
+test("le board web conserve le format de référence A3 paysage", function() {
+  assert.ok(board.includes("@page{size:A3 landscape;margin:0}"));
+  assert.ok(board.includes("flex:0 0 80%;height:80%"));
+  assert.ok(board.includes("grid-template-columns:18.2fr 36.5fr 41.7fr"));
+});
+
+test("les fenêtres des deux PDF agrandissent menus, textes et icônes uniquement dans les embeds exportables", function() {
+  assert.ok(app.includes('showcaseParams.get("boardExport") === "1"'));
+  assert.ok(app.includes('document.body.classList.add("showcase-embed--export")'));
+  assert.ok(board.includes('showcase=discover&amp;boardExport=1'));
+  assert.ok(board.includes('showcase=training&amp;boardExport=1'));
+  assert.ok(board.includes('showcase=outfits&amp;boardExport=1'));
+  assert.ok(css.includes("body.showcase-embed--export .topbar .nav-link"));
+  assert.ok(css.includes("body.showcase-embed--export .mobile-nav button span { font-size: 23px"));
+  assert.ok(css.includes("body.showcase-embed--export .discovery-page--app .deck-action-icon"));
+  assert.ok(css.includes("body.showcase-embed--export:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-actions .deck-action-icon"));
+  assert.ok(css.includes("font-size: clamp(26px,2.45vw,32px) !important"));
+  assert.ok(boardPdfScript.includes('desktopMetrics.action.height<90'));
+  assert.ok(boardPdfScript.includes("async function verifyExportEmbedVisibility"));
+  assert.ok(boardPdfScript.includes("desktopMetrics.productTitle<26"));
+});
+
+test("la version web mobile propose un affichage plein écran en paysage sans changer le format PDF", function() {
+  assert.ok(board.includes('id="board-landscape-toggle"'));
+  assert.ok(board.includes('id="board-landscape-exit"'));
+  assert.ok(board.includes("requestFullscreen"));
+  assert.ok(board.includes('screen.orientation.lock("landscape")'));
+  assert.ok(board.includes(".board.is-landscape-mode"));
+  assert.ok(board.includes("@media (orientation:portrait)"));
+  assert.ok(board.includes(".phone-row{display:grid;grid-template-columns:none;grid-auto-flow:column"));
+  assert.ok(board.includes(".landscape-button,.landscape-exit,.mobile-board-hint{display:none}"));
+  assert.ok(board.includes(".landscape-button,.landscape-exit,.mobile-board-hint{display:none!important}"));
+  assert.ok(board.includes("@page{size:A3 landscape;margin:0}"));
+});
+
+test("les trois titres de fonctionnalité et leurs sous-titres sont lisibles sur le board A3", function() {
+  assert.ok(board.includes("font-size:clamp(18px,1.2vw,20px)"));
+  assert.ok(board.includes("font-size:clamp(15px,1vw,17px)"));
+  assert.ok(board.includes("min-height:54px"));
+  assert.ok(board.includes("font-size:15px;letter-spacing:.1em"));
+  assert.ok(boardPdfScript.includes("async function verifyBoardTypography"));
+  assert.ok(boardPdfScript.includes('["desktopTitle", 18]'));
+  assert.ok(boardPdfScript.includes('["outfitsSubtitle", 15]'));
+});
+
+test("les nouveaux PDF disposent de noms propres, de fond perdu et de traits de coupe", function() {
+  assert.ok(boardPdfScript.includes('"DRESSOPP-Board-A3.pdf"'));
+  assert.ok(boardPdfScript.includes('"DRESSOPP-Board-Imprimeur-SRA3.pdf"'));
+  assert.ok(boardPdfScript.includes("fond perdu réel de 3 mm"));
+  assert.ok(workflow.includes("python scripts/prepress-pdfs.py"));
+  assert.ok(workflow.includes("git push origin HEAD:main"));
+  assert.ok(workflow.includes("contents: write"));
+  assert.ok(workflow.includes("rm -f board.pdf board-print-a3.pdf"));
+  assert.ok(!workflow.includes("Both supplied PDF files are present; preserving them."));
+});
+
+
+test("les cadres du board adaptent les aperçus ordinateur et téléphone à leur largeur réelle", function() {
+  assert.ok(board.includes("transform:scale(var(--preview-scale,.48))"));
+  assert.ok(board.includes(".phone-screen{position:relative;"));
+  assert.ok(board.includes("transform:scale(var(--preview-scale,.58))"));
+  assert.ok(board.includes("container.clientWidth"));
+  assert.ok(board.includes("Math.min(1, availableWidth / viewportWidth, availableHeight / viewportHeight)"));
+  assert.ok(board.includes("new ResizeObserver(fit)"));
+  assert.ok(!board.includes("--desktop-scale"));
+  assert.ok(!board.includes("--phone-scale"));
+});
+
+test("le workflow exécute le QA interactif du board sans remplacer les PDF fournis", function() {
+  assert.ok(workflow.includes("DRESSOPP_BOARD_QA_ONLY=1 node scripts/generate-board-pdf.mjs"));
+  assert.ok(boardPdfScript.includes('process.env.DRESSOPP_BOARD_QA_ONLY === "1"'));
+  assert.ok(boardPdfScript.includes("Interactive board QA and feature-label typography checks passed"));
+});
+
+test("la fenêtre ordinateur du board utilise un vrai viewport desktop ajusté à la fenêtre", function() {
+  assert.ok(board.includes("width:1200px;height:1152px"));
+  assert.ok(board.includes('container.classList.contains("browser-shell")'));
+  assert.ok(board.includes("availableHeight / viewportHeight"));
+  assert.ok(board.includes("frame.style.left"));
+  assert.ok(boardPdfScript.includes("views[0].viewportWidth < 1101"));
+  assert.ok(boardPdfScript.includes("desktopCard"));
+  assert.ok(boardPdfScript.includes("desktopVoteActions !== 2"));
+  assert.ok(boardPdfScript.includes("await desktopFrame.locator('[data-action=\"vote\"][data-vote=\"no\"]').click()"));
+  assert.ok(boardPdfScript.includes("desktopFrame.waitForFunction"));
+  assert.ok(css.includes("body.showcase-embed .demo-complete-state"));
+  assert.ok(css.includes("body.showcase-embed .app-footer { display: none !important; }"));
+  assert.ok(!css.includes("body.showcase-embed #modal-root { display: none !important; }"));
+  assert.ok(boardPdfScript.includes("desktopFrame.locator(\"#active-product-card\").press(\"Enter\")"));
+  assert.ok(boardPdfScript.includes("desktopFrame.locator('[role=\"dialog\"]').waitFor"));
+  assert.ok(app.includes('const desktopBoardShowcase = showcaseView === "discover" &&'));
+  assert.ok(app.includes("const appPresentation = !training && !desktopBoardShowcase;"));
+  assert.ok(css.includes("body.showcase-embed:not(.showcase-embed--mobile) .brand-logo"));
+  assert.ok(css.includes("width: 144px;"));
+  assert.ok(css.includes("body.showcase-embed:not(.showcase-embed--mobile) .mobile-nav"));
+  assert.ok(css.includes("aspect-ratio: 1.55 / 1;"));
+  assert.ok(css.includes("margin: 32px auto 0;"));
+  assert.ok(boardPdfScript.includes("desktopActionCount !== 5"));
+  assert.ok(boardPdfScript.includes("desktopLogo.width < 120"));
+  assert.ok(boardPdfScript.includes("desktopNav.bottom > desktop.viewportHeight"));
+  assert.ok(boardPdfScript.includes("desktopVisualRect.width / desktop.desktopVisualRect.height < 1.35"));
+  assert.ok(sw.includes('dressopp-static-v26'));
+});
+
+test("la démo affiche un écran de fin après les dix articles et peut être relancée", function() {
+  assert.ok(app.includes("function showcaseDemoComplete()"));
+  assert.ok(app.includes("state.interactions.likes"));
+  assert.ok(app.includes("state.interactions.dislikes"));
+  assert.ok(app.includes("state.interactions.saves"));
+  assert.ok(app.includes("state.likedProducts"));
+  assert.ok(app.includes("function renderShowcaseDemoComplete()"));
+  assert.ok(app.includes("Tu as parcouru les ' + count + ' articles de la démo !"));
+  assert.ok(app.includes('data-action="restart-demo"'));
+  assert.ok(app.includes('action === "restart-demo" && showcaseView)'));
+  assert.ok(app.includes("function renderShowcaseNoMatches()"));
+  assert.ok(app.includes('data-action="reset-demo-filters"'));
+  assert.ok(app.includes('action === "reset-demo-filters" && showcaseView'));
+  assert.ok(app.includes('(action === "add-product" || action === "import-catalog") && showcaseView'));
+  assert.ok(app.includes("state.products = state.products.slice(0, 10);"));
 });

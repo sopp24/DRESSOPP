@@ -2,9 +2,408 @@
   "schemaVersion": 1,
   "page": 5,
   "pageSize": 120,
-  "totalProducts": 487,
-  "generatedAt": "2026-11-24T18:56:28.152Z",
+  "totalProducts": 498,
+  "generatedAt": "2026-11-30T20:19:09.301Z",
   "products": [
+    {
+      "id": "seed-uniqlo-450540-09",
+      "name": "Cardigan col V 100 % laine mérinos – Noir",
+      "brand": "UNIQLO",
+      "merchant": "UNIQLO",
+      "url": "https://www.uniqlo.com/fr/fr/products/E450540-000/00",
+      "imageUrl": "https://image.uniqlo.com/UQ/ST3/eu/imagesgoods/450540/item/eugoods_09_450540_3x4.jpg?width=600",
+      "price": 49.9,
+      "originalPrice": null,
+      "objective": "Vêtements",
+      "category": "Cardigan",
+      "styleTags": [
+        "Preppy",
+        "Smart Casual",
+        "Heritage",
+        "Classique"
+      ],
+      "seasonTags": [
+        "Automne",
+        "Hiver",
+        "Printemps"
+      ],
+      "colors": [
+        "Noir"
+      ],
+      "materials": [
+        "Laine mérinos"
+      ],
+      "cuts": [
+        "Classique"
+      ],
+      "patterns": [],
+      "description": "Cardigan col V en 100 % laine mérinos extra-fine de 19,5 microns, lavable en machine selon les consignes d’entretien UNIQLO.",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL",
+        "3XL"
+      ],
+      "availability": "Fiche UNIQLO FR avec tailles XS à 3XL et ajout au panier ; vérifier le stock de la taille choisie.",
+      "availabilityStatus": "listed",
+      "productRating": 4.7,
+      "productRatingCount": 48,
+      "productRatingSource": "Avis produit UNIQLO FR",
+      "source": "UNIQLO FR",
+      "sourceType": "curated",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-05T16:36:56.203Z",
+      "expiresAt": "2026-11-12T16:36:56.203Z",
+      "priceUpdatedAt": "2026-11-05T16:36:56.203Z"
+    },
+    {
+      "id": "seed-asos-208080131",
+      "name": "Pull oversize côtelé en maille mélange laine – Bordeaux",
+      "brand": "ASOS DESIGN",
+      "merchant": "ASOS",
+      "url": "https://www.asos.com/fr/asos-design/asos-design-pull-oversize-cotele-en-maille-melange-laine-tissu-epais-bordeaux/prd/208080131",
+      "imageUrl": "https://images.asos-media.com/products/asos-design-oversized-heavyweight-knit-wool-blend-ribbed-sweater-in-burgundy/208080131-1-burgundy?%24n_640w%24=&fit=constrain&wid=513",
+      "price": 42.99,
+      "originalPrice": 47.99,
+      "objective": "Vêtements",
+      "category": "Pull",
+      "styleTags": [
+        "Preppy",
+        "Smart Casual",
+        "Heritage",
+        "Casual"
+      ],
+      "seasonTags": [
+        "Automne",
+        "Hiver"
+      ],
+      "colors": [
+        "Bordeaux"
+      ],
+      "materials": [
+        "Acrylique",
+        "Laine",
+        "Nylon"
+      ],
+      "cuts": [
+        "Oversized",
+        "Ample"
+      ],
+      "patterns": [
+        "Côtelé"
+      ],
+      "description": "Pull oversize en maille côtelée épaisse, col rond et épaules tombantes. Composition annoncée : 75 % acrylique, 15 % laine, 10 % nylon.",
+      "sizes": [],
+      "availability": "Fiche ASOS FR avec bouton Ajouter au panier ; disponibilité par taille à confirmer.",
+      "availabilityStatus": "listed",
+      "source": "ASOS FR",
+      "sourceType": "curated",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-05T16:36:56.203Z",
+      "expiresAt": "2026-11-12T16:36:56.203Z",
+      "priceUpdatedAt": "2026-11-05T16:36:56.203Z"
+    },
+    {
+      "id": "seed-lookbook-piombo-wool-green",
+      "name": "Crew-Neck Jumper Regular Fit",
+      "brand": "PIOMBO",
+      "merchant": "Zalando · OVS Group",
+      "url": "https://www.zalando.fr/piombo-crew-neck-jumper-regular-fit-pullover-green-pjg22q08l-m11.html",
+      "imageUrl": "./assets/product-images/dvqwho.webp",
+      "price": 56.95,
+      "originalPrice": null,
+      "objective": "Vêtements",
+      "category": "Pull",
+      "styleTags": [
+        "Preppy",
+        "Classique",
+        "Smart Casual",
+        "Heritage"
+      ],
+      "seasonTags": [
+        "Automne",
+        "Hiver"
+      ],
+      "colors": [
+        "Vert foncé"
+      ],
+      "materials": [
+        "Laine"
+      ],
+      "cuts": [
+        "Regular",
+        "Col rond"
+      ],
+      "patterns": [],
+      "description": "Pull homme vert foncé en 100 % laine, col rond et coupe regular. Pull vert à porter sur une chemise claire. Produit listé chez Zalando, vendu et expédié par OVS Group.",
+      "sizes": [],
+      "availability": "Fiche produit active avec sélection de taille ; disponibilité de chaque taille à vérifier sur Zalando.",
+      "availabilityStatus": "listed",
+      "source": "Zalando",
+      "sourceType": "curated",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-06T16:18:22.816Z",
+      "expiresAt": "2026-11-13T16:18:22.816Z",
+      "priceUpdatedAt": "2026-11-06T16:18:22.816Z",
+      "gender": "men",
+      "genderVerified": true,
+      "imageFallbackUrl": "https://img01.ztat.net/article/spp-media-p1/e04c7d23e1584a2b9d413da2d70f5c9e/eaf4581d129c4301aef94d4557d3bff1.jpg?imwidth=762"
+    },
+    {
+      "id": "seed-lookbook-kleman-padror-bordeaux",
+      "name": "PADROR Burgundy Leather Tyrolean Shoes",
+      "brand": "KLEMAN",
+      "merchant": "KLEMAN",
+      "url": "https://kleman-france.com/en/products/padror-bordeaux-1",
+      "imageUrl": "https://kleman-france.com/cdn/shop/files/PADROR_ZA72105_07.jpg?v=1771565995&width=1400",
+      "price": 170,
+      "originalPrice": null,
+      "objective": "Chaussures",
+      "category": "Derbies / chaussures à lacets",
+      "styleTags": [
+        "Heritage",
+        "Classique",
+        "Workwear",
+        "Smart Casual"
+      ],
+      "seasonTags": [
+        "Automne",
+        "Hiver",
+        "Toute saison"
+      ],
+      "colors": [
+        "Bordeaux"
+      ],
+      "materials": [
+        "Cuir de vachette"
+      ],
+      "cuts": [
+        "À lacets",
+        "Semelle épaisse"
+      ],
+      "patterns": [],
+      "description": "Chaussure KLEMAN en cuir bordeaux, semelle caoutchouc crantée et piqûres décoratives. Modèle à lacets, pas un mocassin. La marque indique un cuir de tannerie espagnole certifiée LWG.",
+      "sizes": [],
+      "availability": "Sélecteur de pointure présent sur la fiche officielle ; vérifier le stock de la pointure choisie.",
+      "availabilityStatus": "listed",
+      "source": "KLEMAN",
+      "sourceType": "curated",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-06T16:18:22.816Z",
+      "expiresAt": "2026-11-13T16:18:22.816Z",
+      "priceUpdatedAt": "2026-11-06T16:18:22.816Z"
+    },
+    {
+      "id": "seed-lookbook-ralph-lauren-pink-knit-rugby",
+      "name": "Polo Sport Ralph Lauren Knit-Rugby-Pullover",
+      "brand": "Polo Sport Ralph Lauren",
+      "merchant": "SNIPES",
+      "url": "https://www.snipes.com/fr-fr/p/polo-sport-ralph-lauren-knit-rugby-pullover-pink-96344",
+      "imageUrl": "./assets/product-images/1x74gpx.jpg",
+      "price": 120,
+      "originalPrice": 164.99,
+      "objective": "Vêtements",
+      "category": "Pull rugby",
+      "styleTags": [
+        "Preppy",
+        "Vintage",
+        "Sport Heritage",
+        "Casual"
+      ],
+      "seasonTags": [
+        "Automne",
+        "Hiver"
+      ],
+      "colors": [
+        "Rose",
+        "Bleu marine",
+        "Blanc"
+      ],
+      "materials": [
+        "Coton"
+      ],
+      "cuts": [
+        "Oversize"
+      ],
+      "patterns": [
+        "Rayures"
+      ],
+      "description": "Pull rugby homme Polo Sport Ralph Lauren rose et bleu marine, col blanc, encolure V et coupe oversize, 100 % coton. Style rugby avec une palette rose et bleu marine.",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "availability": "Tailles affichées sur la fiche SNIPES : S, M, L, XL et XXL ; stock final à confirmer.",
+      "availabilityStatus": "listed",
+      "source": "SNIPES",
+      "sourceType": "curated",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-06T16:18:22.816Z",
+      "expiresAt": "2026-11-13T16:18:22.816Z",
+      "priceUpdatedAt": "2026-11-06T16:18:22.816Z",
+      "gender": "men",
+      "genderVerified": true,
+      "imageFallbackUrl": "https://asset.snipes.com/images/f_auto%2Cq_auto%3Abest%2Cd_fallback-sni.png/b_rgb%3Af8f8f8%2Cc_pad%2Cg_south%2Cw_108%2Ch_108/if_md%3A%21is_ai_generated%21_eq_%21true%21/l_ai_icon/fl_layer_apply%2Cg_south_east%2Cw_16%2Cx_16%2Cy_16/if_end/dpr_1.0/02572151_1/polo-sport-ralph-lauren-knit-rugby-pullover-pink-96344-1"
+    },
+    {
+      "id": "seed-lookbook-samsoe-cream-vneck",
+      "name": "V NECK Pullover · Clear Cream",
+      "brand": "Samsøe Samsøe",
+      "merchant": "Zalando",
+      "url": "https://www.zalando.fr/samsoee-samsoee-v-neck-pullover-clear-cream-sa322q06x-a11.html",
+      "imageUrl": "./assets/product-images/2seix7.webp",
+      "price": 111.95,
+      "originalPrice": 139.95,
+      "objective": "Vêtements",
+      "category": "Pull col V",
+      "styleTags": [
+        "Preppy",
+        "Smart Casual",
+        "Minimaliste",
+        "Classique"
+      ],
+      "seasonTags": [
+        "Automne",
+        "Hiver",
+        "Printemps"
+      ],
+      "colors": [
+        "Crème",
+        "Écru"
+      ],
+      "materials": [
+        "Coton",
+        "Polyamide"
+      ],
+      "cuts": [
+        "Regular",
+        "Col V"
+      ],
+      "patterns": [],
+      "description": "Pull homme crème à col V, maille 90 % coton et 10 % polyamide, coupe regular. À porter sur une chemise blanche.",
+      "sizes": [],
+      "availability": "Fiche produit active avec sélection de taille ; vérifier les tailles disponibles sur Zalando.",
+      "availabilityStatus": "listed",
+      "source": "Zalando",
+      "sourceType": "curated",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-06T16:18:22.816Z",
+      "expiresAt": "2026-11-13T16:18:22.816Z",
+      "priceUpdatedAt": "2026-11-06T16:18:22.816Z",
+      "gender": "men",
+      "genderVerified": true,
+      "imageFallbackUrl": "https://img01.ztat.net/article/spp-media-p1/ec01f7acd3314342a68965a91a414810/9e3b595dd26a41eaa8790af2e5170238.jpg?filter=packshot&imwidth=400"
+    },
+    {
+      "id": "seed-lookbook-cos-black-shearling-leather",
+      "name": "Blouson en cuir à col en peau lainée détachable",
+      "brand": "COS",
+      "merchant": "COS",
+      "url": "https://www.cos.com/fr-fr/men/menswear/coatsjackets/jackets/product/detachable-shearling-collar-leather-jacket-black-1362065001",
+      "imageUrl": "./assets/product-images/rrnf6x.avif",
+      "price": 449,
+      "originalPrice": null,
+      "objective": "Vêtements",
+      "category": "Veste en cuir",
+      "styleTags": [
+        "Heritage",
+        "Biker",
+        "Workwear",
+        "Minimaliste"
+      ],
+      "seasonTags": [
+        "Automne",
+        "Hiver"
+      ],
+      "colors": [
+        "Noir"
+      ],
+      "materials": [
+        "Cuir",
+        "Peau lainée"
+      ],
+      "cuts": [
+        "Décontractée",
+        "Ample"
+      ],
+      "patterns": [],
+      "description": "Blouson homme COS en cuir noir patiné, coupe décontractée et col en peau lainée amovible. Col en peau lainée amovible, dans un esprit hivernal.",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "availability": "Tailles XS à XL affichées sur la fiche COS ; stock à vérifier au moment de l'achat.",
+      "availabilityStatus": "listed",
+      "source": "COS",
+      "sourceType": "curated",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-06T16:18:22.816Z",
+      "expiresAt": "2026-11-13T16:18:22.816Z",
+      "priceUpdatedAt": "2026-11-06T16:18:22.816Z",
+      "gender": "men",
+      "genderVerified": true,
+      "imageFallbackUrl": "https://media.cos.com/assets/001/07/7f/077f16e0a19f896bff72bbe9a57aee8837e3714d_xxl-1.jpg?imwidth=2160"
+    },
+    {
+      "id": "seed-lookbook-massimo-dutti-striped-knit-zip",
+      "name": "Striped Knit Polo Sweater",
+      "brand": "Massimo Dutti",
+      "merchant": "Zalando · Massimo Dutti",
+      "url": "https://www.zalando.fr/massimo-dutti-t-shirt-a-manches-longues-dark-brown-m3i22q0ve-o11.html",
+      "imageUrl": "./assets/product-images/1917fqf.webp",
+      "price": 70,
+      "originalPrice": null,
+      "objective": "Vêtements",
+      "category": "Pull polo zippé",
+      "styleTags": [
+        "Heritage",
+        "Preppy",
+        "Smart Casual",
+        "Vintage"
+      ],
+      "seasonTags": [
+        "Automne",
+        "Hiver"
+      ],
+      "colors": [
+        "Marron",
+        "Gris",
+        "Bleu marine"
+      ],
+      "materials": [
+        "Laine"
+      ],
+      "cuts": [
+        "Regular",
+        "Col polo",
+        "Demi-zip"
+      ],
+      "patterns": [
+        "Rayures"
+      ],
+      "description": "Pull homme à col polo zippé et rayures, indiqué 100 % laine sur la fiche Zalando, coupe regular. Maille rayée à col polo zippé, dans une palette sombre.",
+      "sizes": [],
+      "availability": "Fiche produit active avec sélection de taille ; vérifier le stock sur Zalando.",
+      "availabilityStatus": "listed",
+      "source": "Zalando",
+      "sourceType": "curated",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-06T16:18:22.816Z",
+      "expiresAt": "2026-11-13T16:18:22.816Z",
+      "priceUpdatedAt": "2026-11-06T16:18:22.816Z",
+      "gender": "men",
+      "genderVerified": true,
+      "imageFallbackUrl": "https://img01.ztat.net/article/spp-media-p1/2c65fca24a2e4c3d9c5f9009f91c4eac/8aa3ec8884dd44679e2267be6832f56e.jpg?imwidth=762"
+    },
     {
       "id": "seed-lookbook-bangel-wide-denim",
       "name": "JEANS, LOOSE FIT – Light Blue",
@@ -106,156 +505,13 @@
       "imageFallbackUrl": "https://img01.ztat.net/article/spp-media-p1/c0651324e9e944f48105d672f109a1b8/1e0a435b15714798b5af655f2be3f075.jpg?filter=packshot&imwidth=762"
     },
     {
-      "id": "web-2yxnhr",
-      "name": "Pull col camionneur mousseux",
-      "brand": "Jules",
-      "merchant": "Jules",
-      "url": "https://www.jules.com/fr-fr/p/100904716344.html",
-      "imageUrl": "./assets/product-images/13mjtad.avif",
-      "imageFallbackUrl": "https://www.jules.com/dw/image/v2/AAHK_PRD/on/demandware.static/-/Sites-core-master-catalog/default/dwb4493665/images/1009047_16344_V5.jpg?sw=1562&sh=1800&sm=fit",
-      "price": 32.19,
-      "originalPrice": null,
-      "objective": "Vêtements",
-      "category": "Pantalon",
-      "gender": "men",
-      "genderVerified": true,
-      "audienceEvidence": "merchant",
-      "styleTags": [
-        "Classique"
-      ],
-      "seasonTags": [],
-      "colors": [
-        "Vert kaki"
-      ],
-      "materials": [
-        "WO"
-      ],
-      "cuts": [],
-      "patterns": [],
-      "description": "Adoptez ce pull col camionneur &agrave; l'aspect mousseux, un essentiel de votre vestiaire. Ce pull est une pi&egrave;ce ma&icirc;tresse pour un look casual et soign&eacute;. Coupe regular : coupe intemporelle, ni trop ajust&eacute;e, ni trop large Col camionneur Bords c&ocirc;tes en bas de corps et bas de manches 25% polyester recycl&eacute; Associez-le &agrave; un jean brut et des mocassins pour une silhouette &eacute;l&eacute;gante et d&eacute;contract&eacute;e. Pour une protection suppl&eacute;mentaire contre le froid, il se superpose parfaitement sous une veste en cuir, cr&eacute;ant un jeu de mati&egrave;res int&eacute;ressant et un style r&eacute;solument moderne, id&eacute;al pour le quotidien. Le mannequin mesure 1m86 et porte du L.",
-      "sizes": [],
-      "availability": "En stock lors du dernier contrôle",
-      "availabilityStatus": "available",
-      "source": "Jules",
-      "sourceType": "public-web",
-      "catalogStatus": "active",
-      "verifiedAt": "2026-11-24T18:55:04.465Z",
-      "syncedAt": "2026-11-24T18:55:04.465Z",
-      "priceUpdatedAt": "2026-11-24T18:55:04.465Z",
-      "stockVerifiedAt": "2026-11-24T18:55:04.465Z",
-      "expiresAt": "2026-12-01T18:55:04.465Z",
-      "productRating": null,
-      "productRatingCount": null,
-      "productRatingSource": "",
-      "merchantRating": null,
-      "merchantRatingCount": null,
-      "merchantRatingSource": "",
-      "popularityScore": null,
-      "isBestSeller": false
-    },
-    {
-      "id": "web-v01wrn",
-      "name": "Jean loose 100% coton",
-      "brand": "Jules",
-      "merchant": "Jules",
-      "url": "https://www.jules.com/fr-fr/p/100800711234.html",
-      "imageUrl": "./assets/product-images/1c9j1c2.avif",
-      "imageFallbackUrl": "https://www.jules.com/dw/image/v2/AAHK_PRD/on/demandware.static/-/Sites-core-master-catalog/default/dwed1e46fe/images/1008007_11234_V5.jpg?sw=1562&sh=1800&sm=fit",
-      "price": 20.99,
-      "originalPrice": null,
-      "objective": "Accessoires",
-      "category": "Accessoires",
-      "gender": "men",
-      "genderVerified": true,
-      "audienceEvidence": "merchant",
-      "styleTags": [
-        "Smart Casual",
-        "Classique"
-      ],
-      "seasonTags": [],
-      "colors": [
-        "Bleu moyen"
-      ],
-      "materials": [
-        "CO"
-      ],
-      "cuts": [],
-      "patterns": [],
-      "description": "Découvrez le jean loose, un incontournable pour un style décontracté et tendance. Ce jean offre une coupe ample pour une liberté de mouvement optimale. Coupe loose : coupe large du bas bassin jusqu au bas de jambe 2 poches à l'avant avec une poche ticket 2 poches plaquées à l'arrière Longueur 34 Jacron Jules au dos Passants pour ceinture Fermeture zippée Longueur entrejambe : 82cm 80% de coton issu de l'agriculture régénérative : il imite les cycles naturellement présents dans la nature. L'agriculture régénérative aide à accroître la biodiversité, enrichir les sols et atténuer le réchauffement climatique 20% de coton recyclé Ce jean loose peut être porté avec un t-shirt basique et une chemise ouverte pour un look décontracté. On peut aussi l'associer avec une veste plus habillée pour un style plus travaillé. Le mannequin mesure 1m86 et porte du 40.",
-      "sizes": [],
-      "availability": "En stock lors du dernier contrôle",
-      "availabilityStatus": "available",
-      "source": "Jules",
-      "sourceType": "public-web",
-      "catalogStatus": "active",
-      "verifiedAt": "2026-11-24T18:55:05.749Z",
-      "syncedAt": "2026-11-24T18:55:05.749Z",
-      "priceUpdatedAt": "2026-11-24T18:55:05.749Z",
-      "stockVerifiedAt": "2026-11-24T18:55:05.749Z",
-      "expiresAt": "2026-12-01T18:55:05.749Z",
-      "productRating": 4.2,
-      "productRatingCount": 10,
-      "productRatingSource": "Avis produit · fiche officielle",
-      "merchantRating": null,
-      "merchantRatingCount": null,
-      "merchantRatingSource": "",
-      "popularityScore": null,
-      "isBestSeller": false
-    },
-    {
-      "id": "web-26kkxq",
-      "name": "Blouson à capuche zippé",
-      "brand": "Jules",
-      "merchant": "Jules",
-      "url": "https://www.jules.com/fr-fr/p/100877816332.html",
-      "imageUrl": "./assets/product-images/1a6gqkl.avif",
-      "imageFallbackUrl": "https://www.jules.com/dw/image/v2/AAHK_PRD/on/demandware.static/-/Sites-core-master-catalog/default/dw18ae9599/images/1008778_16332_V5.jpg?sw=1562&sh=1800&sm=fit",
-      "price": 55.99,
-      "originalPrice": null,
-      "objective": "Vêtements",
-      "category": "Veste",
-      "gender": "men",
-      "genderVerified": true,
-      "audienceEvidence": "merchant",
-      "styleTags": [],
-      "seasonTags": [],
-      "colors": [
-        "Vert kaki"
-      ],
-      "materials": [
-        "PES"
-      ],
-      "cuts": [],
-      "patterns": [],
-      "description": "Affrontez le froid avec style gr&acirc;ce &agrave; ce blouson &agrave; capuche zipp&eacute;. Technique et moderne, il vous prot&egrave;ge du vent et de la pluie tout en restant l&eacute;ger gr&acirc;ce &agrave; son rembourrage Sorona&reg;. Mati&egrave;re principale coupe-vent Mati&egrave;re principale d&eacute;perlante : Traitement appliqu&eacute; sur la mati&egrave;re permettant &agrave; l'eau de ruisseler et de ne pas la p&eacute;n&eacute;trer Mati&egrave;re principale waterproof : Petite pluie ou grosse averse, cette mati&egrave;re est con&ccedil;ue pour emp&ecirc;cher l'eau de p&eacute;n&eacute;trer Rembourrage Sorona&reg; : Rembourrage chaud, respirant et l&eacute;ger Col montant avec capuche ajustable Int&eacute;rieur matelass&eacute; Fermeture &agrave; zip fantaisie 2 poches zipp&eacute;es devant 2 poches int&eacute;rieures, dont une zipp&eacute;e Poignets en bord-c&ocirc;te 28% p",
-      "sizes": [],
-      "availability": "En stock lors du dernier contrôle",
-      "availabilityStatus": "available",
-      "source": "Jules",
-      "sourceType": "public-web",
-      "catalogStatus": "active",
-      "verifiedAt": "2026-11-24T18:55:06.496Z",
-      "syncedAt": "2026-11-24T18:55:06.496Z",
-      "priceUpdatedAt": "2026-11-24T18:55:06.496Z",
-      "stockVerifiedAt": "2026-11-24T18:55:06.496Z",
-      "expiresAt": "2026-12-01T18:55:06.496Z",
-      "productRating": null,
-      "productRatingCount": null,
-      "productRatingSource": "",
-      "merchantRating": null,
-      "merchantRatingCount": null,
-      "merchantRatingSource": "",
-      "popularityScore": null,
-      "isBestSeller": false
-    },
-    {
-      "id": "web-1alc3hn",
+      "id": "web-py8z2k",
       "name": "Veste zippée sherpa contrastée",
       "brand": "Jules",
       "merchant": "Jules",
-      "url": "https://www.jules.com/fr-fr/p/100755010149.html",
-      "imageUrl": "./assets/product-images/11llyzm.avif",
-      "imageFallbackUrl": "https://www.jules.com/dw/image/v2/AAHK_PRD/on/demandware.static/-/Sites-core-master-catalog/default/dw3ef2ad63/images/1007550_10149_V5.jpg?sw=1562&sh=1800&sm=fit",
+      "url": "https://www.jules.com/fr-fr/p/100755016399.html",
+      "imageUrl": "./assets/product-images/15y9cbm.avif",
+      "imageFallbackUrl": "https://www.jules.com/dw/image/v2/AAHK_PRD/on/demandware.static/-/Sites-core-master-catalog/default/dwce5df343/images/1007550_16399_V5.jpg?sw=1562&sh=1800&sm=fit",
       "price": 39.99,
       "originalPrice": null,
       "objective": "Vêtements",
@@ -268,7 +524,7 @@
       ],
       "seasonTags": [],
       "colors": [
-        "Naturel"
+        "Vert kaki"
       ],
       "materials": [
         "CO"
@@ -282,14 +538,14 @@
       "source": "Jules",
       "sourceType": "public-web",
       "catalogStatus": "active",
-      "verifiedAt": "2026-11-24T18:55:07.153Z",
-      "syncedAt": "2026-11-24T18:55:07.153Z",
-      "priceUpdatedAt": "2026-11-24T18:55:07.153Z",
-      "stockVerifiedAt": "2026-11-24T18:55:07.153Z",
-      "expiresAt": "2026-12-01T18:55:07.153Z",
-      "productRating": null,
-      "productRatingCount": null,
-      "productRatingSource": "",
+      "verifiedAt": "2026-11-30T20:17:18.666Z",
+      "syncedAt": "2026-11-30T20:17:18.666Z",
+      "priceUpdatedAt": "2026-11-30T20:17:18.666Z",
+      "stockVerifiedAt": "2026-11-30T20:17:18.666Z",
+      "expiresAt": "2026-12-07T20:17:18.666Z",
+      "productRating": 5,
+      "productRatingCount": 4,
+      "productRatingSource": "Avis produit · fiche officielle",
       "merchantRating": null,
       "merchantRatingCount": null,
       "merchantRatingSource": "",
@@ -297,17 +553,17 @@
       "isBestSeller": false
     },
     {
-      "id": "web-epmujv",
-      "name": "Chemise 100% coton chambray",
+      "id": "web-1b2u0cp",
+      "name": "Pull col rond épais patch épaules",
       "brand": "Jules",
       "merchant": "Jules",
-      "url": "https://www.jules.com/fr-fr/p/100868711214.html",
-      "imageUrl": "./assets/product-images/152jbbj.avif",
-      "imageFallbackUrl": "https://www.jules.com/dw/image/v2/AAHK_PRD/on/demandware.static/-/Sites-core-master-catalog/default/dw93167f2f/images/1008687_11214_V5.jpg?sw=1562&sh=1800&sm=fit",
-      "price": 20,
+      "url": "https://www.jules.com/fr-fr/p/100789911845.html",
+      "imageUrl": "./assets/product-images/1o3myr5.avif",
+      "imageFallbackUrl": "https://www.jules.com/dw/image/v2/AAHK_PRD/on/demandware.static/-/Sites-core-master-catalog/default/dwc4da9b89/images/1007899_11845_V5.jpg?sw=1562&sh=1800&sm=fit",
+      "price": 23,
       "originalPrice": null,
       "objective": "Vêtements",
-      "category": "Pull",
+      "category": "Pantalon",
       "gender": "men",
       "genderVerified": true,
       "audienceEvidence": "merchant",
@@ -318,28 +574,315 @@
       ],
       "seasonTags": [],
       "colors": [
-        "Bleu moyen"
+        "Bleu foncé"
       ],
       "materials": [
         "CO"
       ],
       "cuts": [],
       "patterns": [],
-      "description": "Essentielle et polyvalente, d&eacute;couvrez cette chemise 100% coton chambray. Avec son aspect authentique, ses manches longues et son col fran&ccedil;ais, elle est parfaite pour un style d&eacute;contract&eacute; et soign&eacute;. Coupe regular : une coupe intemporelle, ni trop ajust&eacute;e, ni trop large Col fran&ccedil;ais Manches longues Une poche poitrine plaqu&eacute;e Bas de manches boutonn&eacute;s Fermeture enti&egrave;rement boutonn&eacute;e Chambray : Tissu l&eacute;ger &agrave; l'aspect denim 100% coton : Le coton offre un confort, doux et agr&eacute;able au quotidien Cette chemise est un basique incontournable et polyvalent. Pour un look casual et tendance, portez-la ouverte sur un t-shirt uni avec un chino. Pour une silhouette plus nette, portez-la ferm&eacute;e, seule ou sous un pull. C'est la pi&egrave;ce parfaite pour passer du bureau &agrave; une sortie entre amis av",
+      "description": "Optez pour un style authentique avec ce pull col rond patch &eacute;paules. Coupe regular : coupe intemporelle, ni trop ajust&eacute;e, ni trop large Col rond Jeux de points en c&ocirc;te Patchs aux &eacute;paules Finitions c&ocirc;tel&eacute;es en bas de corps et bas de manche Poids &eacute;pais : id&eacute;al pour l'hiver, il vous garde au chaud avec style et douceur 100% coton : Le coton offre un confort, doux et agr&eacute;able au quotidien Ce pull &agrave; patch peut &ecirc;tre facilement associ&eacute; &agrave; un jean brut pour un look casual de tous les jours. Pour une tenue plus habill&eacute;e, il peut &ecirc;tre port&eacute; sous une veste l&eacute;g&egrave;re ou un blazer. Il se marie bien avec un chino ou un pantalon en toile pour un style plus sophistiqu&eacute;. Des baskets ou des chaussures de ville compl&egrave;teront parfaitement l'ensemble. Le mannequin mesure 1m86 et ",
       "sizes": [],
       "availability": "En stock lors du dernier contrôle",
       "availabilityStatus": "available",
       "source": "Jules",
       "sourceType": "public-web",
       "catalogStatus": "active",
-      "verifiedAt": "2026-11-24T18:55:07.896Z",
-      "syncedAt": "2026-11-24T18:55:07.896Z",
-      "priceUpdatedAt": "2026-11-24T18:55:07.896Z",
-      "stockVerifiedAt": "2026-11-24T18:55:07.896Z",
-      "expiresAt": "2026-12-01T18:55:07.896Z",
+      "verifiedAt": "2026-11-30T20:17:20.042Z",
+      "syncedAt": "2026-11-30T20:17:20.042Z",
+      "priceUpdatedAt": "2026-11-30T20:17:20.042Z",
+      "stockVerifiedAt": "2026-11-30T20:17:20.042Z",
+      "expiresAt": "2026-12-07T20:17:20.042Z",
+      "productRating": 5,
+      "productRatingCount": 1,
+      "productRatingSource": "Avis produit · fiche officielle",
+      "merchantRating": null,
+      "merchantRatingCount": null,
+      "merchantRatingSource": "",
+      "popularityScore": null,
+      "isBestSeller": false
+    },
+    {
+      "id": "web-lnw1hi",
+      "name": "Blouson à capuche zippé",
+      "brand": "Jules",
+      "merchant": "Jules",
+      "url": "https://www.jules.com/fr-fr/p/100877811863.html",
+      "imageUrl": "./assets/product-images/tu5oxp.avif",
+      "imageFallbackUrl": "https://www.jules.com/dw/image/v2/AAHK_PRD/on/demandware.static/-/Sites-core-master-catalog/default/dw3baeb67d/images/1008778_11863_V5.jpg?sw=1562&sh=1800&sm=fit",
+      "price": 55.99,
+      "originalPrice": null,
+      "objective": "Vêtements",
+      "category": "Veste",
+      "gender": "men",
+      "genderVerified": true,
+      "audienceEvidence": "merchant",
+      "styleTags": [],
+      "seasonTags": [],
+      "colors": [
+        "Bleu foncé"
+      ],
+      "materials": [
+        "PES"
+      ],
+      "cuts": [],
+      "patterns": [],
+      "description": "Affrontez le froid avec style gr&acirc;ce &agrave; ce blouson &agrave; capuche zipp&eacute;. Technique et moderne, il vous prot&egrave;ge du vent et de la pluie tout en restant l&eacute;ger gr&acirc;ce &agrave; son rembourrage Sorona&reg;. Mati&egrave;re principale coupe-vent Mati&egrave;re principale d&eacute;perlante : Traitement appliqu&eacute; sur la mati&egrave;re permettant &agrave; l'eau de ruisseler et de ne pas la p&eacute;n&eacute;trer Mati&egrave;re principale waterproof : Petite pluie ou grosse averse, cette mati&egrave;re est con&ccedil;ue pour emp&ecirc;cher l'eau de p&eacute;n&eacute;trer Rembourrage Sorona&reg; : Rembourrage chaud, respirant et l&eacute;ger Col montant avec capuche ajustable Int&eacute;rieur matelass&eacute; Fermeture &agrave; zip fantaisie 2 poches zipp&eacute;es devant 2 poches int&eacute;rieures, dont une zipp&eacute;e Poignets en bord-c&ocirc;te 28% p",
+      "sizes": [],
+      "availability": "En stock lors du dernier contrôle",
+      "availabilityStatus": "available",
+      "source": "Jules",
+      "sourceType": "public-web",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-30T20:17:21.454Z",
+      "syncedAt": "2026-11-30T20:17:21.454Z",
+      "priceUpdatedAt": "2026-11-30T20:17:21.454Z",
+      "stockVerifiedAt": "2026-11-30T20:17:21.454Z",
+      "expiresAt": "2026-12-07T20:17:21.454Z",
+      "productRating": 4.2,
+      "productRatingCount": 5,
+      "productRatingSource": "Avis produit · fiche officielle",
+      "merchantRating": null,
+      "merchantRatingCount": null,
+      "merchantRatingSource": "",
+      "popularityScore": null,
+      "isBestSeller": false
+    },
+    {
+      "id": "web-qhbek5",
+      "name": "Jean slim délavé",
+      "brand": "Jules",
+      "merchant": "Jules",
+      "url": "https://www.jules.com/fr-fr/p/100882711234.html",
+      "imageUrl": "./assets/product-images/18nomws.avif",
+      "imageFallbackUrl": "https://www.jules.com/dw/image/v2/AAHK_PRD/on/demandware.static/-/Sites-core-master-catalog/default/dwcce9ade2/images/1008827_11234_V5.jpg?sw=1562&sh=1800&sm=fit",
+      "price": 20.99,
+      "originalPrice": null,
+      "objective": "Accessoires",
+      "category": "Accessoires",
+      "gender": "men",
+      "genderVerified": true,
+      "audienceEvidence": "merchant",
+      "styleTags": [
+        "Classique"
+      ],
+      "seasonTags": [],
+      "colors": [
+        "Bleu moyen"
+      ],
+      "materials": [
+        "EA"
+      ],
+      "cuts": [],
+      "patterns": [],
+      "description": "Ce jean slim est un incontournable du vestiaire. Il se distingue par son design classique à cinq poches et son aspect délavé. Coupe slim : étroite sur la cuisse et sur toute la jambe Fermeture zippée et bouton Passants pour ceinture 2 poches à l'avant et 1 poche ticket 2 poches plaquées à l'arrière Jacron Jules cousu au dos 79% coton issu de l'agriculture régénérative : il imite les cycles naturellement présents dans la nature. L'agriculture régénérative aide à accroître la biodiversité, enrichir les sols et atténuer le réchauffement climatique 20% coton recyclé Pour un look décontracté et tendance, associez ce jean avec un t-shirt simple et une surchemise à rayures ouverte. Complétez la tenue avec une paire de baskets blanches pour une allure à la fois soignée et confortable, parfaite pour le quotidien ou une sortie en ville. Le mannequin mesure 1m86 et porte du 40.",
+      "sizes": [],
+      "availability": "En stock lors du dernier contrôle",
+      "availabilityStatus": "available",
+      "source": "Jules",
+      "sourceType": "public-web",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-30T20:17:22.124Z",
+      "syncedAt": "2026-11-30T20:17:22.124Z",
+      "priceUpdatedAt": "2026-11-30T20:17:22.124Z",
+      "stockVerifiedAt": "2026-11-30T20:17:22.124Z",
+      "expiresAt": "2026-12-07T20:17:22.124Z",
+      "productRating": 4.7,
+      "productRatingCount": 3,
+      "productRatingSource": "Avis produit · fiche officielle",
+      "merchantRating": null,
+      "merchantRatingCount": null,
+      "merchantRatingSource": "",
+      "popularityScore": null,
+      "isBestSeller": false
+    },
+    {
+      "id": "web-yslk9g",
+      "name": "S/S Blinkerfluid T-Shirt",
+      "brand": "Carhartt WIP",
+      "merchant": "Carhartt WIP",
+      "url": "https://www.carhartt-wip.com/en-de/p/s-s-blinkerfluid-t-shirt-black-233",
+      "imageUrl": "./assets/product-images/jzd1n1.jpg",
+      "imageFallbackUrl": "https://cdn.media.amplience.net/i/carhartt_wip/I037237_89_XX-OF-02?$google_struc_main_of$",
+      "price": 49,
+      "originalPrice": null,
+      "objective": "Vêtements",
+      "category": "Chemise",
+      "gender": "men",
+      "genderVerified": true,
+      "audienceEvidence": "merchant",
+      "styleTags": [],
+      "seasonTags": [],
+      "colors": [
+        "Black"
+      ],
+      "materials": [
+        "100% Organic Cotton Single Jersey, 175 g/sqm"
+      ],
+      "cuts": [],
+      "patterns": [],
+      "description": "",
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "availability": "En stock lors du dernier contrôle",
+      "availabilityStatus": "available",
+      "source": "Carhartt WIP",
+      "sourceType": "public-web",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-30T20:17:28.202Z",
+      "syncedAt": "2026-11-30T20:17:28.202Z",
+      "priceUpdatedAt": "2026-11-30T20:17:28.202Z",
+      "stockVerifiedAt": "2026-11-30T20:17:28.202Z",
+      "expiresAt": "2026-12-07T20:17:28.202Z",
       "productRating": null,
       "productRatingCount": null,
       "productRatingSource": "",
+      "merchantRating": null,
+      "merchantRatingCount": null,
+      "merchantRatingSource": "",
+      "popularityScore": null,
+      "isBestSeller": false
+    },
+    {
+      "id": "web-10b6l4",
+      "name": "Script Coin Wallet",
+      "brand": "Carhartt WIP",
+      "merchant": "Carhartt WIP",
+      "url": "https://www.carhartt-wip.com/en-de/p/script-coin-wallet-black-silver-844",
+      "imageUrl": "./assets/product-images/1trowft.jpg",
+      "imageFallbackUrl": "https://cdn.media.amplience.net/i/carhartt_wip/I036887_0M4_XX-ST-02?$google_struc_main_st$",
+      "price": 45,
+      "originalPrice": null,
+      "objective": "Accessoires",
+      "category": "Accessoires",
+      "gender": "men",
+      "genderVerified": true,
+      "audienceEvidence": "merchant",
+      "styleTags": [],
+      "seasonTags": [],
+      "colors": [
+        "Black / Silver"
+      ],
+      "materials": [
+        "75% Polyurethane, 25% Polyester"
+      ],
+      "cuts": [],
+      "patterns": [],
+      "description": "",
+      "sizes": [
+        "0"
+      ],
+      "availability": "En stock lors du dernier contrôle",
+      "availabilityStatus": "available",
+      "source": "Carhartt WIP",
+      "sourceType": "public-web",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-30T20:17:29.214Z",
+      "syncedAt": "2026-11-30T20:17:29.214Z",
+      "priceUpdatedAt": "2026-11-30T20:17:29.214Z",
+      "stockVerifiedAt": "2026-11-30T20:17:29.214Z",
+      "expiresAt": "2026-12-07T20:17:29.214Z",
+      "productRating": null,
+      "productRatingCount": null,
+      "productRatingSource": "",
+      "merchantRating": null,
+      "merchantRatingCount": null,
+      "merchantRatingSource": "",
+      "popularityScore": null,
+      "isBestSeller": false
+    },
+    {
+      "id": "web-frey0s",
+      "name": "WIP Wash Bag",
+      "brand": "Carhartt WIP",
+      "merchant": "Carhartt WIP",
+      "url": "https://www.carhartt-wip.com/en-de/p/wip-wash-bag-clear-33",
+      "imageUrl": "./assets/product-images/aaqks3.jpg",
+      "imageFallbackUrl": "https://cdn.media.amplience.net/i/carhartt_wip/I037645_1B6_XX-ST-01?$facebook$",
+      "price": 35,
+      "originalPrice": null,
+      "objective": "Accessoires",
+      "category": "Accessoires",
+      "gender": "men",
+      "genderVerified": true,
+      "audienceEvidence": "merchant",
+      "styleTags": [],
+      "seasonTags": [],
+      "colors": [
+        "Clear"
+      ],
+      "materials": [
+        "Thermoplastic Polyurethane (TPU)"
+      ],
+      "cuts": [],
+      "patterns": [],
+      "description": "",
+      "sizes": [
+        "0"
+      ],
+      "availability": "En stock lors du dernier contrôle",
+      "availabilityStatus": "available",
+      "source": "Carhartt WIP",
+      "sourceType": "public-web",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-30T20:17:33.188Z",
+      "syncedAt": "2026-11-30T20:17:33.188Z",
+      "priceUpdatedAt": "2026-11-30T20:17:33.188Z",
+      "stockVerifiedAt": "2026-11-30T20:17:33.188Z",
+      "expiresAt": "2026-12-07T20:17:33.188Z",
+      "productRating": null,
+      "productRatingCount": null,
+      "productRatingSource": "",
+      "merchantRating": null,
+      "merchantRatingCount": null,
+      "merchantRatingSource": "",
+      "popularityScore": null,
+      "isBestSeller": false
+    },
+    {
+      "id": "web-aaim02",
+      "name": "T-shirt col V - coton léger issu de l’agriculture biologique",
+      "brand": "ARMOR-LUX",
+      "merchant": "Armor Lux",
+      "url": "https://www.armorlux.com/products/t-shirt-col-v-coton-leger-issu-de-l-agriculture-biologique-noir-then-homme-56086-31276",
+      "imageUrl": "./assets/product-images/3tagf6.webp",
+      "imageFallbackUrl": "https://www.armorlux.com/products/files/78675_110_6232_c23cbd9e-2f86-48b4-99a8-e535d60b2052.jpg",
+      "price": 35,
+      "originalPrice": null,
+      "objective": "Sous-vêtements",
+      "category": "Sous-vêtements",
+      "gender": "men",
+      "genderVerified": true,
+      "audienceEvidence": "product",
+      "styleTags": [
+        "Classique"
+      ],
+      "seasonTags": [],
+      "colors": [],
+      "materials": [],
+      "cuts": [],
+      "patterns": [],
+      "description": "Le jersey est un des tricots favoris d'Armor-lux. Il se caractérise par sa légèreté et sa résistance dans le temps. Un modèle classique et intemporel qui se porte aussi bien en t-shirt qu'en sous-vêtement.T-shirt pour hommeManches courtesCol VMaille en jersey absorbant et respirantEn coton peignéMatière :100% coton issu de l’agriculture biologiqueLe mannequin mesure 1m89 et porte l'article en taille L.",
+      "sizes": [],
+      "availability": "En stock lors du dernier contrôle",
+      "availabilityStatus": "available",
+      "source": "Armor Lux",
+      "sourceType": "public-web",
+      "catalogStatus": "active",
+      "verifiedAt": "2026-11-30T20:17:47.976Z",
+      "syncedAt": "2026-11-30T20:17:47.976Z",
+      "priceUpdatedAt": "2026-11-30T20:17:47.976Z",
+      "stockVerifiedAt": "2026-11-30T20:17:47.976Z",
+      "expiresAt": "2026-12-07T20:17:47.976Z",
+      "productRating": 4.5938,
+      "productRatingCount": 32,
+      "productRatingSource": "Avis produit · fiche officielle",
       "merchantRating": null,
       "merchantRatingCount": null,
       "merchantRatingSource": "",

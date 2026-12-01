@@ -27,6 +27,17 @@ document.addEventListener("pointermove", updateLiquidGlassLight, { passive:true 
 document.addEventListener("pointerdown", updateLiquidGlassLight, { passive:true });
 let state = null;
 let currentView = "discover";
+const showcaseRequestedView = new URLSearchParams(window.location.search).get("showcase");
+const showcaseView = ["discover", "training", "wardrobe", "outfits"].includes(showcaseRequestedView) ? showcaseRequestedView : null;
+const showcaseParams = new URLSearchParams(window.location.search);
+const showcaseFeaturedProductId = showcaseView ? showcaseParams.get("demoProductId") : null;
+const showcaseBoardExport = Boolean(showcaseView && showcaseParams.get("boardExport") === "1");
+if (showcaseView) {
+  currentView = showcaseView;
+  document.body.classList.add("showcase-embed");
+  if (window.matchMedia("(max-width: 850px)").matches) document.body.classList.add("showcase-embed--mobile");
+  if (showcaseBoardExport) document.body.classList.add("showcase-embed--export");
+}
 let deckActionPending = false;
 let currentOutfitIdeas = [];
 let discoveryFiltersOpen = false;
@@ -210,7 +221,7 @@ function communityActionCount() {
     (state && state.likedProducts ? state.likedProducts.length : 0);
 }
 async function refreshCommunity(showFeedback) {
-  if (!state || !state.settings.communitySharing) return;
+  if (showcaseView || !state || !state.settings.communitySharing) return;
   if (!communityConfig.enabled || !communityConfig.apiKey || !communityConfig.projectId) {
     communityStatus = "À configurer · voir le guide communautaire gratuit";
     if (showFeedback) showToast("Configure d’abord Firebase gratuit en suivant le guide communautaire.", false);
@@ -308,8 +319,8 @@ async function runAiAgent(showFeedback) {
     let result = localResult;
     let provider = "local";
     let remoteNotice = "";
-    const remoteConfigured = Boolean(aiAgentConfig.enabled && aiAgentConfig.endpoint);
-    if (state.settings.aiAgentConsent && remoteConfigured) {
+    const remoteConfigured = !showcaseView && Boolean(aiAgentConfig.enabled && aiAgentConfig.endpoint);
+    if (!showcaseView && state.settings.aiAgentConsent && remoteConfigured) {
       try {
         const controller = new AbortController();
         aiAgentController = controller;
@@ -396,6 +407,11 @@ function invalidateAiAgentResults() {
   };
 }
 function persist() {
+  // Une session board/demo travaille uniquement en mémoire : aucun accès à IndexedDB ou localStorage.
+  if (showcaseView) {
+    updateSaveStatus("Prêt", "ok");
+    return Promise.resolve({ ok:true, demo:true, persisted:false });
+  }
   persistRevision += 1;
   if (persistPending) return persistPromise;
 
@@ -533,6 +549,41 @@ function renderEmptyProducts(training) {
     (canReset ? '<button class="button-secondary" type="button" data-action="reset-discovery-filters">Réinitialiser les filtres</button>' : '') +
     '<button class="button-primary" type="button" data-action="add-product">Ajouter un article</button>' +
     '<button class="button-secondary" type="button" data-action="import-catalog">Importer un catalogue JSON</button></div></div>';
+}
+function renderShowcaseNoMatches() {
+  return '<section class="empty-state demo-complete-state" role="status">' +
+    '<div class="empty-mark" aria-hidden="true">⌕</div>' +
+    '<span class="eyebrow">MODE DÉMO · 10 ARTICLES</span>' +
+    '<h2>Aucun article ne correspond à tes filtres</h2>' +
+    '<p>La sélection de démonstration reste limitée à ses 10 articles. Réinitialise les filtres pour reprendre ton exploration.</p>' +
+    '<div class="empty-actions"><button class="button-primary" type="button" data-action="reset-demo-filters">Réinitialiser les filtres</button></div>' +
+    '</section>';
+}
+function showcaseDemoComplete() {
+  if (!showcaseView || !state || !Array.isArray(state.products) || !state.products.length) return false;
+  const reviewedIds = new Set();
+  const collectReviewed = function(items) {
+    (Array.isArray(items) ? items : []).forEach(function(item) {
+      if (item && item.productId != null) reviewedIds.add(String(item.productId));
+    });
+  };
+  collectReviewed(state.interactions && state.interactions.likes);
+  collectReviewed(state.interactions && state.interactions.dislikes);
+  collectReviewed(state.interactions && state.interactions.saves);
+  collectReviewed(state.likedProducts);
+  return state.products.every(function(product) {
+    return product && reviewedIds.has(String(product.id));
+  });
+}
+function renderShowcaseDemoComplete() {
+  const count = state && Array.isArray(state.products) ? state.products.length : 10;
+  return '<section class="empty-state demo-complete-state" role="status" aria-live="polite">' +
+    '<div class="empty-mark" aria-hidden="true">✓</div>' +
+    '<span class="eyebrow">DÉMO TERMINÉE</span>' +
+    '<h2>Tu as parcouru les ' + count + ' articles de la démo !</h2>' +
+    '<p>Tu es arrivé au bout de cette version de démonstration. Tes choix sont restés limités à cette session : ton dressing réel n’a pas été modifié.</p>' +
+    '<div class="empty-actions"><button class="button-primary" type="button" data-action="restart-demo">Recommencer la démo</button></div>' +
+    '</section>';
 }
 function productColorSwatch(value) {
   const key = String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
@@ -810,23 +861,37 @@ function renderGridCards(products, options) {
 }
 function renderDiscover(training) {
   const locallyRanked = rankProducts(state.products, state, deckRankOptions(training));
-  const products = aiAgentState.status === "ready"
+  let products = aiAgentState.status === "ready"
     ? diversifyProducts(orderProductsByAgent(locallyRanked, aiAgentState.recommendations), {
         seed: SESSION_SEED + ":" + decisionHistory(state).length, exploration: 0, limit: 40,
         history: decisionHistory(state).map(function(event) { return { product: event.product, at: event.at }; })
       })
     : locallyRanked;
+  // Le produit d’ouverture est fixé uniquement pour la première carte de la démo.
+  // Dès la première action (oui/non/favori), le classement normal reprend la main.
+  if (showcaseView && showcaseFeaturedProductId && !state.interactions.lastAction) {
+    const featuredIndex = products.findIndex(function(product) {
+      return String(product.id) === String(showcaseFeaturedProductId);
+    });
+    if (featuredIndex > 0) {
+      products = [products[featuredIndex]].concat(products.slice(0, featuredIndex), products.slice(featuredIndex + 1));
+    }
+  }
   deckPreviewProducts = products.slice(1, 4);
   const yesCount = state.interactions.likes.length;
   const savedCount = state.likedProducts.length;
   const rejected = state.interactions.dislikes.length;
+  // Le board desktop reprend la présentation classique de la page Découvrir :
+  // carte produit claire et actions sous la fiche. Le layout app reste actif ailleurs.
+  const desktopBoardShowcase = showcaseView === "discover" &&
+    !document.body.classList.contains("showcase-embed--mobile");
   const heading = training
     ? renderPageHeading("Élargis ton univers", "Entraînement", "Explore volontairement de nouvelles coupes, matières et associations. Tes réponses Oui et Non affinent le profil, sans ajout automatique à ta liste.", '<button class="button-secondary" type="button" data-view="discover">Retour à Pour toi</button>')
     : "";
   const appToolbar = !training
     ? '<div class="discovery-app-toolbar"><div class="discovery-app-controls">' + renderFilterBar(false) + '</div></div>'
     : "";
-  const body = products.length ? renderDeckCard(products[0],training) : renderEmptyProducts(training);
+  const body = products.length ? renderDeckCard(products[0],training) : (showcaseView ? (showcaseDemoComplete() ? renderShowcaseDemoComplete() : renderShowcaseNoMatches()) : renderEmptyProducts(training));
   const trainingFilter = training ? renderFilterBar(true) : "";
   const trainingExtras = training
     ? '<div class="deck-topline"><span><strong>Exploration active</strong> · ' + products.length + ' article(s) à découvrir</span><span>Nouveauté prioritaire</span></div>' +
@@ -838,7 +903,8 @@ function renderDiscover(training) {
       '<section class="panel training-pins-panel"><div class="training-pins-heading"><span class="eyebrow">Tes références visuelles</span><h2>Pins Pinterest</h2><p>Les épingles synchronisées nourrissent ton exploration et tes propositions de tenues.</p></div>' + renderInspirations() + '</section>' +
       renderCatalogStatus() + renderRetailerDirectory() + renderAiAgentPanel()
     : "";
-  return '<div class="discovery-page' + (!training ? ' discovery-page--app' : '') + '">' +
+  const appPresentation = !training && !desktopBoardShowcase;
+  return '<div class="discovery-page' + (appPresentation ? ' discovery-page--app' : '') + '">' +
     (training ? heading + trainingFilter : appToolbar) +
     '<div class="discovery-layout discovery-layout--swipe"><section class="deck-column">' +
     (training ? trainingExtras.split('<aside')[0] : "") + body + '</section>' +
@@ -1340,7 +1406,7 @@ function renderNow() {
       }
     });
   });
-  if (state && state.settings.aiAgentAutoRefresh && !aiAgentPending &&
+  if (!showcaseView && state && state.settings.aiAgentAutoRefresh && !aiAgentPending &&
       (currentView === "discover" || currentView === "training")) {
     const actionCount = aiAgentActionCount();
     if (actionCount - aiAgentLastActionCount >= 3) {
@@ -1800,7 +1866,11 @@ function resetProfile() {
   showToast("Profil algorithmique réinitialisé", false);
 }
 async function deleteAllData() {
-  if (!window.confirm("Supprimer définitivement toutes les données DRESSOPP enregistrées sur cet appareil ? Exporte une sauvegarde avant de continuer.")) return;
+  if (showcaseView) {
+    showToast("Cette action n'est pas disponible depuis cet écran.", false);
+    return;
+  }
+  if (!window.confirm("Supprimer définitivement toutes les données DRESSOPP enregistrées sur cet appareil ? Exporte une sauvegarde avant de continuer.")) return;
   await persistPromise.catch(function() {});
   if (aiAgentController) aiAgentController.abort();
   let communityRemovalFailed = false;
@@ -1844,7 +1914,16 @@ function handleClick(event) {
   if (["add-product","add-inspiration","details","show-outfit","open-saved-outfit"].includes(action)) {
     modalReturnFocus = document.activeElement;
   }
-  if (action === "run-ai-agent") runAiAgent(true);
+  if (action === "restart-demo" && showcaseView) window.location.reload();
+  else if (action === "reset-demo-filters" && showcaseView) {
+    state.settings.objective = "Tout";
+    state.settings.style = "Tous";
+    state.settings.season = "Toute saison";
+    state.settings.maxPrice = null;
+    persist(); render();
+  }
+  else if ((action === "add-product" || action === "import-catalog") && showcaseView) return;
+  else if (action === "run-ai-agent") runAiAgent(true);
   else if (action === "add-product") openProductForm();
   else if (action === "add-inspiration") openInspirationForm();
   else if (action === "close-modal") closeModal(); else if (action === "details") openProductDetails(actionButton.dataset.id);
@@ -2225,6 +2304,37 @@ document.addEventListener("keydown", function(event) {
 async function boot() {
   catalogProducts = [];
   let catalogLoaded = false;
+  if (showcaseView) {
+    // La démo ne charge que deux fichiers figés : 10 articles et 6 inspirations.
+    // Aucun manifeste, flux marchand, répertoire ou catalogue réel n'est consulté.
+    const responses = await Promise.all([
+      fetch("./data/demo-catalog.json", { cache:"no-store" }),
+      fetch("./data/demo-pinterest-pins.json", { cache:"no-store" })
+    ]);
+    if (!responses[0].ok) throw new Error("Base de démonstration indisponible.");
+    if (!responses[1].ok) throw new Error("Inspirations de démonstration indisponibles.");
+    const demoCatalog = await responses[0].json();
+    const demoProducts = (Array.isArray(demoCatalog.products) ? demoCatalog.products : [])
+      .map(normalizeProduct).filter(function(product) { return isMenFit(product); });
+    if (demoProducts.length !== 10 || new Set(demoProducts.map(function(product) { return product.id; })).size !== 10) {
+      throw new Error("La base de démonstration doit contenir exactement 10 articles distincts.");
+    }
+    const demoPins = await responses[1].json();
+    if (demoPins.privacy !== "PUBLIC" || !Array.isArray(demoPins.pins) || demoPins.pins.length !== 6) {
+      throw new Error("La base d'inspirations de démonstration doit contenir exactement 6 épingles publiques.");
+    }
+    catalogProducts = demoProducts;
+    catalogLoaded = true;
+    catalogManifest = null;
+    catalogDirectory = [];
+    pinterestFeed = demoPins;
+    catalogMeta = {
+      status:"demo", productCount:10, liveProductCount:10, curatedProductCount:0,
+      staleProductCount:0, sourceCount:demoCatalog.brandCount || 0, sources:[],
+      syncedAt:demoCatalog.snapshotDate || null,
+      message:"Base de démonstration fixe · 10 articles."
+    };
+  } else {
   try {
     const pinResponse = await fetch("./data/pinterest-pins.json", { cache: "no-store" });
     if (pinResponse.ok) {
@@ -2267,15 +2377,21 @@ async function boot() {
     const response = await fetch("./data/catalog-meta.json", { cache: "no-store" });
     if (response.ok) catalogMeta = await response.json();
   } catch (error) { console.warn("État du catalogue marchand non chargé.", error); }
-  try {
-    const response = await fetch("./data/community-config.json", { cache: "no-store" });
-    if (response.ok) communityConfig = await response.json();
-  } catch (error) { console.warn("Configuration communautaire non chargée.", error); }
-  try {
-    const response = await fetch("./data/ai-agent-config.json", { cache: "no-store" });
-    if (response.ok) aiAgentConfig = await response.json();
-  } catch (error) { console.warn("Configuration du personal shopper IA non chargée.", error); }
-  const stored = await loadState();
+  }
+  // Les configurations personnelles/externes ne sont pas chargées dans la démonstration.
+  if (!showcaseView) {
+    try {
+      const response = await fetch("./data/community-config.json", { cache: "no-store" });
+      if (response.ok) communityConfig = await response.json();
+    } catch (error) { console.warn("Configuration communautaire non chargée.", error); }
+    try {
+      const response = await fetch("./data/ai-agent-config.json", { cache: "no-store" });
+      if (response.ok) aiAgentConfig = await response.json();
+    } catch (error) { console.warn("Configuration du personal shopper IA non chargée.", error); }
+  }
+  // Les vues embarquées du board utilisent un état de démonstration éphémère.
+  // Elles ne lisent ni n'écrivent jamais les favoris, tailles ou interactions personnels.
+  const stored = showcaseView ? null : await loadState();
   const base = createInitialState(catalogProducts);
   state = stored ? Object.assign(base, stored) : base;
   // Keep only products with explicit men's evidence or a confirmed men's-only manual entry.
@@ -2352,10 +2468,36 @@ async function boot() {
       if (page && !catalogLoadedPages.has(page.file)) await loadCatalogPage(pageIndex);
     }
   }
+  if (showcaseView) {
+    // Les dix références sont disponibles dès le départ ; les essais modifient seulement la RAM.
+    state.products = state.products.slice(0, 10);
+    state.likedProducts = [];
+    state.interactions.likes = [];
+    state.interactions.dislikes = [];
+    state.interactions.views = [];
+    state.interactions.saves = [];
+    state.interactions.undoEvents = [];
+    state.interactions.lastAction = null;
+    state.removedFavorites = [];
+    state.savedOutfits = [];
+    state.outfitFeedback = {};
+    state.inspirations = [];
+    state.seenPinterestPins = [];
+    state.settings.discoveryView = String("cards");
+    state.settings.objective = "Tout";
+    state.settings.style = "Tous";
+    state.settings.season = "Toute saison";
+    state.settings.maxPrice = null;
+    state.settings.communitySharing = false;
+    state.settings.aiAgentConsent = false;
+    state.settings.aiAgentAutoRefresh = false;
+    communityConfig = { enabled:false, apiKey:"", projectId:"" };
+    aiAgentConfig = { enabled:false, endpoint:"" };
+  }
   aiAgentLastActionCount = aiAgentActionCount();
   render();
-  updateSaveStatus("Stockage local prêt", "ok");
-  if (state.settings.communitySharing) refreshCommunity(false);
+  updateSaveStatus(showcaseView ? "Mode démo · rien n'est enregistré" : "Stockage local prêt", "ok");
+  if (!showcaseView && state.settings.communitySharing) refreshCommunity(false);
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(function(error) { console.warn("Service worker non activé.", error); });
   }

@@ -6,16 +6,18 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  actions: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
-  group: dressopp-pages
+  group: dressopp-board-pdf-generation
   cancel-in-progress: false
 
 jobs:
   test-and-deploy:
+    if: github.actor != 'github-actions[bot]'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -29,6 +31,33 @@ jobs:
           node-version: "22"
       - name: Run tests
         run: npm test
+      - name: Install Chromium for A3 PDF export
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Verify interactive board embeds without changing supplied PDFs
+        run: DRESSOPP_BOARD_QA_ONLY=1 node scripts/generate-board-pdf.mjs
+      - name: Generate new A3 and SRA3 printer PDFs
+        run: |
+          rm -f board.pdf board-print-a3.pdf
+          node scripts/generate-board-pdf.mjs
+
+      - name: Add print metadata and PDF page boxes
+        run: |
+          python -m pip install --user pypdf
+          python scripts/prepress-pdfs.py
+
+      - name: Remove legacy boards and commit the new PDF deliverables
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- DRESSOPP-Board-A3.pdf DRESSOPP-Board-Imprimeur-SRA3.pdf
+          if git diff --cached --quiet; then
+            echo "The generated print files are already up to date."
+          else
+            git commit -m "Regenerate DRESSOPP presentation and printer PDFs"
+            git push origin HEAD:main
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site

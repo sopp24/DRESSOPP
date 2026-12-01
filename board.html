@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="DRESSOPP — Mode Diligente. Découvre un personal shopper visuel qui affine ton style à partir de tes choix et de tes inspirations.">
+<title>DRESSOPP — Mode Diligente</title>
+<link rel="icon" href="./assets/logo-square.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="./styles.css">
+<style>@font-face{font-family:Poppins;src:url("./assets/fonts/poppins-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url("./assets/fonts/poppins-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Poppins;src:url("./assets/fonts/poppins-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{--red:#f20d28;--white:#f7f5f5;--muted:#aaa}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#050405;color:var(--white);font-family:Poppins,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding:0}
+.board-toolbar{position:sticky;z-index:20;top:0;display:flex;justify-content:flex-end;gap:10px;padding:10px 20px;background:rgba(7,5,6,.96);border-bottom:1px solid #292326;backdrop-filter:blur(14px)}
+.board-toolbar a,.board-toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 15px;border:1px solid #3a3437;border-radius:999px;color:#fff;background:#171416;font:700 11px Poppins,sans-serif;text-decoration:none;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.board-toolbar a:hover{transform:translateY(-1px);border-color:#76656b;background:#211b1e}
+.board-toolbar .pdf-reader-button{border-color:var(--red);background:#ef1027}
+.board-toolbar .pdf-reader-button:hover{background:#ff2338;border-color:#ff5364}
+.demo-mode-banner{display:flex;align-items:center;justify-content:center;gap:12px;width:min(920px,calc(100% - 32px));margin:10px auto 12px;padding:9px 15px;border:1px solid rgba(242,13,40,.38);border-radius:999px;background:rgba(92,0,15,.23);color:#e7dfe1;font-size:11px;line-height:1.35}
+.demo-mode-banner strong{display:inline-flex;align-items:center;justify-content:center;min-height:22px;padding:2px 9px;border-radius:999px;background:var(--red);color:#fff;font-size:9px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
+.crop-sheet,.bleed-underlay{display:none!important}
+.board{position:relative;isolation:isolate;width:min(1480px,calc(100vw - 24px));aspect-ratio:420/297;margin:0 auto 28px;padding:2.5% 3.05% 4.5%;overflow:hidden;background:#070506;display:grid;grid-template-rows:10.8% minmax(0,1fr) 13%;color:var(--white)}
+.board:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 52% -5%,rgba(86,0,14,.3),transparent 42%),linear-gradient(145deg,#080607 0%,#090607 55%,#050405 100%)}
+.board-head{display:grid;grid-template-columns:11% minmax(0,1fr) 8%;column-gap:1.5%;align-items:center;min-width:0;border-bottom:1px solid #35272b;padding-bottom:1.2%}
+.board-logo{display:block;width:min(100%,124px);height:auto;max-height:58px;object-fit:contain;object-position:left center}
+.head-copy{min-width:0}
+.head-title{margin:0;color:#fff;font-size:clamp(39px,4.55vw,68px);font-weight:800;letter-spacing:-.075em;line-height:.91;white-space:nowrap}
+.head-sub{margin:7px 0 0;color:#e0dadd;font-size:clamp(12px,1.2vw,17px);font-weight:400;letter-spacing:-.01em}
+.brand-count{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:13px;border-left:1px solid #46383d}
+.brand-count strong{color:#fff;font-size:clamp(35px,3.7vw,56px);line-height:.84;font-weight:800;letter-spacing:-.075em}
+.brand-count span{display:block;margin-top:9px;color:#d1c8cb;font-size:clamp(7px,.62vw,9px);font-weight:800;line-height:1.35;letter-spacing:.2em}
+.board-main{display:grid;grid-template-columns:18.2fr 36.5fr 41.7fr;column-gap:1.8%;min-width:0;min-height:0;padding:2.8% 0 5.3%}
+.copy-col{display:flex;flex-direction:column;min-width:0;min-height:0;padding:1px 0 0}
+.copy-title{margin:0 0 31px;color:#fff;font-size:clamp(29px,2.65vw,39px);font-weight:800;letter-spacing:-.055em;line-height:1.02}
+.copy-section{min-width:0}
+.copy-section-label{display:block;margin:0 0 7px;color:var(--red);font-size:11px;font-weight:800;letter-spacing:.2em;line-height:1.25;text-transform:uppercase}
+.copy-section p{margin:0;color:#ded8da;font-size:clamp(12px,1.08vw,16px);font-weight:400;line-height:1.43;letter-spacing:-.01em}
+.copy-section.idea{margin-top:43px}
+.copy-punch{margin-top:auto;padding-top:14px;border-top:1px solid #493e42}
+.copy-punch strong{display:block;color:#fff;font-size:clamp(20px,1.8vw,27px);font-weight:800;letter-spacing:-.045em;line-height:1.08}
+.screen-area{display:flex;flex-direction:column;min-width:0;min-height:0}
+.screen-label{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;min-height:54px;color:#fff}
+.screen-label-main strong,.phone-labels strong{display:block;color:#fff;font-size:clamp(18px,1.2vw,20px);font-weight:800;letter-spacing:.13em;line-height:1.15}
+.screen-label-main small,.phone-labels small{display:block;margin-top:6px;color:#b8adb2;font-size:clamp(15px,1vw,17px);font-weight:500;line-height:1.25;letter-spacing:0}
+.screen-label-side{padding-top:3px;color:#aaa1a5;font-size:11px;font-weight:600;letter-spacing:.16em;white-space:nowrap}
+.browser-shell{position:relative;flex:0 0 80%;height:80%;min-height:0;margin-top:16px;overflow:hidden;border:1px solid #494044;border-radius:12px;background:#090708;box-shadow:0 16px 42px rgba(0,0,0,.38)}
+.browser-bar{position:relative;z-index:2;display:flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-bottom:1px solid #393034;background:#1a1618}
+.browser-dot{width:7px;height:7px;border-radius:50%;background:#ef5b63}
+.browser-dot:nth-child(2){background:#f0c44d}.browser-dot:nth-child(3){background:#37c969}
+.browser-url{position:absolute;left:50%;transform:translateX(-50%);width:55%;padding:4px 12px;overflow:hidden;border-radius:999px;background:#090708;color:#a9a0a3;font:8px Arial,sans-serif;text-align:center;white-space:nowrap}
+.browser-screen{position:absolute;top:28px;left:0;display:block;width:1200px;height:1152px;transform:scale(var(--preview-scale,.48));transform-origin:top left;border:0;background:#080607}
+.phone-area{display:flex;flex-direction:column;min-width:0;min-height:0}
+.phone-labels{display:grid;grid-template-columns:1fr 1fr;gap:3.2%;min-height:54px}
+.phone-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3.2%;flex:1;min-height:0;align-items:center}
+.phone-device{position:relative;width:100%;height:92%;min-height:0;padding:6px;border:4px solid #373034;border-radius:42px;background:#050405;overflow:hidden;box-shadow:0 17px 38px rgba(0,0,0,.45)}
+.phone-device:before{content:"";position:absolute;z-index:4;top:6px;left:50%;width:92px;height:24px;transform:translateX(-50%);border-radius:0 0 15px 15px;background:#030303}
+.phone-screen{position:relative;width:100%;height:100%;overflow:hidden;border-radius:32px;background:#080607}
+.phone-screen iframe{position:absolute;top:0;left:0;display:block;width:390px;height:844px;transform:scale(var(--preview-scale,.58));transform-origin:top left;border:0;background:#080607}
+.proof-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6%;min-width:0;min-height:0;padding-top:1.8%}
+.proof-card{min-width:0;padding-top:17px;border-top:2px solid var(--red)}
+.proof-number{display:block;margin-bottom:7px;color:var(--red);font-size:11px;font-weight:800;letter-spacing:.16em}
+.proof-card h3{margin:0 0 9px;color:#fff;font-size:clamp(17px,1.68vw,25px);font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.proof-card p{margin:0;color:#d2cbce;font-size:clamp(11px,1.08vw,16px);font-weight:400;line-height:1.42}
+@media (max-width:760px){
+ .board-toolbar{position:sticky;flex-wrap:wrap;justify-content:center;gap:7px;padding:9px 10px}
+ .board-toolbar a{min-height:35px;padding:0 11px;font-size:10px}
+ .demo-mode-banner{align-items:flex-start;flex-direction:column;gap:5px;width:calc(100% - 24px);margin:9px auto 12px;padding:10px 13px;border-radius:13px;font-size:11px}
+ .board{width:calc(100% - 18px);height:auto;min-height:0;aspect-ratio:auto;margin:0 auto 20px;padding:20px 16px 24px;display:flex;flex-direction:column;gap:27px;overflow:hidden}
+ .board-head{grid-template-columns:66px minmax(0,1fr) 48px;column-gap:10px;min-height:70px;padding-bottom:13px}
+ .board-logo{width:64px;max-height:none}
+ .head-title{font-size:clamp(24px,6.8vw,39px);letter-spacing:-.07em}
+ .head-sub{margin-top:5px;font-size:10px;line-height:1.3}
+ .brand-count{padding-left:7px}
+ .brand-count strong{font-size:23px}
+ .brand-count span{margin-top:5px;font-size:5.3px;letter-spacing:.12em}
+ .board-main{display:flex;flex-direction:column;gap:25px;padding:0}
+ .copy-col{display:flex;gap:0}
+ .copy-title{margin-bottom:25px;font-size:clamp(34px,9vw,42px)}
+ .copy-section-label{font-size:11px}
+ .copy-section p{font-size:14px;line-height:1.48}
+ .copy-section.idea{margin-top:27px}
+ .copy-punch{margin-top:25px;padding-top:12px}
+ .copy-punch strong{font-size:23px}
+ .screen-area{height:auto;min-height:0}
+ .screen-label{min-height:46px}
+ .screen-label-main strong,.phone-labels strong{font-size:15px;letter-spacing:.1em}
+ .screen-label-main small,.phone-labels small{font-size:14px;margin-top:5px}
+ .browser-shell{flex:none;width:100%;height:390px;margin-top:4px}
+ .browser-screen{width:1200px;height:1152px}
+ .phone-area{height:auto;min-height:0}
+ .phone-labels{min-height:42px;gap:10px;margin-bottom:8px}
+ .phone-row{gap:10px;align-items:start}
+ .phone-device{width:100%;height:auto;aspect-ratio:.49;padding:4px;border-width:3px;border-radius:28px}
+ .phone-device:before{top:4px;width:58px;height:15px}
+ .phone-screen{border-radius:22px}
+
+ .proof-row{grid-template-columns:1fr;gap:15px;padding-top:0}
+ .proof-card{padding-top:12px}
+ .proof-number{font-size:10px;margin-bottom:5px}
+ .proof-card h3{font-size:18px;margin-bottom:6px}
+ .proof-card p{font-size:13px}
+}
+@media (min-width:580px) and (max-width:760px){
+ .board{padding:24px 22px 28px}
+ .screen-label-main strong,.phone-labels strong{font-size:16px}
+ .screen-label-main small,.phone-labels small{font-size:14px}
+ .copy-title{font-size:44px}
+ .copy-section p{font-size:15px}
+ .browser-shell{height:680px}
+
+ .phone-device{max-width:235px}
+
+ .proof-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .proof-card h3{font-size:15px}
+ .proof-card p{font-size:11px}
+}
+
+html.board-landscape-active,body.board-landscape-active{overflow:hidden!important;overscroll-behavior:none!important}
+.landscape-button,.landscape-exit,.mobile-board-hint{display:none}
+@media (max-width:760px) {
+ .board-toolbar{position:sticky;flex-wrap:wrap;justify-content:center;gap:7px;padding:9px 10px}
+ .board-toolbar a,.board-toolbar button{min-height:42px;padding:0 12px;font-size:11px}
+ .board-toolbar .landscape-button{display:inline-flex;align-items:center;gap:8px;border-color:var(--red);background:#ef1027;color:#fff;font-size:12px;font-weight:800}
+ .board-toolbar .landscape-button > span:first-child{font-size:20px;line-height:1}
+ .mobile-board-hint{display:block;width:calc(100% - 24px);margin:9px auto 12px;color:#c7bdc1;font-size:12px;line-height:1.45;text-align:center}
+ .board{width:calc(100% - 16px);height:auto;min-height:0;aspect-ratio:auto;margin:0 auto 18px;padding:18px 14px 22px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+ .board-head{grid-template-columns:58px minmax(0,1fr) 42px;column-gap:9px;min-height:66px;padding-bottom:11px}
+ .board-logo{width:56px;max-height:none}
+ .head-title{font-size:clamp(24px,6.8vw,34px);letter-spacing:-.07em}
+ .head-sub{margin-top:5px;font-size:10px;line-height:1.3}
+ .brand-count{padding-left:6px}
+ .brand-count strong{font-size:21px}
+ .brand-count span{margin-top:4px;font-size:5px;letter-spacing:.1em}
+ .board-main{display:flex;flex-direction:column;gap:22px;padding:0}
+ .copy-col{display:flex;gap:0}
+ .copy-title{margin-bottom:20px;font-size:clamp(32px,8.5vw,39px)}
+ .copy-section-label{font-size:11px}
+ .copy-section p{font-size:14px;line-height:1.48}
+ .copy-section.idea{margin-top:23px}
+ .copy-punch{margin-top:22px;padding-top:12px}
+ .copy-punch strong{font-size:22px}
+ .screen-area{height:auto;min-height:0}
+ .screen-label{min-height:44px;gap:8px}
+ .screen-label-main strong,.phone-labels strong{font-size:15px;letter-spacing:.1em}
+ .screen-label-main small,.phone-labels small{font-size:13px;margin-top:5px}
+ .screen-label-side{font-size:9px;letter-spacing:.12em}
+ .browser-shell{flex:none;width:100%;height:clamp(285px,84vw,370px);margin-top:7px;border-radius:11px}
+ .browser-screen{width:1200px;height:1152px}
+ .phone-area{height:auto;min-height:0}
+ .phone-labels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-height:42px;margin-bottom:8px}
+ .phone-labels > div{min-width:0}
+ .phone-labels strong{font-size:13px;letter-spacing:.07em}
+ .phone-labels small{font-size:12px;line-height:1.2}
+ .phone-row{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,55%);gap:12px;align-items:start;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:3px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+ .phone-device{width:100%;height:auto;max-width:none;aspect-ratio:.49;min-height:0;padding:4px;border-width:3px;border-radius:27px;scroll-snap-align:start}
+ .phone-device:before{top:4px;width:58px;height:15px}
+ .phone-screen{border-radius:21px}
+ .proof-row{grid-template-columns:1fr;gap:14px;padding-top:0}
+ .proof-card{padding-top:12px}
+ .proof-number{font-size:10px;margin-bottom:5px}
+ .proof-card h3{font-size:18px;margin-bottom:6px}
+ .proof-card p{font-size:13px}
+ .landscape-exit{display:none}
+}
+.board.is-landscape-mode{
+ position:fixed;z-index:9999;inset:0;width:100vw;height:100dvh;max-width:none;aspect-ratio:auto;margin:0;padding:10px 14px 12px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:9px;overflow:hidden;border:0;background:#070506
+}
+.board.is-landscape-mode .landscape-exit{position:absolute;z-index:10002;top:7px;right:9px;display:inline-flex;align-items:center;justify-content:center;min-height:30px;padding:0 10px;border:1px solid #62545a;border-radius:999px;color:#fff;background:rgba(20,16,18,.94);font:700 10px Poppins,sans-serif;cursor:pointer}
+.board.is-landscape-mode .board-head{grid-template-columns:55px minmax(0,1fr) 48px;min-height:52px;padding:0 0 7px;column-gap:9px}
+.board.is-landscape-mode .board-logo{width:52px;max-height:38px}
+.board.is-landscape-mode .head-title{font-size:clamp(24px,3.8vw,34px)}
+.board.is-landscape-mode .head-sub{margin-top:3px;font-size:10px}
+.board.is-landscape-mode .brand-count{padding-left:6px}
+.board.is-landscape-mode .brand-count strong{font-size:20px}
+.board.is-landscape-mode .brand-count span{margin-top:3px;font-size:5px}
+.board.is-landscape-mode .board-main{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:14px;min-height:0;min-width:0;padding:0}
+.board.is-landscape-mode .copy-col,.board.is-landscape-mode .proof-row{display:none!important}
+.board.is-landscape-mode .screen-area,.board.is-landscape-mode .phone-area{min-height:0;height:100%;overflow:hidden}
+.board.is-landscape-mode .screen-label{min-height:34px}
+.board.is-landscape-mode .screen-label-main strong,.board.is-landscape-mode .phone-labels strong{font-size:13px}
+.board.is-landscape-mode .screen-label-main small,.board.is-landscape-mode .phone-labels small{font-size:11px;margin-top:3px}
+.board.is-landscape-mode .screen-label-side{font-size:8px}
+.board.is-landscape-mode .browser-shell{flex:1 1 auto;width:100%;height:auto;min-height:0;margin-top:5px;border-radius:8px}
+.board.is-landscape-mode .browser-bar{height:20px}
+.board.is-landscape-mode .browser-screen{top:20px}
+.board.is-landscape-mode .phone-labels{min-height:34px;gap:8px;margin-bottom:5px}
+.board.is-landscape-mode .phone-labels strong{font-size:11px;letter-spacing:.04em}
+.board.is-landscape-mode .phone-labels small{font-size:10px}
+.board.is-landscape-mode .phone-row{height:calc(100% - 39px);grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:initial;grid-auto-columns:initial;gap:8px;overflow:hidden;padding:0;align-items:stretch}
+.board.is-landscape-mode .phone-device{height:100%;width:100%;aspect-ratio:unset;min-height:0;padding:3px;border-width:2px;border-radius:20px}
+.board.is-landscape-mode .phone-device:before{top:3px;width:44px;height:12px}
+.board.is-landscape-mode .phone-screen{border-radius:16px}
+@media (orientation:portrait){
+ .board.is-landscape-mode{top:0;left:100vw;right:auto;bottom:auto;width:100dvh;height:100vw;transform:rotate(90deg);transform-origin:top left}
+}
+@media print{
+ .landscape-button,.landscape-exit,.mobile-board-hint{display:none!important}
+ .board.is-landscape-mode{position:relative!important;inset:auto!important;width:420mm!important;height:297mm!important;transform:none!important}
+}
+
+@page{size:A3 landscape;margin:0}
+@media print{
+ html,body{width:420mm;height:297mm;margin:0!important;padding:0!important;background:#070506!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .board-toolbar,.demo-mode-banner{display:none!important}
+ .crop-sheet,.bleed-underlay{display:none}
+ .board{width:420mm;height:297mm;margin:0!important;transform:none!important;box-shadow:none!important;page-break-after:avoid;break-after:avoid}
+ .board *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .browser-shell,.phone-device{box-shadow:none}
+}</style>
+</head>
+<body>
+<div class="board-toolbar">
+  <a href="./" aria-label="Retour à DRESSOPP">← Retour à l'application</a>
+  <a class="pdf-reader-button" href="./DRESSOPP-Board-A3.pdf" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le PDF A3 dans le lecteur PDF">↗ PDF A3</a>
+  <a class="pdf-crop-button" href="./DRESSOPP-Board-Imprimeur-SRA3.pdf" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le PDF imprimeur SRA3 avec 3 mm de fond perdu et traits de coupe">✂ PDF imprimeur SRA3</a>
+  <button class="landscape-button" type="button" id="board-landscape-toggle" aria-pressed="false" aria-controls="presentation-board">
+    <span aria-hidden="true">⛶</span><span>Voir en paysage</span>
+  </button>
+</div>
+<p class="mobile-board-hint">Sur téléphone, passe en plein écran puis mets ton appareil à l’horizontale pour profiter de tous les aperçus.</p>
+<div class="demo-mode-banner" role="status" aria-label="Mode démo isolé">
+  <strong>MODE DÉMO</strong>
+  <span>10 articles et 6 inspirations fixes. Tes essais restent isolés : aucune donnée de ton dressing réel n’est modifiée.</span>
+</div>
+
+<svg class="crop-sheet" viewBox="0 0 450 320" width="450mm" height="320mm" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="#111" stroke-width=".2">
+    <path d="M7 11.5H13 M15 3.5V9.5 M437 11.5H443 M435 3.5V9.5 M7 308.5H13 M15 310.5V316.5 M437 308.5H443 M435 310.5V316.5"/>
+  </g>
+</svg>
+<div class="bleed-underlay" aria-hidden="true"></div>
+<main class="board" id="presentation-board" aria-label="Présentation de DRESSOPP">
+  <button class="landscape-exit" type="button" id="board-landscape-exit" aria-label="Quitter le plein écran">× Quitter le plein écran</button>
+  <header class="board-head">
+    <img class="board-logo" src="./assets/logo-horizontal.png" alt="DRESSOPP">
+    <div class="head-copy">
+      <h1 class="head-title">Mode diligente.</h1>
+      <p class="head-sub">Un personal shopper visuel qui apprend tes goûts.</p>
+    </div>
+    <div class="brand-count" aria-label="255 enseignes représentées">
+      <strong>255</strong>
+      <span>ENSEIGNES<br>REPRÉSENTÉES</span>
+    </div>
+  </header>
+  <section class="board-main">
+    <aside class="copy-col">
+      <h2 class="copy-title">Ton style.<br>Pas une<br>tendance.</h2>
+      <section class="copy-section">
+        <span class="copy-section-label">Contexte</span>
+        <p>Sur les sites de mode, on fait défiler des centaines de pièces sans savoir lesquelles nous ressemblent. On perd du temps, et ce sont les tendances qui choisissent à notre place.</p>
+      </section>
+      <section class="copy-section idea">
+        <span class="copy-section-label">L’idée</span>
+        <p>DRESSOPP apprend de chaque oui, non et favori. Tes inspirations guident la sélection ; les pièces du catalogue donnent vie aux idées.</p>
+      </section>
+      <div class="copy-punch"><strong>Moins chercher.<br>Mieux choisir.</strong></div>
+    </aside>
+    <section class="screen-area" aria-label="Aperçu ordinateur de la fonction Découvrir">
+      <div class="screen-label">
+        <div class="screen-label-main"><strong>DÉCOUVRIR</strong><small>Le swipe sur ordinateur</small></div>
+        <span class="screen-label-side">ORDINATEUR</span>
+      </div>
+      <div class="browser-shell">
+        <div class="browser-bar" aria-hidden="true">
+          <i class="browser-dot"></i><i class="browser-dot"></i><i class="browser-dot"></i>
+          <span class="browser-url">sopp24.github.io / DRESSOPP</span>
+        </div>
+        <iframe class="browser-screen" title="DRESSOPP — Découvrir sur ordinateur" src="./?showcase=discover&amp;boardExport=1" loading="eager"></iframe>
+      </div>
+    </section>
+    <aside class="phone-area" aria-label="Aperçus mobiles">
+      <div class="phone-labels">
+        <div><strong>ENTRAÎNEMENT</strong><small>Affiner ses goûts</small></div>
+        <div><strong>TENUES</strong><small>Composer un look</small></div>
+      </div>
+      <div class="phone-row">
+        <div class="phone-device"><div class="phone-screen">
+          <iframe title="DRESSOPP — Entraînement sur mobile" src="./?showcase=training&amp;boardExport=1" loading="eager"></iframe>
+        </div></div>
+        <div class="phone-device"><div class="phone-screen">
+          <iframe title="DRESSOPP — Tenues sur mobile" src="./?showcase=outfits&amp;boardExport=1" loading="eager"></iframe>
+        </div></div>
+      </div>
+    </aside>
+  </section>
+  <section class="proof-row" aria-label="Trois fonctionnalités principales">
+    <article class="proof-card"><span class="proof-number">01</span><h3>La sélection s’affine</h3><p>Chaque oui, non ou favori fait évoluer les propositions.</p></article>
+    <article class="proof-card"><span class="proof-number">02</span><h3>Les inspirations prennent vie</h3><p>L’IA repère styles, couleurs, matières et coupes dans les images.</p></article>
+    <article class="proof-card"><span class="proof-number">03</span><h3>Les tenues se composent</h3><p>Des pièces du catalogue rapprochées selon tes goûts et ton budget.</p></article>
+  </section>
+</main>
+<script>
+document.querySelectorAll(".browser-shell, .phone-screen").forEach(function(container) {
+  const frame = container.querySelector("iframe");
+  if (!frame) return;
+  const desktopPreview = container.classList.contains("browser-shell");
+  const viewportWidth = desktopPreview ? 1200 : 390;
+  const fit = function() {
+    const landscapeMode = Boolean(document.querySelector(".board.is-landscape-mode"));
+    const viewportHeight = desktopPreview ? (landscapeMode ? 760 : 1152) : 844;
+    const topBarHeight = desktopPreview ? (landscapeMode ? 20 : 28) : 0;
+    const availableWidth = container.clientWidth;
+    const availableHeight = Math.max(0, container.clientHeight - topBarHeight);
+    if (availableWidth <= 0 || availableHeight <= 0) return;
+    frame.style.height = viewportHeight + "px";
+    const scale = Math.min(1, availableWidth / viewportWidth, availableHeight / viewportHeight);
+    const renderedWidth = viewportWidth * scale;
+    const renderedHeight = viewportHeight * scale;
+    frame.style.left = Math.max(0, (availableWidth - renderedWidth) / 2) + "px";
+    frame.style.top = topBarHeight + Math.max(0, (availableHeight - renderedHeight) / 2) + "px";
+    frame.style.setProperty("--preview-scale", String(scale));
+  };
+  fit();
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(fit);
+    observer.observe(container);
+  } else {
+    window.addEventListener("resize", fit, { passive:true });
+  }
+});
+if (new URLSearchParams(window.location.search).get("cropMarks") === "1") {
+  document.documentElement.classList.add("crop-print-mode");
+  const cropStyle = document.createElement("style");
+  cropStyle.textContent = `
+    @page { size: 450mm 320mm; margin: 0; }
+    @media print {
+      html, body {
+        width: 450mm !important;
+        height: 320mm !important;
+        min-height: 320mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        background: #fff !important;
+      }
+      body { position: relative !important; }
+      /* Format fini A3 : 420 x 297 mm, avec 3 mm de fond perdu sur les quatre côtés. */
+      .bleed-underlay {
+        display: block !important;
+        position: absolute !important;
+        z-index: 0 !important;
+        top: 8.5mm !important;
+        left: 12mm !important;
+        width: 426mm !important;
+        height: 303mm !important;
+        background:
+          radial-gradient(ellipse at 52% -5%,rgba(86,0,14,.3),transparent 42%),
+          linear-gradient(145deg,#080607 0%,#090607 55%,#050405 100%),
+          #070506 !important;
+        pointer-events: none !important;
+      }
+      .board {
+        position: absolute !important;
+        z-index: 1 !important;
+        top: 11.5mm !important;
+        left: 15mm !important;
+        width: 420mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+      }
+      .crop-sheet {
+        display: block !important;
+        position: absolute !important;
+        z-index: 999 !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 450mm !important;
+        height: 320mm !important;
+        overflow: visible !important;
+        pointer-events: none !important;
+      }
+    }
+  `;
+  document.head.appendChild(cropStyle);
+}
+
+(function setupBoardLandscapeMode(){
+  const board=document.getElementById("presentation-board");
+  const toggle=document.getElementById("board-landscape-toggle");
+  const exit=document.getElementById("board-landscape-exit");
+  if(!board||!toggle) return;
+  const label=toggle.querySelector("span:last-child");
+  const active=()=>board.classList.contains("is-landscape-mode");
+  function sync(){
+    const on=active();
+    toggle.setAttribute("aria-pressed",String(on));
+    if(label) label.textContent=on?"Quitter le paysage":"Voir en paysage";
+    if(exit) exit.style.display=on?"inline-flex":"none";
+    document.documentElement.classList.toggle("board-landscape-active",on);
+    document.body.classList.toggle("board-landscape-active",on);
+  }
+  async function enter(){
+    board.classList.add("is-landscape-mode");
+    sync();
+    if(typeof board.requestFullscreen==="function"){
+      try{await board.requestFullscreen({navigationUI:"hide"});}catch(error){/* CSS landscape fallback remains active. */}
+    }
+    try{
+      if(screen.orientation&&typeof screen.orientation.lock==="function") await screen.orientation.lock("landscape");
+    }catch(error){/* Some mobile browsers allow fullscreen but not orientation locking. */}
+    sync();
+  }
+  async function leave(){
+    if(document.fullscreenElement&&typeof document.exitFullscreen==="function"){
+      try{await document.exitFullscreen();}catch(error){}
+    }
+    try{if(screen.orientation&&typeof screen.orientation.unlock==="function")screen.orientation.unlock();}catch(error){}
+    board.classList.remove("is-landscape-mode");
+    sync();
+  }
+  toggle.addEventListener("click",()=>active()?leave():enter());
+  if(exit) exit.addEventListener("click",leave);
+  document.addEventListener("fullscreenchange",()=>{
+    if(!document.fullscreenElement&&active()){
+      board.classList.remove("is-landscape-mode");
+      try{if(screen.orientation&&typeof screen.orientation.unlock==="function")screen.orientation.unlock();}catch(error){}
+      sync();
+    }
+  });
+  sync();
+})();
+
+</script>
+
+</body>
+</html>

@@ -3541,3 +3541,879 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 @media (min-width: 851px) {
   .discovery-app-controls .discovery-filter-menu .filter-bar { right: auto; left: 0; }
 }
+
+/* DRESSOPP — lien vers le board de présentation */
+.footer-board-link {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 0, 0, .42);
+  border-radius: 999px;
+  color: #f5f5f5;
+  background: rgba(255, 0, 0, .075);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.footer-board-link:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 0, 0, .85);
+  background: rgba(255, 0, 0, .16);
+}
+.footer-board-mark { color: #ff4a4a; font-size: 13px; line-height: 1; }
+.footer-board-arrow { color: #aaa; font-size: 12px; }
+@media (max-width: 600px) {
+  .app-footer .footer-board-link {
+    width: 100%;
+    min-height: 36px;
+    justify-content: center;
+    order: 2;
+  }
+}
+
+/* Vues réelles intégrées dans le board. Le mode est isolé des données locales. */
+body.showcase-embed,
+body.showcase-embed .app-shell {
+  min-height: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+body.showcase-embed .app-shell { padding-bottom: 0; }
+body.showcase-embed .topbar {
+  min-height: 58px;
+  grid-template-columns: minmax(90px, 1fr) auto minmax(100px, 1fr);
+  gap: 8px;
+  padding: 0 16px;
+}
+body.showcase-embed .brand-logo { width: 34px; height: 34px; }
+body.showcase-embed .nav-link { min-height: 34px; gap: 5px; padding: 0 9px; font-size: 10px; }
+body.showcase-embed .top-actions { gap: 5px; }
+body.showcase-embed .top-actions .footer-legal-link,
+body.showcase-embed .top-actions .icon-button,
+body.showcase-embed .top-actions .add-button { display: none; }
+body.showcase-embed .main-content {
+  width: calc(100% - 30px);
+  min-height: 0;
+  height: calc(100vh - 58px);
+  overflow: auto;
+  padding: 12px 0 18px;
+}
+body.showcase-embed .app-footer { display: none !important; }
+body.showcase-embed .demo-complete-state {
+  border-style: solid;
+  border-color: rgba(255,0,0,.28);
+  background: rgba(255,0,0,.025);
+}
+body.showcase-embed .discovery-page--app .deck-card-wrap { width: min(100%, 510px); }
+body.showcase-embed .discovery-page--app .deck-card-wrap .product-visual { max-height: 260px; min-height: 190px; }
+body.showcase-embed .discovery-page--app .deck-card-wrap .product-info { gap: 9px; padding-top: 12px; }
+body.showcase-embed .discovery-page--app .deck-card-wrap .product-title { font-size: clamp(18px, 2vw, 25px); }
+body.showcase-embed .discovery-page--app .deck-card-wrap .deck-actions { margin-top: 10px; gap: 12px; }
+body.showcase-embed .discovery-page--app .deck-card-wrap .deck-actions .deck-action {
+  width: 42px; height: 42px; min-width: 42px; min-height: 42px;
+}
+body.showcase-embed .discovery-page--app .deck-card-wrap .deck-actions .deck-action-no,
+body.showcase-embed .discovery-page--app .deck-card-wrap .deck-actions .deck-action-yes {
+  width: 52px; height: 52px; min-width: 52px; min-height: 52px;
+}
+@media (max-width: 850px) {
+  body.showcase-embed .app-shell { min-height: 100dvh; height: 100dvh; }
+  body.showcase-embed .main-content {
+    width: calc(100% - 18px);
+    height: calc(100dvh - 76px);
+    min-height: 0;
+    padding: 12px 0 78px;
+  }
+  body.showcase-embed .mobile-nav { display: flex; }
+  body.showcase-embed .discovery-page--app .deck-card-wrap { width: min(100%, 360px); }
+  body.showcase-embed .discovery-page--app .deck-card-wrap .product-visual { max-height: 44dvh; min-height: 150px; }
+  body.showcase-embed .discovery-page--app .deck-card-wrap .product-info { gap: 7px; padding: 9px 4px 0; }
+  body.showcase-embed .discovery-page--app .deck-card-wrap .product-title { font-size: 19px; }
+  body.showcase-embed .discovery-page--app .deck-card-wrap .deck-actions { gap: 8px; margin-top: 7px; }
+  body.showcase-embed .discovery-page--app .deck-card-wrap .deck-actions .deck-action,
+  body.showcase-embed .discovery-page--app .deck-card-wrap .deck-actions .deck-action-no,
+  body.showcase-embed .discovery-page--app .deck-card-wrap .deck-actions .deck-action-yes {
+    width: 42px; height: 42px; min-width: 42px; min-height: 42px;
+  }
+}
+
+
+/* Board embeds hide the save indicator; the interactive notice appears once above the board. */
+body.showcase-embed #save-status { display:none !important; }
+
+
+
+/* Board — aperçu Découvrir desktop calé sur la page de référence A3.
+   Cette variante ne s'applique pas aux aperçus mobiles ni à l'application normale. */
+@media (min-width: 851px) {
+  body.showcase-embed:not(.showcase-embed--mobile) .app-shell {
+    min-height: 100dvh;
+    height: 100dvh;
+    overflow: hidden;
+    padding: 0;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .topbar {
+    min-height: 96px;
+    height: 96px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
+    padding: 0 clamp(16px, 3vw, 36px);
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .brand-logo {
+    width: 144px;
+    height: 69px;
+    max-height: none;
+    object-fit: contain;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .main-content {
+    display: flex;
+    width: calc(100% - 30px);
+    min-width: 0;
+    min-height: 0;
+    height: calc(100dvh - 96px);
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 12px 0 112px;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-page {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    flex: 0 0 auto;
+    gap: 12px;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-app-toolbar {
+    width: 100%;
+    min-height: 38px;
+    align-self: stretch;
+    justify-content: flex-end;
+    margin: 0;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-app-controls {
+    justify-content: flex-end;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe {
+    display: flex;
+    width: min(100%, 760px);
+    min-height: 0;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: flex-start;
+    margin: 0 auto;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-column {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    align-items: center;
+    flex-direction: column;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-card-wrap {
+    width: min(100%, 600px);
+    margin: 0 auto;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-card {
+    padding: 24px 26px 25px;
+    border-radius: 22px;
+    color: #080808;
+    background: #fff;
+    box-shadow: 0 22px 70px rgba(0,0,0,.42);
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-visual {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 1.55 / 1;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #ececec;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-info {
+    position: static;
+    display: flex;
+    padding: 17px 8px 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 11px;
+    color: #111;
+    background: transparent;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-copy {
+    width: 100%;
+    text-align: center;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-title {
+    display: -webkit-box;
+    overflow: hidden;
+    color: #050505;
+    font-size: clamp(18px, 2vw, 24px);
+    font-weight: 850;
+    letter-spacing: -.035em;
+    line-height: 1.12;
+    text-align: center;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-brand-price {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 13px 0 9px;
+    color: #111;
+    font-size: clamp(14px, 1.8vw, 21px);
+    line-height: 1.2;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-brand-price > i {
+    color: #111;
+    font-style: normal;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-attributes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px 15px;
+    color: #151515;
+    font-size: 12px;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-attribute-group > strong {
+    font-size: 12px;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-color-value i {
+    width: 13px;
+    height: 13px;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-original-link {
+    width: min(100%, 490px);
+    min-height: 68px;
+    align-self: center;
+    padding: 5px 7px 5px 18px;
+    color: #090909;
+    background: #eee;
+    font-size: clamp(16px, 2.1vw, 25px);
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .product-original-link > i {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    font-size: 30px;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-actions {
+    position: static;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 0;
+    margin: 32px auto 0;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-action,
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-action-undo,
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-action-no,
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-action-save,
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-action-yes,
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-action-share {
+    width: 88px;
+    height: 88px;
+    min-width: 88px;
+    min-height: 88px;
+    flex: 0 0 88px;
+    border-radius: 50%;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-action-icon {
+    width: 36%;
+    height: 36%;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-hint {
+    position: static;
+    margin: 13px 0 0;
+    color: #777;
+    font-size: 10px;
+    text-align: center;
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .mobile-nav {
+    right: 50%;
+    bottom: 24px;
+    left: auto;
+    display: flex;
+    width: calc(100% - 48px);
+    max-width: none;
+    min-height: 72px;
+    gap: 5px;
+    padding: 8px;
+    transform: translateX(50%);
+  }
+  body.showcase-embed:not(.showcase-embed--mobile) .mobile-nav button {
+    min-width: 0;
+    min-height: 54px;
+    flex: 1 1 0;
+  }
+}
+
+
+/* ==========================================================
+   DRESSOPP — ajustements ciblés de lisibilité
+   Tailles et contrastes renforcés sans modifier la mise en page.
+========================================================== */
+:root {
+  --muted: #b0b0b0;
+  --muted-2: #929292;
+}
+
+/* Navigation, actions et repères généraux */
+.nav-link {
+  color: #c2c2c2;
+  font-size: 12px;
+}
+.add-button,
+.button-primary,
+.button-secondary,
+.button-quiet,
+.button-danger {
+  font-size: 12px;
+}
+.button-small {
+  font-size: 10.5px;
+}
+.top-actions .footer-legal-link {
+  color: #c4c4c4;
+  font-size: 10px;
+}
+.mobile-nav button {
+  color: #b7b7b7;
+}
+.mobile-nav button small {
+  color: inherit;
+  font-size: clamp(8.5px, 2.4vw, 10px);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.app-footer {
+  color: #999;
+  font-size: 10px;
+}
+.footer-board-link {
+  font-size: 10px;
+}
+
+/* Formulaires, filtres et textes d'aide */
+.field label,
+.field-label {
+  color: #bcbcbc;
+  font-size: 10.5px;
+}
+.field input,
+.field select,
+.field textarea,
+.search-input,
+.toolbar select {
+  font-size: 13px;
+}
+.field input::placeholder,
+.field textarea::placeholder,
+.search-input::placeholder {
+  color: #929292;
+  opacity: 1;
+}
+.filter-bar .field input,
+.filter-bar .field select,
+.outfit-extra-filters .field input,
+.outfit-extra-filters .field select {
+  font-size: 12px;
+}
+.field-hint,
+.modal-note,
+.retailer-disclaimer {
+  color: #aaa;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.result-count {
+  color: #b0b0b0;
+  font-size: 11px;
+}
+
+/* Découverte et informations des articles */
+.deck-topline {
+  color: #aaa;
+  font-size: 10px;
+}
+.discovery-level {
+  color: #c0c0c0;
+  font-size: 10px;
+}
+.product-brand {
+  color: #b8b8b8;
+  font-size: 10px;
+}
+.product-meta {
+  color: #b5b5b5;
+  font-size: 11px;
+}
+.product-source {
+  color: #c0c0c0;
+  font-size: 11px;
+}
+.photo-label {
+  font-size: 10px;
+}
+.grid-content .product-brand {
+  color: #b9b9b9;
+  font-size: 10px;
+}
+.product-grid .grid-card .product-meta {
+  color: #bcbcbc !important;
+  font-size: 11.5px;
+}
+.inspiration-copy small,
+.pinterest-status-strip span,
+.pinterest-status-strip small {
+  color: #b0b0b0;
+  font-size: 10.5px;
+}
+.inspiration-tags span {
+  color: #d0d0d0;
+  font-size: 9.5px;
+}
+.aside-title span,
+.aside-card p,
+.empty-state p,
+.connector-item small,
+.connector-item p,
+.stat-box small {
+  color: #b0b0b0;
+}
+.aside-title span,
+.connector-item small {
+  font-size: 10.5px;
+}
+.aside-card p,
+.empty-state p,
+.connector-item p {
+  font-size: 12px;
+}
+.stat-box small {
+  font-size: 10px;
+}
+.source-note {
+  color: #c2c2c2;
+  font-size: 11px;
+}
+.catalog-status-main > small,
+.catalog-status-side > span,
+.retailer-group h3 {
+  color: #b5b5b5;
+  font-size: 11px;
+}
+.catalog-status .eyebrow,
+.retailer-directory .eyebrow {
+  color: #c0c0c0;
+  font-size: 10px;
+}
+
+/* Conseils visibles sur la carte de découverte mobile */
+.discovery-page--app .deck-hint,
+.discovery-page--app .deck-hint-touch {
+  color: rgba(255,255,255,.9);
+  font-size: 10px !important;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+.discovery-page--app .swipe-category {
+  font-size: 9.5px;
+}
+.discovery-page--app .product-details-pill {
+  font-size: 10.5px;
+}
+.discovery-page--app .product-card-links .product-original-link {
+  font-size: 10px;
+}
+
+/* Tenues : les descriptions et les métadonnées restent secondaires,
+   mais ne doivent plus être difficiles à lire. */
+.outfit-feedback > span {
+  color: #c4c4c4;
+  font-size: 11px;
+}
+.outfit-rate-button small,
+.outfit-feedback-summary span {
+  color: #c0c0c0;
+  font-size: 10px;
+}
+.outfit-reference-copy p,
+.outfit-detail-reference p,
+.outfit-detail-footer p,
+.outfit-carousel-copy p,
+.outfit-proposal-copy p {
+  color: #b5b5b5;
+  font-size: 11px !important;
+  line-height: 1.55;
+}
+.outfit-column h3 {
+  color: #e2e2e2;
+  font-size: 11px !important;
+}
+.outfit-piece small,
+.outfit-piece span {
+  color: #b0b0b0 !important;
+  font-size: 10px !important;
+  line-height: 1.45;
+}
+.outfit-piece strong {
+  color: #f0f0f0;
+  font-size: 11px !important;
+}
+.outfit-piece button,
+.outfit-proposal-actions .button-small,
+.outfit-carousel-actions .button-small {
+  font-size: 10px !important;
+}
+.outfit-proposal-copy .eyebrow,
+.outfit-detail-reference .eyebrow {
+  font-size: 9px !important;
+}
+.outfit-proposal-meta span,
+.outfit-detail-toolbar small,
+.outfit-carousel-copy .product-brand,
+.outfit-in-wardrobe,
+.outfit-saved-label,
+.outfit-missing-note {
+  color: #b5b5b5;
+  font-size: 10px !important;
+}
+.outfit-style-option span {
+  color: #c5c5c5;
+  font-size: 10px !important;
+}
+.outfit-filter-heading small,
+.outfit-filter-label {
+  color: #bcbcbc;
+  font-size: 10px !important;
+}
+.outfit-filter-note {
+  color: #aaa;
+  font-size: 10.5px !important;
+  line-height: 1.55;
+}
+.outfit-quick-feedback button {
+  color: #bcbcbc;
+}
+
+/* Panneaux d'information et états secondaires */
+.ai-agent-result-note,
+.ai-agent-hints,
+.ai-agent-disclaimer,
+.ai-agent-guide,
+.ai-agent-product-reason {
+  color: #b0b0b0;
+  font-size: 11px;
+}
+.ai-agent-status {
+  color: #c0c0c0;
+  font-size: 10.5px;
+}
+.details-copy .product-freshness {
+  color: #b0b0b0;
+}
+.detail-row {
+  font-size: 12px;
+}
+.status-pill {
+  color: #c4c4c4;
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .mobile-nav button small {
+    font-size: clamp(8px, 2.4vw, 9.5px);
+  }
+  .top-actions .footer-legal-link {
+    color: #d0d0d0;
+    font-size: 9.5px;
+  }
+  .add-button {
+    font-size: 10px;
+  }
+  .app-footer {
+    font-size: 9.5px;
+  }
+}
+
+
+/* ==========================================================
+   DRESSOPP BOARD EXPORT — interface plus lisible dans les
+   fenêtres ordinateur et téléphone des PDF A3 / SRA3.
+   Ce mode est activé uniquement par ?boardExport=1.
+========================================================== */
+body.showcase-embed--export .filter-menu-trigger {
+  min-height: 48px;
+  gap: 11px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 750;
+}
+body.showcase-embed--export .filter-menu-trigger > span:first-child { font-size: 21px; }
+body.showcase-embed--export .filter-active-dot { width: 8px; height: 8px; }
+body.showcase-embed--export .filter-bar .field label,
+body.showcase-embed--export .outfit-filter-label,
+body.showcase-embed--export .field-label { font-size: 13px; }
+body.showcase-embed--export .filter-bar .field select,
+body.showcase-embed--export .filter-bar .field input,
+body.showcase-embed--export .outfit-extra-filters select,
+body.showcase-embed--export .outfit-extra-filters input { min-height: 44px; font-size: 14px; }
+body.showcase-embed--export .button-primary,
+body.showcase-embed--export .button-secondary,
+body.showcase-embed--export .button-quiet,
+body.showcase-embed--export .button-small { font-size: 13px; }
+body.showcase-embed--export .outfit-style-option span {
+  min-height: 36px;
+  padding: 0 13px;
+  font-size: 12px !important;
+}
+body.showcase-embed--export .outfit-filter-heading strong { font-size: 16px; }
+body.showcase-embed--export .outfit-filter-heading small,
+body.showcase-embed--export .outfit-filter-heading .eyebrow,
+body.showcase-embed--export .outfit-filter-note { font-size: 12px !important; }
+body.showcase-embed--export .outfit-proposal-actions .button-small {
+  min-height: 38px;
+  padding: 0 12px;
+  font-size: 12px !important;
+}
+body.showcase-embed--export .outfit-quick-feedback button {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+}
+body.showcase-embed--export .outfit-piece strong { font-size: 13px !important; }
+body.showcase-embed--export .outfit-piece small,
+body.showcase-embed--export .outfit-piece span { font-size: 12px !important; }
+
+@media (min-width: 851px) {
+  body.showcase-embed--export .topbar .nav-link {
+    min-height: 48px;
+    gap: 10px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  body.showcase-embed--export .topbar .nav-icon { font-size: 22px; }
+  body.showcase-embed--export .topbar .nav-icon svg { width: 22px; height: 22px; }
+  body.showcase-embed--export .top-actions .icon-button {
+    width: 46px;
+    height: 46px;
+    font-size: 22px;
+  }
+  body.showcase-embed--export .top-actions .add-button {
+    min-height: 46px;
+    padding: 0 15px;
+    font-size: 13px;
+  }
+  body.showcase-embed--export .discovery-layout--swipe .product-title {
+    font-size: clamp(25px, 2.45vw, 31px);
+    line-height: 1.15;
+  }
+  body.showcase-embed--export .discovery-layout--swipe .product-brand-price {
+    gap: 16px;
+    margin: 20px 0 17px;
+    font-size: clamp(19px, 2vw, 24px);
+  }
+  body.showcase-embed--export .discovery-layout--swipe .product-brand-price > i { font-size: 22px; }
+  body.showcase-embed--export .discovery-layout--swipe .product-attributes { gap: 9px 16px; font-size: 15px; }
+  body.showcase-embed--export .discovery-layout--swipe .product-attribute-group > strong { font-size: 15px; }
+  body.showcase-embed--export .discovery-layout--swipe .product-color-value { font-size: 14px; }
+  body.showcase-embed--export .discovery-layout--swipe .product-color-value i { width: 17px; height: 17px; }
+  body.showcase-embed--export .discovery-layout--swipe .product-original-link {
+    min-height: 72px;
+    padding: 6px 8px 6px 18px;
+    font-size: clamp(18px, 2vw, 24px);
+  }
+  body.showcase-embed--export .discovery-layout--swipe .product-original-link > i {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+    font-size: 34px;
+  }
+  body.showcase-embed--export .discovery-layout--swipe .deck-actions {
+    gap: 18px;
+    margin-top: 24px;
+  }
+  body.showcase-embed--export .discovery-layout--swipe .deck-action,
+  body.showcase-embed--export .discovery-layout--swipe .deck-action-undo,
+  body.showcase-embed--export .discovery-layout--swipe .deck-action-no,
+  body.showcase-embed--export .discovery-layout--swipe .deck-action-save,
+  body.showcase-embed--export .discovery-layout--swipe .deck-action-yes,
+  body.showcase-embed--export .discovery-layout--swipe .deck-action-share {
+    width: 98px;
+    height: 98px;
+    min-width: 98px;
+    min-height: 98px;
+    flex-basis: 98px;
+  }
+  body.showcase-embed--export .discovery-layout--swipe .deck-action-icon { width: 43%; height: 43%; }
+  body.showcase-embed--export .discovery-layout--swipe .deck-hint { font-size: 13px; }
+  body.showcase-embed--export .mobile-nav { min-height: 78px; }
+  body.showcase-embed--export .mobile-nav button { min-height: 60px; }
+  body.showcase-embed--export .mobile-nav button span { font-size: 26px; }
+  body.showcase-embed--export .mobile-nav button span svg { width: 25px; height: 25px; }
+  body.showcase-embed--export .mobile-nav button small { font-size: 12px; font-weight: 700; }
+}
+
+
+/* Export desktop : dépasser la spécificité du preset desktop historique. */
+@media (min-width: 851px) {
+  body.showcase-embed--export:not(.showcase-embed--mobile) .discovery-layout--swipe .product-title {
+    font-size: clamp(26px,2.45vw,32px) !important;
+    line-height: 1.15;
+  }
+  body.showcase-embed--export:not(.showcase-embed--mobile) .discovery-layout--swipe .product-brand-price {
+    gap: 16px;
+    margin: 20px 0 17px;
+    font-size: clamp(21px,2vw,25px) !important;
+  }
+  body.showcase-embed--export:not(.showcase-embed--mobile) .discovery-layout--swipe .product-attributes {
+    gap: 9px 16px;
+    font-size: 16px !important;
+  }
+  body.showcase-embed--export:not(.showcase-embed--mobile) .discovery-layout--swipe .product-attribute-group > strong { font-size: 16px !important; }
+  body.showcase-embed--export:not(.showcase-embed--mobile) .discovery-layout--swipe .product-original-link {
+    min-height: 76px !important;
+    font-size: 23px !important;
+  }
+  body.showcase-embed--export:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-actions .deck-action {
+    width: 98px !important;
+    height: 98px !important;
+    min-width: 98px !important;
+    min-height: 98px !important;
+    flex-basis: 98px !important;
+  }
+  body.showcase-embed--export:not(.showcase-embed--mobile) .discovery-layout--swipe .deck-actions .deck-action-icon {
+    width: 45% !important;
+    height: 45% !important;
+  }
+}
+
+@media (max-width: 850px) {
+  body.showcase-embed--export .topbar {
+    min-height: 72px;
+    grid-template-columns: 1fr auto;
+    padding: 0 17px;
+  }
+  body.showcase-embed--export .brand-logo { width: 44px; height: 44px; }
+  body.showcase-embed--export .main-content {
+    width: calc(100% - 22px);
+    height: calc(100dvh - 154px);
+    padding: 11px 0 16px;
+  }
+  body.showcase-embed--export .mobile-nav {
+    right: 8px;
+    left: 8px;
+    bottom: max(8px,env(safe-area-inset-bottom));
+    min-height: 66px;
+    gap: 3px;
+    padding: 7px 5px;
+    border-radius: 17px;
+  }
+  body.showcase-embed--export .mobile-nav button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 54px;
+    gap: 4px;
+    border-radius: 11px;
+  }
+  body.showcase-embed--export .mobile-nav button span { font-size: 23px; line-height: 1; }
+  body.showcase-embed--export .mobile-nav button span svg { width: 23px; height: 23px; }
+  body.showcase-embed--export .mobile-nav button small { font-size: 11px; font-weight: 700; }
+  body.showcase-embed--export .discovery-page--app { gap: 11px; }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap { width: min(100%, 370px); }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap .product-visual {
+    max-height: 24dvh;
+    min-height: 128px;
+  }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap .product-info {
+    gap: 10px;
+    padding: 12px 5px 0;
+  }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap .product-title {
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap .product-meta { font-size: 13px; }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap .product-brand-price {
+    margin: 9px 0;
+    gap: 9px;
+    font-size: 16px;
+  }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap .product-attributes { font-size: 13px; }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap .product-attribute-group > strong { font-size: 13px; }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap .product-color-value { font-size: 12px; }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap .product-color-value i { width: 15px; height: 15px; }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap .product-original-link {
+    min-height: 48px;
+    padding: 5px 6px 5px 12px;
+    font-size: 14px;
+  }
+  body.showcase-embed--export .discovery-page--app .deck-card-wrap .product-original-link > i {
+    width: 38px; height: 38px; flex-basis: 38px; font-size: 24px;
+  }
+  body.showcase-embed--export .discovery-page--app .deck-actions {
+    gap: 10px;
+    margin-top: 10px;
+    padding: 8px 0 4px;
+  }
+  body.showcase-embed--export .discovery-page--app .deck-action,
+  body.showcase-embed--export .discovery-page--app .deck-action-undo,
+  body.showcase-embed--export .discovery-page--app .deck-action-no,
+  body.showcase-embed--export .discovery-page--app .deck-action-save,
+  body.showcase-embed--export .discovery-page--app .deck-action-yes,
+  body.showcase-embed--export .discovery-page--app .deck-action-share {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    min-height: 52px;
+    flex-basis: 52px;
+  }
+  body.showcase-embed--export .discovery-page--app .deck-action-icon { width: 46%; height: 46%; }
+  body.showcase-embed--export .discovery-page--app .deck-hint,
+  body.showcase-embed--export .discovery-page--app .deck-hint-touch { font-size: 12px !important; }
+  body.showcase-embed--export .discovery-app-toolbar { min-height: 48px; }
+  body.showcase-embed--export .discovery-app-controls .filter-menu-trigger {
+    min-height: 44px;
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  body.showcase-embed--export .discovery-app-controls .filter-menu-trigger > span:first-child { font-size: 20px; }
+  body.showcase-embed--export .discovery-view-toggle { width: 44px; height: 44px; flex-basis: 44px; }
+  body.showcase-embed--export .training-support { gap: 12px; }
+  body.showcase-embed--export .deck-topline { font-size: 11px; }
+  body.showcase-embed--export .page-heading h1 { font-size: 22px; }
+  body.showcase-embed--export .page-heading p { font-size: 13px; line-height: 1.45; }
+  body.showcase-embed--export .outfit-style-option span { min-height: 34px; padding: 0 12px; font-size: 11px !important; }
+  body.showcase-embed--export .outfit-filter-heading strong { font-size: 15px; }
+  body.showcase-embed--export .outfit-filter-heading small,
+  body.showcase-embed--export .outfit-filter-heading .eyebrow,
+  body.showcase-embed--export .outfit-filter-label { font-size: 11px !important; }
+  body.showcase-embed--export .outfit-proposal-actions { gap: 8px; }
+  body.showcase-embed--export .outfit-proposal-actions .button-small { min-height: 36px; font-size: 11px !important; }
+}
