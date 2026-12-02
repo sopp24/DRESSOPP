@@ -138,6 +138,8 @@ Le tableau de référence est [sopppx24 / mode](https://fr.pinterest.com/sopppx2
 
 La synchronisation utilise l'API officielle Pinterest v5. Le Worker Cloudflare analyse les images publiques accessibles sur le CDN Pinterest et renvoie des éléments structurés : public, résumé, styles, couleurs, matières, coupes, motifs, pièces visibles, détails, silhouette, superpositions, saisons et formules de tenue.
 
+Une seconde analyse, **photo contre photo**, complète ce travail sur le principe de Google Lens et sans aucun coût. Les vêtements visibles sur chaque Pin sont segmentés, puis comparés aux photos du catalogue avec un modèle d'embeddings spécialisé mode (Marqo-FashionSigLIP), exécuté en local dans GitHub Actions. Le résultat est publié dans `data/pinterest-visual.json` ; voir [docs/PINTEREST.md](docs/PINTEREST.md#analyse-photo-des-pièces-recherche-par-image-gratuite).
+
 Ces analyses alimentent le moteur de découverte et les rapprochements entre les inspirations et les produits. Un Pin reste une source d'inspiration : il n'est jamais transformé en fiche marchande, prix ou lien produit fictif.
 
 ### Mode démo du board

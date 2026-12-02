@@ -37,8 +37,8 @@
         <a class="footer-legal-link" href="./privacy.html">Politique de confidentialité</a>
         
         <button class="icon-button" type="button" data-view="profile" aria-label="Mon profil" title="Mon profil"><span>◉</span></button>
-        <button class="icon-button" type="button" data-view="settings" aria-label="Paramètres" title="Paramètres"><span>⚙</span></button>
-        <button class="add-button" type="button" data-action="add-product"><span>＋</span><span>Ajouter un article</span></button>
+        <button class="icon-button" type="button" data-view="settings" aria-label="Réglages" title="Réglages"><span>⚙</span></button>
+        <button class="add-button" type="button" data-action="add-product" aria-label="Ajouter un article" title="Ajouter un article"><span aria-hidden="true">＋</span><span>Ajouter un article</span></button>
       </div>
     </header>
     <main id="app-main" class="main-content" tabindex="-1">
@@ -51,13 +51,14 @@
         <span class="footer-board-label">Découvrir le board</span>
         <span class="footer-board-arrow" aria-hidden="true">↗</span>
       </a>
+      <a class="footer-legal-link footer-privacy-link" href="./privacy.html">Confidentialité</a>
       <span class="save-status" id="save-status"><i class="status-dot"></i><span>Stockage local prêt</span></span>
     </footer>
   </div>
-  <nav class="mobile-nav" aria-label="Navigation mobile">
-    <button type="button" data-view="discover" class="is-active"><span aria-hidden="true">✳</span><small>Pour toi</small></button>
-    <button type="button" data-view="wardrobe"><span aria-hidden="true"><svg viewBox="0 0 24 18" width="18" height="18" fill="currentColor" focusable="false"><path d="M12 17C10.7 15.9 3 10 2 6.6 1 3.1 3.3 1 6.7 1c2.3 0 4.2 1.2 5.3 3 1.1-1.8 3-3 5.3-3 3.4 0 5.7 2.1 4.7 5.6-1 3.4-8.7 9.3-10 10.4Z"/></svg></span><small>Vêtements</small></button>
-    <button type="button" data-view="training"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span><small>Training</small></button>
+  <nav class="mobile-nav" aria-label="Navigation principale">
+    <button type="button" data-view="discover" class="is-active"><span aria-hidden="true">✳</span><small>Découvrir</small></button>
+    <button type="button" data-view="wardrobe"><span aria-hidden="true"><svg viewBox="0 0 24 18" width="18" height="18" fill="currentColor" focusable="false"><path d="M12 17C10.7 15.9 3 10 2 6.6 1 3.1 3.3 1 6.7 1c2.3 0 4.2 1.2 5.3 3 1.1-1.8 3-3 5.3-3 3.4 0 5.7 2.1 4.7 5.6-1 3.4-8.7 9.3-10 10.4Z"/></svg></span><small>Vêtements</small><span class="nav-count" id="wardrobe-count-mobile" hidden>0</span></button>
+    <button type="button" data-view="training"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 9v6M6 7v10M18 7v10M21 9v6M6 12h12"/></svg></span><small>Entraînement</small></button>
     <button type="button" data-view="outfits"><span aria-hidden="true">✦</span><small>Tenues</small><span class="nav-count" id="outfit-count-mobile">0</span></button>
     <button type="button" data-view="profile"><span aria-hidden="true">◉</span><small>Profil</small></button>
     <button type="button" data-view="settings"><span aria-hidden="true">⚙</span><small>Réglages</small></button>

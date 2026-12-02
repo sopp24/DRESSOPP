@@ -4417,3 +4417,211 @@ body.showcase-embed--export .outfit-piece span { font-size: 12px !important; }
   body.showcase-embed--export .outfit-proposal-actions { gap: 8px; }
   body.showcase-embed--export .outfit-proposal-actions .button-small { min-height: 36px; font-size: 11px !important; }
 }
+
+/* ==========================================================
+   Audit UX global — couche finale de lisibilité et d'accessibilité.
+   (Placée en dernier pour primer sur les passes précédentes ;
+   les vues d'export du board gardent leurs propres réglages.)
+========================================================== */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+/* Le focus programmatique posé sur <main> après un changement d'écran ne doit pas dessiner un cadre blanc autour de la page. */
+.main-content:focus,
+.main-content:focus-visible { outline: none; }
+
+/* Navigation basse : libellés français complets, lisibles et largeur répartie selon le texte. */
+body:not(.showcase-embed--export) .mobile-nav {
+  background:
+    radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.06),transparent 48%),
+    rgba(16,17,21,.86);
+}
+body:not(.showcase-embed--export) .mobile-nav button { flex: 1 1 auto; min-width: 0; color: #c9c9c9; }
+body:not(.showcase-embed--export) .mobile-nav button.is-active { color: #fff; }
+body:not(.showcase-embed--export) .mobile-nav button small {
+  font-size: 10px;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+@media (max-width: 374px) {
+  body:not(.showcase-embed--export) .mobile-nav button small { font-size: 9px; letter-spacing: -.03em; }
+}
+body:not(.showcase-embed--export) .mobile-nav button .nav-count {
+  top: 2px;
+  right: 50%;
+  min-width: 16px;
+  height: 16px;
+  margin-right: -20px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* Lien de confidentialité : dans le pied de page plutôt qu'en tête sur petit écran. */
+.footer-privacy-link { font-size: inherit; letter-spacing: inherit; }
+@media (max-width: 850px) {
+  .top-actions .footer-legal-link { display: none !important; }
+}
+
+/* Cibles tactiles : au moins 40 px partout, 44 px sur écran tactile. */
+.outfit-quick-feedback button { width: 40px; height: 40px; font-size: 14px; }
+.outfit-proposal-actions .button-small,
+.outfit-carousel-actions .button-small { min-height: 38px; }
+@media (pointer: coarse) {
+  .button-small,
+  .outfit-proposal-actions .button-small,
+  .outfit-carousel-actions .button-small { min-height: 44px; }
+  .outfit-quick-feedback button { width: 44px; height: 44px; }
+  .mini-icon-button { min-width: 44px; min-height: 44px; }
+}
+
+/* Profil : le libellé de chaque préférence est un vrai <label>. */
+.preference-block h3 label { display: block; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+
+/* Garde-robe : compteur aligné et état « aucun résultat » compact. */
+.toolbar .result-count { align-self: center; color: #b0b0b0; }
+.empty-state--compact { min-height: 0; padding: 32px 18px; }
+
+/* Entraînement : grille d'épingles qui respire et liste repliée par défaut. */
+.training-pins-panel .inspiration-grid { grid-template-columns: repeat(auto-fill,minmax(220px,1fr)); }
+.training-pins-panel:not(.is-expanded) .inspiration-card:nth-child(n+9) { display: none; }
+.training-pins-more { display: flex; justify-content: center; padding-top: 4px; }
+@media (max-width: 600px) {
+  .training-pins-panel .inspiration-grid { grid-template-columns: minmax(0,1fr); }
+  .training-pins-panel:not(.is-expanded) .inspiration-card:nth-child(n+5) { display: none; }
+}
+
+/* Cartes d'épingle : actions qui passent à la ligne au lieu d'écraser « Voir le Pin » mot par mot. */
+.inspiration-card { display: flex; flex-direction: column; }
+.inspiration-copy { display: flex; flex: 1 1 auto; flex-direction: column; }
+.inspiration-copy .grid-bottom { flex-wrap: wrap; justify-content: flex-start; margin-top: auto; padding-top: 12px; }
+.inspiration-copy .grid-bottom > * { white-space: nowrap; }
+.inspiration-copy .grid-bottom .pin-compose-button { flex: 1 0 100%; justify-content: center; order: -1; }
+.inspiration-image .image-fallback { width: 100%; }
+
+/* Pièces repérées : une liste sobre plutôt que des pastilles multi-lignes. */
+.inspiration-piece-analysis { margin-top: 12px; }
+.inspiration-piece-analysis > small { display: block; margin-bottom: 6px; color: #d0d0d0; font-size: 10.5px; font-weight: 700; }
+.inspiration-piece-analysis .inspiration-tags { display: grid; gap: 0; margin-top: 0; }
+.inspiration-piece-analysis .inspiration-tags span {
+  padding: 6px 0;
+  border-top: 1px solid rgba(255,255,255,.07);
+  border-radius: 0;
+  color: #b8b8b8;
+  background: none;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+.inspiration-piece-analysis .inspiration-tags span strong { display: inline; margin: 0; color: #f0f0f0; font-size: inherit; white-space: normal; }
+.inspiration-copy .grid-bottom > a,
+.inspiration-copy .grid-bottom > button:not(.pin-compose-button) { flex: 1 1 auto; justify-content: center; padding-right: 10px; padding-left: 10px; }
+
+/* Entraînement sur ordinateur : la photo est plafonnée pour que les boutons de vote restent proches de l'écran. */
+@media (min-width: 851px) {
+  body:not(.showcase-embed) .discovery-page:not(.discovery-page--app) .discovery-layout--swipe .deck-card-wrap .product-visual {
+    aspect-ratio: auto;
+    height: clamp(240px, 34vh, 400px);
+  }
+}
+
+/* Liens texte et cases à cocher : zone cliquable plus confortable. */
+.app-footer .footer-legal-link { display: inline-block; padding: 10px 0; }
+.settings-checkbox input[type="checkbox"],
+#ai-agent-consent,
+#ai-agent-auto { width: 18px; height: 18px; flex: 0 0 18px; accent-color: var(--accent); }
+
+/* Board (export) : libellés français complets dans la barre du téléphone, sans troncature. */
+body.showcase-embed--export.showcase-embed--mobile .mobile-nav button { flex: 1 1 auto; min-width: 0; padding-right: 1px; padding-left: 1px; }
+body.showcase-embed--export.showcase-embed--mobile .mobile-nav button small { letter-spacing: -.035em; text-overflow: clip; }
+
+/* ——— Analyse photo des Pins (segmentation + articles ressemblants, façon recherche par image) ——— */
+.lens-hotspot {
+  position: absolute;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgba(10,10,10,.55);
+  box-shadow: 0 0 0 4px rgba(255,255,255,.22), 0 2px 8px rgba(0,0,0,.45);
+  pointer-events: auto;
+}
+.lens-hotspot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #fff;
+}
+.lens-pieces { margin-top: 12px; }
+.lens-pieces > small { display: block; margin-bottom: 6px; color: #d0d0d0; font-size: 10.5px; font-weight: 700; }
+.lens-pieces ul { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.lens-piece {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(255,255,255,.07);
+}
+.lens-swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  background: var(--swatch, #777);
+}
+.lens-piece-label { min-width: 0; color: #b8b8b8; font-size: 11px; line-height: 1.3; }
+.lens-piece-label strong { color: #f0f0f0; font-weight: 700; }
+.lens-matches { display: flex; gap: 5px; }
+.lens-match {
+  display: block;
+  width: 40px;
+  height: 48px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease;
+}
+.lens-match:hover, .lens-match:focus-visible { border-color: #fff; transform: translateY(-1px); }
+.lens-match img { width: 100%; height: 100%; object-fit: cover; }
+.lens-match .image-fallback { min-height: 0; height: 100%; }
+.lens-match .image-fallback small { display: none; }
+.lens-no-match { display: block; margin-top: 2px; color: #7d7d82; font-size: 10px; }
+.outfit-detail-reference .lens-pieces { margin-top: 10px; }
+.outfit-detail-reference .lens-piece { min-height: 44px; }
+.outfit-visual-match {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  z-index: 2;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #111;
+  background: rgba(255,255,255,.88);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.outfit-visual-match.is-strong { color: #fff; background: rgba(12,12,12,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
+@media (max-width: 520px) {
+  .lens-match { width: 36px; height: 44px; }
+  .lens-matches { gap: 4px; }
+}
+@media (pointer: coarse) {
+  .lens-match { width: 44px; height: 52px; }
+}
+@media (max-width: 640px) {
+  .outfit-detail-reference .lens-piece { grid-template-columns: 14px minmax(0, 1fr); }
+  .outfit-detail-reference .lens-matches { grid-column: 1 / -1; flex-wrap: wrap; }
+}

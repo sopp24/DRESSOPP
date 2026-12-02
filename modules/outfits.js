@@ -1,4 +1,15 @@
 import { isMenFit } from "./audience.js";
+import { visualMatchStrength, visualRegionSlots } from "./visual-match.js";
+
+// Poids de la ressemblance visuelle (segmentation + embeddings FashionSigLIP, voir scripts/pinterest-visual-match.mjs).
+// Une fiche en tête des correspondances d'une pièce du Pin gagne jusqu'à VISUAL_MATCH_WEIGHT points (les scores texte
+// vont d'environ 10 à 70) : c'est le signal le plus fiable, car il compare les photos elles-mêmes au lieu des attributs
+// texte souvent incomplets des marchands. Une photo comparée et jugée différente coûte 30 % de ce poids.
+export const VISUAL_MATCH_WEIGHT = 42;
+export function visualMatchFor(product, pin) {
+  const visual = pin && pin.visualMatch;
+  return visual ? visualMatchStrength(product, visual, productSlot(product)) : 0;
+}
 
 const STYLE_HINTS = {
   "Classique": ["classique", "minimal", "minimaliste", "basique", "timeless", "clean"],
@@ -125,7 +136,22 @@ export function inferPinterestTags(pin) {
   return unique([].concat(features.styleTags, features.colors, features.materials, features.cuts, features.patterns));
 }
 
+const NON_WEARABLE = /\b(cirages?|polish|entretien|briquets?|lighters?|ornaments?|trays?|bougies?|candles?|mugs?|posters?|stickers?)\b/;
+// Nom sans la marque : « Nudie Jeans Barney Worker Overshirt » ne doit pas être lu comme un jean.
+function nameWithoutBrand(product) {
+  const name = String(product && product.name || "");
+  const brand = String(product && product.brand || "").trim();
+  // Certaines fiches répètent le nom complet dans le champ marque : on ne retire alors rien.
+  return brand.length > 2 && brand.length < name.length * .7 ? name.replace(new RegExp(brand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig"), " ") : name;
+}
 export function productSlot(product) {
+  if (NON_WEARABLE.test(String(product && product.name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase())) return "other";
+  // 1. Le premier vêtement cité dans le nom fait foi (« Chemise convertible », « Sweat col montant zippé ») :
+  //    une description qui suggère « à porter avec un jean » ne doit pas transformer un haut en bas.
+  const family = garmentFamily(nameWithoutBrand(product));
+  if (family && FAMILY_SLOTS[family]) return FAMILY_SLOTS[family];
+  const categoryFamily = garmentFamily(product && product.category);
+  if (categoryFamily && FAMILY_SLOTS[categoryFamily]) return FAMILY_SLOTS[categoryFamily];
   const nameText = clean([product.name,product.description].join(" "));
   const metadataText = clean([product.category,product.objective].join(" "));
   // Le nom et la description priment sur les catégories marchandes, parfois mal renseignées.
@@ -158,12 +184,12 @@ const GARMENT_FAMILIES = [
   ["knit", /\b(pulls?|pull-?overs?|sweaters?|jumpers?|cardigans?|gilets?|mailles?|knit(?:wear)?|tricots?|col roule)\b/],
   ["jacket", /\b(vestes?|blousons?|bombers?|jackets?|blazers?|harrington|teddy|veston|costumes?)\b/],
   ["coat", /\b(manteaux?|parkas?|trenchs?|trench-?coats?|doudounes?|coats?|puffers?|cabans?|pardessus|impermeables?|anoraks?)\b/],
-  ["jeans", /\b(jeans?|denim)\b/],
+  ["jeans", /\bjeans?\b/],
   ["trousers", /\b(pantalons?|trousers?|chinos?|cargos?|joggings?|joggers?|pants?)\b/],
   ["shorts", /\b(shorts?|bermudas?)\b/],
-  ["sneakers", /\b(baskets?|sneakers?|trainers?|air force|chuck|runners?)\b/],
+  ["sneakers", /\b(baskets?|sneakers?|trainers?|air force|air max|chuck|runners?)\b/],
   ["shoes", /\b(chaussures?|derbys?|derbies|mocassins?|loafers?|boots?|bottes?|bottines?|richelieus?|sandales?|shoes?|chelsea)\b/],
-  ["accessory", /\b(ceintures?|casquettes?|bonnets?|echarpes?|sacs?|lunettes?|montres?|gants?|cravates?|chaussettes?|boxers?|slips?|calecons?|bijoux|bracelets?|chapeaux?)\b/]
+  ["accessory", /\b(ceintures?|casquettes?|bonnets?|echarpes?|sacs?|lunettes?|montres?|gants?|cravates?|chaussettes?|boxers?|slips?|calecons?|bijoux|bracelets?|chapeaux?|caps?|beanies?|totes?|scarf|scarves|belts?|bags?|wallets?|portefeuilles?|socks?|gloves?|hats?|sunglasses)\b/]
 ];
 const FAMILY_SLOTS = { tshirt:"top", polo:"top", sweat:"top", shirt:"top", knit:"top", jacket:"outerwear", coat:"outerwear", jeans:"bottom", trousers:"bottom", shorts:"bottom", sneakers:"shoes", shoes:"shoes", accessory:"accessory" };
 // Famille d'un texte : le premier vêtement cité l'emporte (« Pull en jean » → pull, « Pantalon en maille » → pantalon).
@@ -366,6 +392,7 @@ function matchScore(product, pin) {
   (product.styleTags || []).forEach(function(style) {
     if (pinText.includes(clean(style))) score += 3;
   });
+  score += visualMatchFor(product, pin) * VISUAL_MATCH_WEIGHT;
   return score;
 }
 
@@ -643,7 +670,7 @@ export function buildOutfitIdeas(pins, wardrobe, catalogue, dislikedIds, outfitF
       const score = match + personal + learned + (savedIds.has(product.id) ? 1.25 : 0);
       if (score <= 0) return null;
       if (budget !== null && (product.price == null || Number(product.price) > budget)) return null;
-      return {product,slot,score,isSaved:savedIds.has(product.id)};
+      return {product,slot,score,isSaved:savedIds.has(product.id),visual:visualMatchFor(product,pin)};
     }).filter(Boolean);
 
     const used = new Set();
@@ -651,8 +678,14 @@ export function buildOutfitIdeas(pins, wardrobe, catalogue, dislikedIds, outfitF
     let remainingBudget = budget;
     const coreSlots = ["top","bottom","shoes"];
     const optionalSlots = ["outerwear","accessory"];
-    const visibleSlots = unique(visualPieces(pin.visualAnalysis && pin.visualAnalysis.isFashion !== false ? pin.visualAnalysis : null)
+    const describedSlots = unique(visualPieces(pin.visualAnalysis && pin.visualAnalysis.isFashion !== false ? pin.visualAnalysis : null)
       .map(visualPieceSlot).filter(slot => ["top","bottom","shoes","outerwear","accessory"].includes(slot)));
+    // La segmentation dit ce qui est réellement visible : un accessoire « deviné » par le modèle de langage
+    // (montre, bijoux, sac hors champ) n'ajoute plus d'article si aucune zone d'accessoire n'a été détectée.
+    const segmentedSlots = visualRegionSlots(pin.visualMatch);
+    const visibleSlots = segmentedSlots.length
+      ? unique(segmentedSlots.concat(describedSlots.filter(slot => slot !== "accessory")))
+      : describedSlots;
     const context = outfitContext(pin,season);
     // Une veste ou un accessoire n'est ajouté que si la tenue d'origine en montre un : pas de manteau sur un look estival.
     const slotsToFill = coreSlots.concat(optionalSlots.filter(slot => !visibleSlots.length || visibleSlots.includes(slot)));
