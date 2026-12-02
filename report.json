@@ -1,0 +1,2506 @@
+{
+  "testedUrl": "http://127.0.0.1:4173/",
+  "testedAt": "2026-12-02T10:06:19.875Z",
+  "viewports": 6,
+  "screenshots": 36,
+  "pageErrors": [],
+  "issues": [],
+  "results": [
+    {
+      "viewport": "desktop-1440",
+      "document": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 0,
+        "y": 70,
+        "width": 1440,
+        "height": 830,
+        "top": 70,
+        "right": 1440,
+        "bottom": 900
+      },
+      "card": {
+        "x": 450,
+        "y": 142,
+        "width": 440,
+        "height": 549,
+        "top": 142,
+        "right": 890,
+        "bottom": 691
+      },
+      "actions": {
+        "x": 450,
+        "y": 703,
+        "width": 440,
+        "height": 74,
+        "top": 703,
+        "right": 890,
+        "bottom": 777
+      },
+      "mobileNav": {
+        "x": 360,
+        "y": 816,
+        "width": 720,
+        "height": 72,
+        "top": 816,
+        "right": 1080,
+        "bottom": 888
+      },
+      "productImage": {
+        "productId": "web-uyqjvn",
+        "url": "./assets/product-images/f9wvud.webp",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/f9wvud.webp",
+        "naturalWidth": 500,
+        "visual": {
+          "x": 468,
+          "y": 162,
+          "width": 404,
+          "height": 293,
+          "top": 162,
+          "right": 872,
+          "bottom": 455
+        },
+        "info": {
+          "x": 468,
+          "y": 455,
+          "width": 404,
+          "height": 215,
+          "top": 455,
+          "right": 872,
+          "bottom": 670
+        }
+      },
+      "cardStyles": {
+        "bodyApp": true,
+        "appPage": true,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "548.578px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "93.6px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-uyqjvn",
+        "matchFound": true,
+        "matchedId": "web-uyqjvn",
+        "matchedImage": "./assets/product-images/f9wvud.webp",
+        "itemImage": "./assets/product-images/f9wvud.webp"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 51,
+          "height": 51
+        },
+        {
+          "label": "Passer",
+          "width": 74,
+          "height": 74
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 51,
+          "height": 51
+        },
+        {
+          "label": "J’aime",
+          "width": 74,
+          "height": 74
+        },
+        {
+          "label": "Partager cet article",
+          "width": 51,
+          "height": 51
+        }
+      ],
+      "viewportSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "pour-toi",
+      "screenshot": "artifacts/visual-qa/desktop-1440-pour-toi.png",
+      "issues": []
+    },
+    {
+      "viewport": "desktop-1440",
+      "document": {
+        "width": 1440,
+        "height": 979
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 32,
+        "y": 70,
+        "width": 1376,
+        "height": 750,
+        "top": 70,
+        "right": 1408,
+        "bottom": 820
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 360,
+        "y": 816,
+        "width": 720,
+        "height": 72,
+        "top": 816,
+        "right": 1080,
+        "bottom": 888
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "wardrobe",
+      "screenshot": "artifacts/visual-qa/desktop-1440-wardrobe.png",
+      "issues": []
+    },
+    {
+      "viewport": "desktop-1440",
+      "document": {
+        "width": 1440,
+        "height": 5612
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 32,
+        "y": 70,
+        "width": 1376,
+        "height": 5383,
+        "top": 70,
+        "right": 1408,
+        "bottom": 5453
+      },
+      "card": {
+        "x": 500,
+        "y": 339,
+        "width": 440,
+        "height": 511,
+        "top": 339,
+        "right": 940,
+        "bottom": 850
+      },
+      "actions": {
+        "x": 500,
+        "y": 862,
+        "width": 440,
+        "height": 74,
+        "top": 862,
+        "right": 940,
+        "bottom": 936
+      },
+      "mobileNav": {
+        "x": 360,
+        "y": 816,
+        "width": 720,
+        "height": 72,
+        "top": 816,
+        "right": 1080,
+        "bottom": 888
+      },
+      "productImage": {
+        "productId": "web-26kkxq",
+        "url": "./assets/product-images/1a6gqkl.avif",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/1a6gqkl.avif",
+        "naturalWidth": 1562,
+        "visual": {
+          "x": 518,
+          "y": 358,
+          "width": 404,
+          "height": 306,
+          "top": 358,
+          "right": 922,
+          "bottom": 664
+        },
+        "info": {
+          "x": 518,
+          "y": 664,
+          "width": 404,
+          "height": 165,
+          "top": 664,
+          "right": 922,
+          "bottom": 829
+        }
+      },
+      "cardStyles": {
+        "bodyApp": false,
+        "appPage": false,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "510.969px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "0px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-26kkxq",
+        "matchFound": true,
+        "matchedId": "web-26kkxq",
+        "matchedImage": "./assets/product-images/1a6gqkl.avif",
+        "itemImage": "./assets/product-images/1a6gqkl.avif"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 51,
+          "height": 51
+        },
+        {
+          "label": "Passer",
+          "width": 74,
+          "height": 74
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 51,
+          "height": 51
+        },
+        {
+          "label": "J’aime",
+          "width": 74,
+          "height": 74
+        },
+        {
+          "label": "Partager cet article",
+          "width": 51,
+          "height": 51
+        }
+      ],
+      "viewportSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "training",
+      "screenshot": "artifacts/visual-qa/desktop-1440-training.png",
+      "issues": []
+    },
+    {
+      "viewport": "desktop-1440",
+      "document": {
+        "width": 1440,
+        "height": 13374
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 32,
+        "y": 70,
+        "width": 1376,
+        "height": 13145,
+        "top": 70,
+        "right": 1408,
+        "bottom": 13215
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 360,
+        "y": 816,
+        "width": 720,
+        "height": 72,
+        "top": 816,
+        "right": 1080,
+        "bottom": 888
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "outfits",
+      "screenshot": "artifacts/visual-qa/desktop-1440-outfits.png",
+      "issues": []
+    },
+    {
+      "viewport": "desktop-1440",
+      "document": {
+        "width": 1440,
+        "height": 1712
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 32,
+        "y": 70,
+        "width": 1376,
+        "height": 1483,
+        "top": 70,
+        "right": 1408,
+        "bottom": 1553
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 360,
+        "y": 816,
+        "width": 720,
+        "height": 72,
+        "top": 816,
+        "right": 1080,
+        "bottom": 888
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "profile",
+      "screenshot": "artifacts/visual-qa/desktop-1440-profile.png",
+      "issues": []
+    },
+    {
+      "viewport": "desktop-1440",
+      "document": {
+        "width": 1440,
+        "height": 3830
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 32,
+        "y": 70,
+        "width": 1376,
+        "height": 3601,
+        "top": 70,
+        "right": 1408,
+        "bottom": 3671
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 360,
+        "y": 816,
+        "width": 720,
+        "height": 72,
+        "top": 816,
+        "right": 1080,
+        "bottom": 888
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 1440,
+        "height": 900
+      },
+      "view": "settings",
+      "screenshot": "artifacts/visual-qa/desktop-1440-settings.png",
+      "issues": []
+    },
+    {
+      "viewport": "laptop-1024",
+      "document": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 0,
+        "y": 64,
+        "width": 1024,
+        "height": 704,
+        "top": 64,
+        "right": 1024,
+        "bottom": 768
+      },
+      "card": {
+        "x": 242,
+        "y": 136,
+        "width": 440,
+        "height": 432,
+        "top": 136,
+        "right": 682,
+        "bottom": 568
+      },
+      "actions": {
+        "x": 242,
+        "y": 579,
+        "width": 440,
+        "height": 67,
+        "top": 579,
+        "right": 682,
+        "bottom": 646
+      },
+      "mobileNav": {
+        "x": 152,
+        "y": 684,
+        "width": 720,
+        "height": 72,
+        "top": 684,
+        "right": 872,
+        "bottom": 756
+      },
+      "productImage": {
+        "productId": "web-1b2u0cp",
+        "url": "./assets/product-images/1o3myr5.avif",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/1o3myr5.avif",
+        "naturalWidth": 1562,
+        "visual": {
+          "x": 259,
+          "y": 154,
+          "width": 407,
+          "height": 214,
+          "top": 154,
+          "right": 665,
+          "bottom": 368
+        },
+        "info": {
+          "x": 259,
+          "y": 368,
+          "width": 407,
+          "height": 181,
+          "top": 368,
+          "right": 665,
+          "bottom": 549
+        }
+      },
+      "cardStyles": {
+        "bodyApp": true,
+        "appPage": true,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "431.625px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "84.7872px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-1b2u0cp",
+        "matchFound": true,
+        "matchedId": "web-1b2u0cp",
+        "matchedImage": "./assets/product-images/1o3myr5.avif",
+        "itemImage": "./assets/product-images/1o3myr5.avif"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 47,
+          "height": 47
+        },
+        {
+          "label": "Passer",
+          "width": 67,
+          "height": 67
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 47,
+          "height": 47
+        },
+        {
+          "label": "J’aime",
+          "width": 67,
+          "height": 67
+        },
+        {
+          "label": "Partager cet article",
+          "width": 47,
+          "height": 47
+        }
+      ],
+      "viewportSize": {
+        "width": 1024,
+        "height": 768
+      },
+      "view": "pour-toi",
+      "screenshot": "artifacts/visual-qa/laptop-1024-pour-toi.png",
+      "issues": []
+    },
+    {
+      "viewport": "laptop-1024",
+      "document": {
+        "width": 1024,
+        "height": 963
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 24,
+        "y": 64,
+        "width": 976,
+        "height": 740,
+        "top": 64,
+        "right": 1000,
+        "bottom": 804
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 152,
+        "y": 684,
+        "width": 720,
+        "height": 72,
+        "top": 684,
+        "right": 872,
+        "bottom": 756
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 1024,
+        "height": 768
+      },
+      "view": "wardrobe",
+      "screenshot": "artifacts/visual-qa/laptop-1024-wardrobe.png",
+      "issues": []
+    },
+    {
+      "viewport": "laptop-1024",
+      "document": {
+        "width": 1024,
+        "height": 5540
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 24,
+        "y": 64,
+        "width": 976,
+        "height": 5317,
+        "top": 64,
+        "right": 1000,
+        "bottom": 5381
+      },
+      "card": {
+        "x": 292,
+        "y": 308,
+        "width": 440,
+        "height": 479,
+        "top": 308,
+        "right": 732,
+        "bottom": 787
+      },
+      "actions": {
+        "x": 292,
+        "y": 798,
+        "width": 440,
+        "height": 67,
+        "top": 798,
+        "right": 732,
+        "bottom": 865
+      },
+      "mobileNav": {
+        "x": 152,
+        "y": 684,
+        "width": 720,
+        "height": 72,
+        "top": 684,
+        "right": 872,
+        "bottom": 756
+      },
+      "productImage": {
+        "productId": "web-ndcx3r",
+        "url": "./assets/product-images/ujvp4o.webp",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/ujvp4o.webp",
+        "naturalWidth": 900,
+        "visual": {
+          "x": 309,
+          "y": 326,
+          "width": 407,
+          "height": 261,
+          "top": 326,
+          "right": 715,
+          "bottom": 587
+        },
+        "info": {
+          "x": 309,
+          "y": 587,
+          "width": 407,
+          "height": 181,
+          "top": 587,
+          "right": 715,
+          "bottom": 768
+        }
+      },
+      "cardStyles": {
+        "bodyApp": false,
+        "appPage": false,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "478.531px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "0px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-ndcx3r",
+        "matchFound": true,
+        "matchedId": "web-ndcx3r",
+        "matchedImage": "./assets/product-images/ujvp4o.webp",
+        "itemImage": "./assets/product-images/ujvp4o.webp"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 47,
+          "height": 47
+        },
+        {
+          "label": "Passer",
+          "width": 67,
+          "height": 67
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 47,
+          "height": 47
+        },
+        {
+          "label": "J’aime",
+          "width": 67,
+          "height": 67
+        },
+        {
+          "label": "Partager cet article",
+          "width": 47,
+          "height": 47
+        }
+      ],
+      "viewportSize": {
+        "width": 1024,
+        "height": 768
+      },
+      "view": "training",
+      "screenshot": "artifacts/visual-qa/laptop-1024-training.png",
+      "issues": []
+    },
+    {
+      "viewport": "laptop-1024",
+      "document": {
+        "width": 1024,
+        "height": 12395
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 24,
+        "y": 64,
+        "width": 976,
+        "height": 12172,
+        "top": 64,
+        "right": 1000,
+        "bottom": 12236
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 152,
+        "y": 684,
+        "width": 720,
+        "height": 72,
+        "top": 684,
+        "right": 872,
+        "bottom": 756
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 1024,
+        "height": 768
+      },
+      "view": "outfits",
+      "screenshot": "artifacts/visual-qa/laptop-1024-outfits.png",
+      "issues": []
+    },
+    {
+      "viewport": "laptop-1024",
+      "document": {
+        "width": 1024,
+        "height": 1669
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 24,
+        "y": 64,
+        "width": 976,
+        "height": 1446,
+        "top": 64,
+        "right": 1000,
+        "bottom": 1510
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 152,
+        "y": 684,
+        "width": 720,
+        "height": 72,
+        "top": 684,
+        "right": 872,
+        "bottom": 756
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 1024,
+        "height": 768
+      },
+      "view": "profile",
+      "screenshot": "artifacts/visual-qa/laptop-1024-profile.png",
+      "issues": []
+    },
+    {
+      "viewport": "laptop-1024",
+      "document": {
+        "width": 1024,
+        "height": 4205
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 24,
+        "y": 64,
+        "width": 976,
+        "height": 3982,
+        "top": 64,
+        "right": 1000,
+        "bottom": 4046
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 152,
+        "y": 684,
+        "width": 720,
+        "height": 72,
+        "top": 684,
+        "right": 872,
+        "bottom": 756
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 1024,
+        "height": 768
+      },
+      "view": "settings",
+      "screenshot": "artifacts/visual-qa/laptop-1024-settings.png",
+      "issues": []
+    },
+    {
+      "viewport": "tablet-768",
+      "document": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 0,
+        "y": 62,
+        "width": 768,
+        "height": 962,
+        "top": 62,
+        "right": 768,
+        "bottom": 1024
+      },
+      "card": {
+        "x": 158,
+        "y": 112,
+        "width": 440,
+        "height": 721,
+        "top": 112,
+        "right": 598,
+        "bottom": 833
+      },
+      "actions": {
+        "x": 158,
+        "y": 845,
+        "width": 440,
+        "height": 74,
+        "top": 845,
+        "right": 598,
+        "bottom": 919
+      },
+      "mobileNav": {
+        "x": 8,
+        "y": 954,
+        "width": 752,
+        "height": 62,
+        "top": 954,
+        "right": 760,
+        "bottom": 1016
+      },
+      "productImage": {
+        "productId": "web-1b2u0cp",
+        "url": "./assets/product-images/1o3myr5.avif",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/1o3myr5.avif",
+        "naturalWidth": 1562,
+        "visual": {
+          "x": 176,
+          "y": 132,
+          "width": 404,
+          "height": 484,
+          "top": 132,
+          "right": 580,
+          "bottom": 616
+        },
+        "info": {
+          "x": 176,
+          "y": 616,
+          "width": 404,
+          "height": 196,
+          "top": 616,
+          "right": 580,
+          "bottom": 812
+        }
+      },
+      "cardStyles": {
+        "bodyApp": true,
+        "appPage": true,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "720.578px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "93.6px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-1b2u0cp",
+        "matchFound": true,
+        "matchedId": "web-1b2u0cp",
+        "matchedImage": "./assets/product-images/1o3myr5.avif",
+        "itemImage": "./assets/product-images/1o3myr5.avif"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 51,
+          "height": 51
+        },
+        {
+          "label": "Passer",
+          "width": 74,
+          "height": 74
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 51,
+          "height": 51
+        },
+        {
+          "label": "J’aime",
+          "width": 74,
+          "height": 74
+        },
+        {
+          "label": "Partager cet article",
+          "width": 51,
+          "height": 51
+        }
+      ],
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "view": "pour-toi",
+      "screenshot": "artifacts/visual-qa/tablet-768-pour-toi.png",
+      "issues": []
+    },
+    {
+      "viewport": "tablet-768",
+      "document": {
+        "width": 768,
+        "height": 1075
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 24,
+        "y": 64,
+        "width": 720,
+        "height": 874,
+        "top": 64,
+        "right": 744,
+        "bottom": 938
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 8,
+        "y": 954,
+        "width": 752,
+        "height": 62,
+        "top": 954,
+        "right": 760,
+        "bottom": 1016
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "view": "wardrobe",
+      "screenshot": "artifacts/visual-qa/tablet-768-wardrobe.png",
+      "issues": []
+    },
+    {
+      "viewport": "tablet-768",
+      "document": {
+        "width": 768,
+        "height": 5866
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 24,
+        "y": 64,
+        "width": 720,
+        "height": 5665,
+        "top": 64,
+        "right": 744,
+        "bottom": 5729
+      },
+      "card": {
+        "x": 164,
+        "y": 312,
+        "width": 440,
+        "height": 775,
+        "top": 312,
+        "right": 604,
+        "bottom": 1087
+      },
+      "actions": {
+        "x": 164,
+        "y": 1099,
+        "width": 440,
+        "height": 74,
+        "top": 1099,
+        "right": 604,
+        "bottom": 1173
+      },
+      "mobileNav": {
+        "x": 8,
+        "y": 954,
+        "width": 752,
+        "height": 62,
+        "top": 954,
+        "right": 760,
+        "bottom": 1016
+      },
+      "productImage": {
+        "productId": "web-ndcx3r",
+        "url": "./assets/product-images/ujvp4o.webp",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/ujvp4o.webp",
+        "naturalWidth": 900,
+        "visual": {
+          "x": 182,
+          "y": 332,
+          "width": 404,
+          "height": 538,
+          "top": 332,
+          "right": 586,
+          "bottom": 870
+        },
+        "info": {
+          "x": 182,
+          "y": 870,
+          "width": 404,
+          "height": 196,
+          "top": 870,
+          "right": 586,
+          "bottom": 1066
+        }
+      },
+      "cardStyles": {
+        "bodyApp": false,
+        "appPage": false,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "774.688px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "0px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-ndcx3r",
+        "matchFound": true,
+        "matchedId": "web-ndcx3r",
+        "matchedImage": "./assets/product-images/ujvp4o.webp",
+        "itemImage": "./assets/product-images/ujvp4o.webp"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 51,
+          "height": 51
+        },
+        {
+          "label": "Passer",
+          "width": 74,
+          "height": 74
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 51,
+          "height": 51
+        },
+        {
+          "label": "J’aime",
+          "width": 74,
+          "height": 74
+        },
+        {
+          "label": "Partager cet article",
+          "width": 51,
+          "height": 51
+        }
+      ],
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "view": "training",
+      "screenshot": "artifacts/visual-qa/tablet-768-training.png",
+      "issues": []
+    },
+    {
+      "viewport": "tablet-768",
+      "document": {
+        "width": 768,
+        "height": 19030
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 24,
+        "y": 64,
+        "width": 720,
+        "height": 18829,
+        "top": 64,
+        "right": 744,
+        "bottom": 18893
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 8,
+        "y": 954,
+        "width": 752,
+        "height": 62,
+        "top": 954,
+        "right": 760,
+        "bottom": 1016
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "view": "outfits",
+      "screenshot": "artifacts/visual-qa/tablet-768-outfits.png",
+      "issues": []
+    },
+    {
+      "viewport": "tablet-768",
+      "document": {
+        "width": 768,
+        "height": 1645
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 24,
+        "y": 64,
+        "width": 720,
+        "height": 1444,
+        "top": 64,
+        "right": 744,
+        "bottom": 1508
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 8,
+        "y": 954,
+        "width": 752,
+        "height": 62,
+        "top": 954,
+        "right": 760,
+        "bottom": 1016
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "view": "profile",
+      "screenshot": "artifacts/visual-qa/tablet-768-profile.png",
+      "issues": []
+    },
+    {
+      "viewport": "tablet-768",
+      "document": {
+        "width": 768,
+        "height": 5175
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 24,
+        "y": 64,
+        "width": 720,
+        "height": 4974,
+        "top": 64,
+        "right": 744,
+        "bottom": 5038
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 8,
+        "y": 954,
+        "width": 752,
+        "height": 62,
+        "top": 954,
+        "right": 760,
+        "bottom": 1016
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 768,
+        "height": 1024
+      },
+      "view": "settings",
+      "screenshot": "artifacts/visual-qa/tablet-768-settings.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-390",
+      "document": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 0,
+        "y": 56,
+        "width": 390,
+        "height": 788,
+        "top": 56,
+        "right": 390,
+        "bottom": 844
+      },
+      "card": {
+        "x": 6,
+        "y": 106,
+        "width": 378,
+        "height": 550,
+        "top": 106,
+        "right": 384,
+        "bottom": 656
+      },
+      "actions": {
+        "x": 6,
+        "y": 668,
+        "width": 378,
+        "height": 72,
+        "top": 668,
+        "right": 384,
+        "bottom": 739
+      },
+      "mobileNav": {
+        "x": 6,
+        "y": 776,
+        "width": 378,
+        "height": 60,
+        "top": 776,
+        "right": 384,
+        "bottom": 836
+      },
+      "productImage": {
+        "productId": "web-1p0fxdk",
+        "url": "./assets/product-images/1t1qevw.webp",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/1t1qevw.webp",
+        "naturalWidth": 500,
+        "visual": {
+          "x": 24,
+          "y": 125,
+          "width": 343,
+          "height": 321,
+          "top": 125,
+          "right": 366,
+          "bottom": 446
+        },
+        "info": {
+          "x": 24,
+          "y": 446,
+          "width": 343,
+          "height": 189,
+          "top": 446,
+          "right": 366,
+          "bottom": 636
+        }
+      },
+      "cardStyles": {
+        "bodyApp": true,
+        "appPage": true,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "549.531px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "90.72px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-1p0fxdk",
+        "matchFound": true,
+        "matchedId": "web-1p0fxdk",
+        "matchedImage": "./assets/product-images/1t1qevw.webp",
+        "itemImage": "./assets/product-images/1t1qevw.webp"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 50,
+          "height": 50
+        },
+        {
+          "label": "Passer",
+          "width": 72,
+          "height": 72
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 50,
+          "height": 50
+        },
+        {
+          "label": "J’aime",
+          "width": 72,
+          "height": 72
+        },
+        {
+          "label": "Partager cet article",
+          "width": 50,
+          "height": 50
+        }
+      ],
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "view": "pour-toi",
+      "screenshot": "artifacts/visual-qa/phone-390-pour-toi.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-390",
+      "document": {
+        "width": 390,
+        "height": 1054
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 14,
+        "y": 58,
+        "width": 362,
+        "height": 781,
+        "top": 58,
+        "right": 376,
+        "bottom": 839
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 6,
+        "y": 776,
+        "width": 378,
+        "height": 60,
+        "top": 776,
+        "right": 384,
+        "bottom": 836
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "view": "wardrobe",
+      "screenshot": "artifacts/visual-qa/phone-390-wardrobe.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-390",
+      "document": {
+        "width": 390,
+        "height": 7525
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 14,
+        "y": 58,
+        "width": 362,
+        "height": 7252,
+        "top": 58,
+        "right": 376,
+        "bottom": 7310
+      },
+      "card": {
+        "x": 14,
+        "y": 342,
+        "width": 362,
+        "height": 659,
+        "top": 342,
+        "right": 376,
+        "bottom": 1001
+      },
+      "actions": {
+        "x": 14,
+        "y": 1013,
+        "width": 362,
+        "height": 69,
+        "top": 1013,
+        "right": 376,
+        "bottom": 1082
+      },
+      "mobileNav": {
+        "x": 6,
+        "y": 776,
+        "width": 378,
+        "height": 60,
+        "top": 776,
+        "right": 384,
+        "bottom": 836
+      },
+      "productImage": {
+        "productId": "web-ndcx3r",
+        "url": "./assets/product-images/ujvp4o.webp",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/ujvp4o.webp",
+        "naturalWidth": 900,
+        "visual": {
+          "x": 31,
+          "y": 360,
+          "width": 328,
+          "height": 438,
+          "top": 360,
+          "right": 359,
+          "bottom": 798
+        },
+        "info": {
+          "x": 31,
+          "y": 798,
+          "width": 328,
+          "height": 184,
+          "top": 798,
+          "right": 359,
+          "bottom": 982
+        }
+      },
+      "cardStyles": {
+        "bodyApp": false,
+        "appPage": false,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "659.188px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "0px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-ndcx3r",
+        "matchFound": true,
+        "matchedId": "web-ndcx3r",
+        "matchedImage": "./assets/product-images/ujvp4o.webp",
+        "itemImage": "./assets/product-images/ujvp4o.webp"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 48,
+          "height": 48
+        },
+        {
+          "label": "Passer",
+          "width": 69,
+          "height": 69
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 48,
+          "height": 48
+        },
+        {
+          "label": "J’aime",
+          "width": 69,
+          "height": 69
+        },
+        {
+          "label": "Partager cet article",
+          "width": 48,
+          "height": 48
+        }
+      ],
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "view": "training",
+      "screenshot": "artifacts/visual-qa/phone-390-training.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-390",
+      "document": {
+        "width": 390,
+        "height": 32758
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 14,
+        "y": 58,
+        "width": 362,
+        "height": 32485,
+        "top": 58,
+        "right": 376,
+        "bottom": 32543
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 6,
+        "y": 776,
+        "width": 378,
+        "height": 60,
+        "top": 776,
+        "right": 384,
+        "bottom": 836
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "view": "outfits",
+      "screenshot": "artifacts/visual-qa/phone-390-outfits.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-390",
+      "document": {
+        "width": 390,
+        "height": 2543
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 14,
+        "y": 58,
+        "width": 362,
+        "height": 2270,
+        "top": 58,
+        "right": 376,
+        "bottom": 2328
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 6,
+        "y": 776,
+        "width": 378,
+        "height": 60,
+        "top": 776,
+        "right": 384,
+        "bottom": 836
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "view": "profile",
+      "screenshot": "artifacts/visual-qa/phone-390-profile.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-390",
+      "document": {
+        "width": 390,
+        "height": 6157
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 14,
+        "y": 58,
+        "width": 362,
+        "height": 5884,
+        "top": 58,
+        "right": 376,
+        "bottom": 5942
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 6,
+        "y": 776,
+        "width": 378,
+        "height": 60,
+        "top": 776,
+        "right": 384,
+        "bottom": 836
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 390,
+        "height": 844
+      },
+      "view": "settings",
+      "screenshot": "artifacts/visual-qa/phone-390-settings.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-320",
+      "document": {
+        "width": 320,
+        "height": 720
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 0,
+        "y": 56,
+        "width": 320,
+        "height": 664,
+        "top": 56,
+        "right": 320,
+        "bottom": 720
+      },
+      "card": {
+        "x": 6,
+        "y": 106,
+        "width": 308,
+        "height": 429,
+        "top": 106,
+        "right": 314,
+        "bottom": 535
+      },
+      "actions": {
+        "x": 6,
+        "y": 545,
+        "width": 308,
+        "height": 59,
+        "top": 545,
+        "right": 314,
+        "bottom": 604
+      },
+      "mobileNav": {
+        "x": 6,
+        "y": 652,
+        "width": 308,
+        "height": 60,
+        "top": 652,
+        "right": 314,
+        "bottom": 712
+      },
+      "productImage": {
+        "productId": "web-1b2u0cp",
+        "url": "./assets/product-images/1o3myr5.avif",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/1o3myr5.avif",
+        "naturalWidth": 1562,
+        "visual": {
+          "x": 21,
+          "y": 122,
+          "width": 279,
+          "height": 233,
+          "top": 122,
+          "right": 299,
+          "bottom": 355
+        },
+        "info": {
+          "x": 21,
+          "y": 355,
+          "width": 279,
+          "height": 164,
+          "top": 355,
+          "right": 299,
+          "bottom": 519
+        }
+      },
+      "cardStyles": {
+        "bodyApp": true,
+        "appPage": true,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "429.25px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "73.92px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-1b2u0cp",
+        "matchFound": true,
+        "matchedId": "web-1b2u0cp",
+        "matchedImage": "./assets/product-images/1o3myr5.avif",
+        "itemImage": "./assets/product-images/1o3myr5.avif"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Passer",
+          "width": 59,
+          "height": 59
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "J’aime",
+          "width": 59,
+          "height": 59
+        },
+        {
+          "label": "Partager cet article",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "viewportSize": {
+        "width": 320,
+        "height": 720
+      },
+      "view": "pour-toi",
+      "screenshot": "artifacts/visual-qa/phone-320-pour-toi.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-320",
+      "document": {
+        "width": 320,
+        "height": 1089
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 14,
+        "y": 58,
+        "width": 292,
+        "height": 816,
+        "top": 58,
+        "right": 306,
+        "bottom": 874
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 6,
+        "y": 652,
+        "width": 308,
+        "height": 60,
+        "top": 652,
+        "right": 314,
+        "bottom": 712
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 320,
+        "height": 720
+      },
+      "view": "wardrobe",
+      "screenshot": "artifacts/visual-qa/phone-320-wardrobe.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-320",
+      "document": {
+        "width": 320,
+        "height": 7511
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 14,
+        "y": 58,
+        "width": 292,
+        "height": 7238,
+        "top": 58,
+        "right": 306,
+        "bottom": 7296
+      },
+      "card": {
+        "x": 14,
+        "y": 353,
+        "width": 292,
+        "height": 542,
+        "top": 353,
+        "right": 306,
+        "bottom": 894
+      },
+      "actions": {
+        "x": 14,
+        "y": 904,
+        "width": 292,
+        "height": 56,
+        "top": 904,
+        "right": 306,
+        "bottom": 960
+      },
+      "mobileNav": {
+        "x": 6,
+        "y": 652,
+        "width": 308,
+        "height": 60,
+        "top": 652,
+        "right": 314,
+        "bottom": 712
+      },
+      "productImage": {
+        "productId": "web-ndcx3r",
+        "url": "./assets/product-images/ujvp4o.webp",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/ujvp4o.webp",
+        "naturalWidth": 900,
+        "visual": {
+          "x": 28,
+          "y": 368,
+          "width": 264,
+          "height": 352,
+          "top": 368,
+          "right": 292,
+          "bottom": 720
+        },
+        "info": {
+          "x": 28,
+          "y": 720,
+          "width": 264,
+          "height": 159,
+          "top": 720,
+          "right": 292,
+          "bottom": 879
+        }
+      },
+      "cardStyles": {
+        "bodyApp": false,
+        "appPage": false,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "541.688px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "0px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-ndcx3r",
+        "matchFound": true,
+        "matchedId": "web-ndcx3r",
+        "matchedImage": "./assets/product-images/ujvp4o.webp",
+        "itemImage": "./assets/product-images/ujvp4o.webp"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Passer",
+          "width": 56,
+          "height": 56
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "J’aime",
+          "width": 56,
+          "height": 56
+        },
+        {
+          "label": "Partager cet article",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "viewportSize": {
+        "width": 320,
+        "height": 720
+      },
+      "view": "training",
+      "screenshot": "artifacts/visual-qa/phone-320-training.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-320",
+      "document": {
+        "width": 320,
+        "height": 31266
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 14,
+        "y": 58,
+        "width": 292,
+        "height": 30993,
+        "top": 58,
+        "right": 306,
+        "bottom": 31051
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 6,
+        "y": 652,
+        "width": 308,
+        "height": 60,
+        "top": 652,
+        "right": 314,
+        "bottom": 712
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 320,
+        "height": 720
+      },
+      "view": "outfits",
+      "screenshot": "artifacts/visual-qa/phone-320-outfits.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-320",
+      "document": {
+        "width": 320,
+        "height": 2543
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 14,
+        "y": 58,
+        "width": 292,
+        "height": 2270,
+        "top": 58,
+        "right": 306,
+        "bottom": 2328
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 6,
+        "y": 652,
+        "width": 308,
+        "height": 60,
+        "top": 652,
+        "right": 314,
+        "bottom": 712
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 320,
+        "height": 720
+      },
+      "view": "profile",
+      "screenshot": "artifacts/visual-qa/phone-320-profile.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-320",
+      "document": {
+        "width": 320,
+        "height": 6976
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 14,
+        "y": 58,
+        "width": 292,
+        "height": 6703,
+        "top": 58,
+        "right": 306,
+        "bottom": 6761
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 6,
+        "y": 652,
+        "width": 308,
+        "height": 60,
+        "top": 652,
+        "right": 314,
+        "bottom": 712
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 320,
+        "height": 720
+      },
+      "view": "settings",
+      "screenshot": "artifacts/visual-qa/phone-320-settings.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-landscape",
+      "document": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 0,
+        "y": 62,
+        "width": 844,
+        "height": 328,
+        "top": 62,
+        "right": 844,
+        "bottom": 390
+      },
+      "card": {
+        "x": 77,
+        "y": 109,
+        "width": 590,
+        "height": 162,
+        "top": 109,
+        "right": 667,
+        "bottom": 271
+      },
+      "actions": {
+        "x": 77,
+        "y": 276,
+        "width": 590,
+        "height": 56,
+        "top": 276,
+        "right": 667,
+        "bottom": 332
+      },
+      "mobileNav": {
+        "x": 8,
+        "y": 340,
+        "width": 828,
+        "height": 48,
+        "top": 340,
+        "right": 836,
+        "bottom": 387
+      },
+      "productImage": {
+        "productId": "web-1b2u0cp",
+        "url": "./assets/product-images/1o3myr5.avif",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/1o3myr5.avif",
+        "naturalWidth": 1562,
+        "visual": {
+          "x": 86,
+          "y": 118,
+          "width": 281,
+          "height": 144,
+          "top": 118,
+          "right": 367,
+          "bottom": 262
+        },
+        "info": {
+          "x": 377,
+          "y": 118,
+          "width": 281,
+          "height": 144,
+          "top": 118,
+          "right": 658,
+          "bottom": 262
+        }
+      },
+      "cardStyles": {
+        "bodyApp": true,
+        "appPage": true,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "162px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "0px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-1b2u0cp",
+        "matchFound": true,
+        "matchedId": "web-1b2u0cp",
+        "matchedImage": "./assets/product-images/1o3myr5.avif",
+        "itemImage": "./assets/product-images/1o3myr5.avif"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Passer",
+          "width": 56,
+          "height": 56
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "J’aime",
+          "width": 56,
+          "height": 56
+        },
+        {
+          "label": "Partager cet article",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "viewportSize": {
+        "width": 844,
+        "height": 390
+      },
+      "view": "pour-toi",
+      "screenshot": "artifacts/visual-qa/phone-landscape-pour-toi.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-landscape",
+      "document": {
+        "width": 844,
+        "height": 943
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 62,
+        "y": 64,
+        "width": 720,
+        "height": 742,
+        "top": 64,
+        "right": 782,
+        "bottom": 806
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 8,
+        "y": 340,
+        "width": 828,
+        "height": 48,
+        "top": 340,
+        "right": 836,
+        "bottom": 387
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 844,
+        "height": 390
+      },
+      "view": "wardrobe",
+      "screenshot": "artifacts/visual-qa/phone-landscape-wardrobe.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-landscape",
+      "document": {
+        "width": 844,
+        "height": 5226
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 62,
+        "y": 64,
+        "width": 720,
+        "height": 5025,
+        "top": 64,
+        "right": 782,
+        "bottom": 5089
+      },
+      "card": {
+        "x": 122,
+        "y": 316,
+        "width": 600,
+        "height": 156,
+        "top": 316,
+        "right": 722,
+        "bottom": 472
+      },
+      "actions": {
+        "x": 122,
+        "y": 477,
+        "width": 600,
+        "height": 56,
+        "top": 477,
+        "right": 722,
+        "bottom": 533
+      },
+      "mobileNav": {
+        "x": 8,
+        "y": 340,
+        "width": 828,
+        "height": 48,
+        "top": 340,
+        "right": 836,
+        "bottom": 387
+      },
+      "productImage": {
+        "productId": "web-ndcx3r",
+        "url": "./assets/product-images/ujvp4o.webp",
+        "loaded": true,
+        "fallback": false,
+        "requestedSrc": "http://127.0.0.1:4173/assets/product-images/ujvp4o.webp",
+        "naturalWidth": 900,
+        "visual": {
+          "x": 131,
+          "y": 325,
+          "width": 286,
+          "height": 138,
+          "top": 325,
+          "right": 417,
+          "bottom": 463
+        },
+        "info": {
+          "x": 427,
+          "y": 325,
+          "width": 286,
+          "height": 138,
+          "top": 325,
+          "right": 713,
+          "bottom": 463
+        }
+      },
+      "cardStyles": {
+        "bodyApp": false,
+        "appPage": false,
+        "wrapperDisplay": "flex",
+        "wrapperRows": "none",
+        "cardHeight": "155.75px",
+        "cardPosition": "relative",
+        "visualPosition": "relative",
+        "visualMinHeight": "0px",
+        "infoPosition": "static",
+        "actionsPosition": "static"
+      },
+      "imageDebug": {
+        "catalogCount": 272,
+        "requestedId": "web-ndcx3r",
+        "matchFound": true,
+        "matchedId": "web-ndcx3r",
+        "matchedImage": "./assets/product-images/ujvp4o.webp",
+        "itemImage": "./assets/product-images/ujvp4o.webp"
+      },
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [
+        {
+          "label": "Annuler la dernière action",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "Passer",
+          "width": 56,
+          "height": 56
+        },
+        {
+          "label": "Ajouter à ma liste",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "label": "J’aime",
+          "width": 56,
+          "height": 56
+        },
+        {
+          "label": "Partager cet article",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "viewportSize": {
+        "width": 844,
+        "height": 390
+      },
+      "view": "training",
+      "screenshot": "artifacts/visual-qa/phone-landscape-training.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-landscape",
+      "document": {
+        "width": 844,
+        "height": 19034
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 62,
+        "y": 64,
+        "width": 720,
+        "height": 18833,
+        "top": 64,
+        "right": 782,
+        "bottom": 18897
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 8,
+        "y": 340,
+        "width": 828,
+        "height": 48,
+        "top": 340,
+        "right": 836,
+        "bottom": 387
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 844,
+        "height": 390
+      },
+      "view": "outfits",
+      "screenshot": "artifacts/visual-qa/phone-landscape-outfits.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-landscape",
+      "document": {
+        "width": 844,
+        "height": 1649
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 62,
+        "y": 64,
+        "width": 720,
+        "height": 1448,
+        "top": 64,
+        "right": 782,
+        "bottom": 1512
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 8,
+        "y": 340,
+        "width": 828,
+        "height": 48,
+        "top": 340,
+        "right": 836,
+        "bottom": 387
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 844,
+        "height": 390
+      },
+      "view": "profile",
+      "screenshot": "artifacts/visual-qa/phone-landscape-profile.png",
+      "issues": []
+    },
+    {
+      "viewport": "phone-landscape",
+      "document": {
+        "width": 844,
+        "height": 5179
+      },
+      "horizontalOverflow": false,
+      "main": {
+        "x": 62,
+        "y": 64,
+        "width": 720,
+        "height": 4978,
+        "top": 64,
+        "right": 782,
+        "bottom": 5042
+      },
+      "card": null,
+      "actions": null,
+      "mobileNav": {
+        "x": 8,
+        "y": 340,
+        "width": 828,
+        "height": 48,
+        "top": 340,
+        "right": 836,
+        "bottom": 387
+      },
+      "productImage": null,
+      "cardStyles": null,
+      "imageDebug": null,
+      "cardSectionsOverlap": false,
+      "cardOverlapsNav": false,
+      "actionSizes": [],
+      "viewportSize": {
+        "width": 844,
+        "height": 390
+      },
+      "view": "settings",
+      "screenshot": "artifacts/visual-qa/phone-landscape-settings.png",
+      "issues": []
+    }
+  ]
+}
