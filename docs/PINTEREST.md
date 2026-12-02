@@ -52,6 +52,37 @@ Ces informations techniques alimentent le moteur de correspondance des tenues :
 
 L’analyse est facultative tant que `PINTEREST_SYNC_TOKEN` n’est pas configuré : la synchronisation classique continue et les images non analysées seront retentées lors d’un prochain passage. Une image inaccessible ou non vestimentaire n’interrompt pas le reste du flux.
 
+## Analyse photo des pièces (recherche par image gratuite)
+
+L'analyse Gemma décrit bien l'ambiance d'un Pin, mais un modèle de langage invente parfois des accessoires ou se trompe de couleur, et les fiches marchandes ont souvent des attributs texte pauvres ou faux. Rapprocher un Pin d'un produit uniquement par mots-clés donnait donc des tenues peu pertinentes (souvent le même pull, le même jean et les mêmes baskets).
+
+Le workflow `.github/workflows/pinterest-visual-match.yml` ajoute une vraie **recherche par image**, sur le principe de Google Lens, entièrement gratuite et sans clé API :
+
+1. **Segmentation des vêtements** : chaque image de Pin passe dans `Xenova/segformer_b2_clothes` (modèle open source exécuté en ONNX sur le CPU de GitHub Actions). On obtient une zone par pièce réellement visible : haut, bas, chaussures, couvre-chef, sac, ceinture, écharpe, lunettes.
+2. **Recadrage sur fond blanc** de chaque zone, comme une photo produit.
+3. **Embeddings mode** avec `Marqo/marqo-fashionSigLIP` (licence Apache 2.0, entraîné sur des fiches produits de mode) : chaque pièce devient un vecteur qui décrit sa forme, sa matière et sa texture.
+4. **Couleur mesurée** sur les pixels de la pièce : la moyenne de luminance médiane écarte les ombres et les reflets, puis la teinte est nommée dans le vocabulaire de l'application.
+5. **Type de pièce** (pull, veste, jean, mocassins…) par classement zéro-shot du même modèle.
+6. **Index catalogue** : chaque photo produit est encodée de la même manière. Si la pièce est portée par un mannequin, la photo est d'abord recadrée sur le vêtement concerné. Les logos et les visuels texte sont écartés.
+7. **Rapprochement** : pour chaque pièce du Pin, les fiches du même emplacement sont classées par similarité d'image. Le classement ajoute un bonus quand la couleur réelle est proche et quand le type de pièce est le même. Un accessoire n'est comparé qu'à un accessoire du même genre.
+
+Le résultat est publié dans `data/pinterest-visual.json`, une ligne par Pin. L'application l'utilise de trois façons :
+
+- **Tenues** : la ressemblance photo est le signal le plus fort du score (`VISUAL_MATCH_WEIGHT` dans `modules/outfits.js`). Une fiche comparée et jugée différente est légèrement pénalisée. Les emplacements à remplir suivent les zones réellement détectées, et non les accessoires devinés par le modèle de langage.
+- **Entraînement** : chaque carte de Pin affiche des repères sur la photo. Elle liste aussi les pièces détectées, avec une pastille de couleur et les articles du catalogue qui leur ressemblent.
+- **Découvrir** : la même affinité visuelle remonte les articles proches des Pins du tableau.
+
+Le workflow se lance après chaque synchronisation Pinterest et chaque actualisation du catalogue. Il peut aussi être lancé à la main. Les modèles (~400 Mo) et les embeddings déjà calculés sont mis en cache entre deux passages : seules les nouvelles images sont encodées. Un passage complet prend environ 6 minutes, un passage incrémental moins de 2 minutes.
+
+Pour l'exécuter en local :
+
+```bash
+npm install --no-save @huggingface/transformers@3.8.1 --onnxruntime-node-install-cuda=skip
+npm run visual-match            # options : --limit-pins 5 --limit-products 40
+```
+
+Limites : le modèle de segmentation regroupe les couches du haut du corps (veste et pull) dans une même zone. Le type le plus visible est alors retenu, et la zone reste ouverte aux deux emplacements quand le modèle hésite. Une image produit bloquée par un marchand (HTTP 403) n'est pas indexée et garde le score texte habituel. La pertinence dépend enfin de la richesse du catalogue : si aucune fiche proche n'existe, la carte l'indique plutôt que de proposer un faux équivalent.
+
 ## Données et confidentialité
 
 `data/pinterest-pins.json` contient les Pins publics synchronisés, leurs identifiants, liens, titres/descriptions, images et métadonnées d’analyse visuelle. Le dépôt étant public, ces métadonnées techniques le sont également ; seules les images du tableau explicitement public sont traitées. Les interactions et feedbacks personnels restent dans IndexedDB sur l’appareil. Les identifiants ou mots de passe Pinterest ne doivent jamais être committés dans le dépôt.

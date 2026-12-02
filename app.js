@@ -41,6 +41,9 @@ if (showcaseView) {
 let deckActionPending = false;
 let currentOutfitIdeas = [];
 let discoveryFiltersOpen = false;
+// Entraînement : les épingles Pinterest sont repliées par défaut pour garder la page lisible.
+const TRAINING_PINS_PREVIEW = 8;
+let trainingPinsExpanded = false;
 let modalReturnFocus = null;
 const modalFocusObserver = typeof MutationObserver === "function" ? new MutationObserver(function() {
   const dialog = modalRoot.querySelector('[role="dialog"]');
@@ -56,6 +59,18 @@ let persistPending = false;
 let persistRevision = 0;
 let persistPromise = Promise.resolve();
 let pinterestFeed = { privacy: "UNKNOWN", pins: [], lastSync: null, newPinIds: [] };
+// Correspondances visuelles précalculées (segmentation + embeddings FashionSigLIP) : data/pinterest-visual.json.
+let pinterestVisual = null;
+// Rattache à chaque Pin ses zones détectées et les fiches visuellement proches.
+function attachPinterestVisual(pins) {
+  if (!pinterestVisual || !pinterestVisual.pins) return;
+  const indexedIds = new Set(Array.isArray(pinterestVisual.indexedIds) ? pinterestVisual.indexedIds : []);
+  (pins || []).forEach(function(pin) {
+    const entry = pin && pinterestVisual.pins[String(pin.id)];
+    // L'analyse n'est valable que pour l'image analysée : un Pin dont l'image a changé attend le prochain passage.
+    if (entry && (!entry.imageUrl || entry.imageUrl === pin.imageUrl)) pin.visualMatch = Object.assign({}, entry, { indexedIds: indexedIds });
+  });
+}
 let catalogMeta = {
   status: "needs-configuration", productCount: 0, liveProductCount: 0,
   curatedProductCount: 0, sources: [], syncedAt: null,
@@ -485,7 +500,7 @@ function renderFilterBar(training) {
   const selectedLevel = training ? settings.trainingDiscoveryLevel : settings.discoveryLevel;
   return '<div class="discovery-filter-menu">' +
     '<button class="filter-menu-trigger" type="button" data-action="toggle-filters" aria-expanded="' + (discoveryFiltersOpen ? "true" : "false") + '" aria-controls="discovery-filter-panel"><span aria-hidden="true">☷</span><span>Filtres</span>' +
-    ((settings.objective !== "Vêtements" || settings.style !== "Tous" || settings.season !== seasonFor(new Date()) || settings.maxPrice != null) ? '<i class="filter-active-dot" aria-label="Filtres actifs"></i>' : '') + '</button>' +
+    ((settings.objective !== "Vêtements" || settings.style !== "Tous" || settings.season !== seasonFor(new Date()) || settings.maxPrice != null) ? '<i class="filter-active-dot" aria-hidden="true"></i><span class="sr-only"> (filtres actifs)</span>' : '') + '</button>' +
     '<section id="discovery-filter-panel" class="panel filter-bar' + (discoveryFiltersOpen ? ' is-open' : '') + '" aria-label="Filtres de découverte" ' + (discoveryFiltersOpen ? '' : 'hidden') + '>' +
     '<div class="field"><label for="objective-filter">Objectif</label><select id="objective-filter" data-filter="objective">' +
       OBJECTIVES.map(function(item) { return selectOption(item, settings.objective); }).join("") +
@@ -598,11 +613,25 @@ function productColorSwatch(value) {
     "marine":"#243a58","navy":"#243a58","bleu ciel":"#a8c9df","jaune":"#e4c75b",
     "orange":"#d9863e","violet":"#80628f","prune":"#67405f"
   };
-  return palette[key] || "#a5a5a5";
+  if (palette[key]) return palette[key];
+  // « Bleu foncé », « Vert kaki », « BLEU/BLANC », « Black / Cypress » : on retient le premier mot de couleur connu.
+  const words = key.split(/[^a-z]+/).filter(Boolean);
+  for (let index = 0; index < words.length; index++) {
+    const pair = words[index] + " " + (words[index + 1] || "");
+    if (palette[pair]) return palette[pair];
+    if (palette[words[index]]) return palette[words[index]];
+  }
+  return "#a5a5a5";
+}
+// Codes de composition des étiquettes (CO, PES, WO…) traduits en matières lisibles.
+const MATERIAL_CODES = { co:"Coton", pes:"Polyester", pl:"Polyester", wo:"Laine", wv:"Laine vierge", ea:"Élasthanne", el:"Élasthanne", vi:"Viscose", cv:"Viscose", pa:"Polyamide", li:"Lin", se:"Soie", ac:"Acrylique", pc:"Acrylique", cmd:"Modal", md:"Modal", ly:"Lyocell", cli:"Lyocell", ws:"Cachemire", pu:"Polyuréthane" };
+function readableMaterial(value) {
+  const text = String(value || "").trim();
+  return MATERIAL_CODES[text.toLowerCase()] || text;
 }
 function renderProductAttributes(product) {
   const colors = Array.isArray(product.colors) ? product.colors.filter(Boolean).slice(0, 4) : [];
-  const materials = Array.isArray(product.materials) ? product.materials.filter(Boolean).slice(0, 4) : [];
+  const materials = Array.isArray(product.materials) ? Array.from(new Set(product.materials.filter(Boolean).map(readableMaterial))).slice(0, 4) : [];
   if (!colors.length && !materials.length) return "";
   const colorValues = colors.length
     ? colors.map(function(color) {
@@ -816,7 +845,10 @@ function renderDeckCard(product, training) {
   const productImages = imageLookup.urls;
   const productImageUrl = productImages[0] || "";
   const imageDebug = esc(JSON.stringify(imageLookup.debug));
-  const brand = product.brand || product.merchant || product.source || "Marque non renseignée";
+  // Certaines fiches répètent le nom du produit dans le champ marque : on affiche alors la boutique.
+  const comparable = function(value) { return String(value || "").toLowerCase().replace(/\s+/g, " ").trim(); };
+  const sameAsName = function(value) { return comparable(value) === comparable(product.name); };
+  const brand = [product.brand, product.merchant, product.source].find(function(value) { return value && !sameAsName(value); }) || "Marque non renseignée";
   const price = formatPrice(product.price);
   const articleUrl = safeExternalUrl(product.url);
   const saved = isLiked(product.id);
@@ -886,7 +918,7 @@ function renderDiscover(training) {
   const desktopBoardShowcase = showcaseView === "discover" &&
     !document.body.classList.contains("showcase-embed--mobile");
   const heading = training
-    ? renderPageHeading("Élargis ton univers", "Entraînement", "Explore volontairement de nouvelles coupes, matières et associations. Tes réponses Oui et Non affinent le profil, sans ajout automatique à ta liste.", '<button class="button-secondary" type="button" data-view="discover">Retour à Pour toi</button>')
+    ? renderPageHeading("Élargis ton univers", "Entraînement", "Explore volontairement de nouvelles coupes, matières et associations. Tes réponses Oui et Non affinent le profil, sans ajout automatique à ta liste.", '<button class="button-secondary" type="button" data-view="discover">Retour à Découvrir</button>')
     : "";
   const appToolbar = !training
     ? '<div class="discovery-app-toolbar"><div class="discovery-app-controls">' + renderFilterBar(false) + '</div></div>'
@@ -900,7 +932,8 @@ function renderDiscover(training) {
       '<div class="aside-stat"><div class="stat-box"><strong>' + yesCount + '</strong><small>Oui</small></div><div class="stat-box"><strong>' + rejected + '</strong><small>Non</small></div><div class="stat-box"><strong>' + savedCount + '</strong><small>Dans ma liste</small></div></div></section>' +
       '<section class="panel aside-card"><h2 class="aside-title">Équilibre du moment <span>' + esc(state.settings.trainingDiscoveryLevel) + '% découverte</span></h2>' +
       '<p>Le mode Entraînement donne plus de poids à la nouveauté pour élargir ton terrain de jeu.</p></section></aside>' +
-      '<section class="panel training-pins-panel"><div class="training-pins-heading"><span class="eyebrow">Tes références visuelles</span><h2>Pins Pinterest</h2><p>Les épingles synchronisées nourrissent ton exploration et tes propositions de tenues.</p></div>' + renderInspirations() + '</section>' +
+      '<section class="panel training-pins-panel' + (trainingPinsExpanded ? ' is-expanded' : '') + '" id="training-pins"><div class="training-pins-heading"><span class="eyebrow">Tes références visuelles</span><h2>Pins Pinterest</h2><p>Les épingles synchronisées nourrissent ton exploration. Choisis-en une pour composer une tenue.</p></div>' + renderInspirations() +
+      (Math.min(pinterestPinCards().length, 80) > TRAINING_PINS_PREVIEW ? '<div class="training-pins-more"><button class="button-secondary" type="button" data-action="toggle-training-pins" aria-expanded="' + String(trainingPinsExpanded) + '" aria-controls="training-pins">' + (trainingPinsExpanded ? 'Réduire la liste des épingles' : 'Afficher toutes les épingles (' + Math.min(pinterestPinCards().length, 80) + ')') + '</button></div>' : '') + '</section>' +
       renderCatalogStatus() + renderRetailerDirectory() + renderAiAgentPanel()
     : "";
   const appPresentation = !training && !desktopBoardShowcase;
@@ -928,21 +961,21 @@ function renderWardrobe() {
   return heading + '<div class="toolbar"><div class="toolbar-left"><input class="search-input" type="search" data-search="wardrobe" placeholder="Nom, marque, matière, couleur…" aria-label="Rechercher dans ma garde-robe"></div>' +
     '<div class="toolbar-right"><select data-wardrobe-filter="objective" aria-label="Filtrer par catégorie">' + selectOption("Tout", wardrobeFilters.objective, "Toutes catégories") + OBJECTIVES.map(function(item) { return selectOption(item, wardrobeFilters.objective); }).join("") + '</select>' +
     '<select data-wardrobe-filter="style" aria-label="Filtrer par style">' + selectOption("Tous", wardrobeFilters.style, "Tous les styles") + STYLES.map(function(item) { return selectOption(item, wardrobeFilters.style); }).join("") + '</select>' +
-    '<select data-wardrobe-filter="season" aria-label="Filtrer par saison">' + selectOption("Toute saison", wardrobeFilters.season) + SEASONS.map(function(item) { return selectOption(item, wardrobeFilters.season); }).join("") + '</select>' +
+    '<select data-wardrobe-filter="season" aria-label="Filtrer par saison">' + selectOption("Toute saison", wardrobeFilters.season) + SEASONS.filter(function(item) { return item !== "Toute saison"; }).map(function(item) { return selectOption(item, wardrobeFilters.season); }).join("") + '</select>' +
     '<input type="number" min="0" step="1" data-wardrobe-filter="maxPrice" aria-label="Prix maximum" placeholder="Prix max €" value="' + (wardrobeFilters.maxPrice == null ? "" : esc(wardrobeFilters.maxPrice)) + '">' +
-    '<span class="result-count">' + favorites.length + ' pièce(s)</span><select data-sort="wardrobe" aria-label="Trier les favoris">' +
+    '<span class="result-count" aria-live="polite">' + favorites.length + ' pièce' + (favorites.length > 1 ? 's' : '') + '</span><select data-sort="wardrobe" aria-label="Trier les favoris">' +
     selectOption("recent", state.settings.wardrobeSort || "recent", "Ajouts récents") + selectOption("price-asc", state.settings.wardrobeSort || "recent", "Prix croissant") +
     selectOption("price-desc", state.settings.wardrobeSort || "recent", "Prix décroissant") + selectOption("name", state.settings.wardrobeSort || "recent", "Nom") + '</select></div></div>' +
-    '<div id="wardrobe-grid">' + (favorites.length ? cards : '<div class="empty-state"><div class="empty-mark">♡</div><h2>Ta garde-robe est encore vide</h2><p>Les articles que tu ajoutes à ta liste dans Découvrir apparaîtront ici. Tu peux aussi ajouter un produit manuellement.</p><div class="empty-actions"><button class="button-primary" type="button" data-view="discover">Commencer à découvrir</button><button class="button-secondary" type="button" data-action="add-product">Ajouter un article</button></div></div>') + '</div>';
+    '<div id="wardrobe-grid">' + (favorites.length ? cards : state.likedProducts.length ? '<div class="empty-state"><div class="empty-mark" aria-hidden="true">⌕</div><h2>Aucune pièce ne correspond à ces filtres</h2><p>Ta garde-robe contient ' + state.likedProducts.length + ' article' + (state.likedProducts.length > 1 ? 's' : '') + ', mais aucun ne passe la catégorie, le style, la saison ou le prix choisis.</p><div class="empty-actions"><button class="button-primary" type="button" data-action="reset-wardrobe-filters">Réinitialiser les filtres</button></div></div>' : '<div class="empty-state"><div class="empty-mark">♡</div><h2>Ta garde-robe est encore vide</h2><p>Les articles que tu ajoutes à ta liste dans Découvrir apparaîtront ici. Tu peux aussi ajouter un produit manuellement.</p><div class="empty-actions"><button class="button-primary" type="button" data-view="discover">Commencer à découvrir</button><button class="button-secondary" type="button" data-action="add-product">Ajouter un article</button></div></div>') + '</div>';
 }
 function pinterestPinCards() {
   const remote = (pinterestFeed.pins || []).filter(isMenswearPin).map(function(pin) {
     const id = String(pin.id);
     return {
-      id: id, pinId: id, title: pin.title || pin.description || pin.altText || "Épingle Pinterest",
+      id: id, pinId: id, title: [pin.title, pin.description, pin.altText].map(function(value) { return String(value || "").trim(); }).find(Boolean) || "Épingle Pinterest",
       description: pin.description || pin.altText || "",
       imageUrl: pin.imageUrl || "", sourceUrl: pin.pinUrl || "https://www.pinterest.com/pin/" + encodeURIComponent(id) + "/",
-      visualAnalysis: pin.visualAnalysis || null, tags: inferPinterestTags(pin), importedAt: pin.createdAt || null,
+      visualAnalysis: pin.visualAnalysis || null, visualMatch: pin.visualMatch || null, tags: inferPinterestTags(pin), importedAt: pin.createdAt || null,
       fromFeed: true, origin: "Pinterest", kind: "outfit"
     };
   });
@@ -957,7 +990,65 @@ function pinterestPinCards() {
     return true;
   });
 }
+// ——— Analyse visuelle « type Google Lens » : pièces détectées sur la photo et fiches qui leur ressemblent ———
+const LENS_TYPE_LABELS = { "t-shirt":"T-shirt", "débardeur":"Débardeur", chemise:"Chemise", polo:"Polo", pull:"Pull", cardigan:"Cardigan",
+  sweat:"Sweat", hoodie:"Hoodie", veste:"Veste", blazer:"Blazer", blouson:"Blouson", surchemise:"Surchemise", manteau:"Manteau",
+  trench:"Trench", doudoune:"Doudoune", parka:"Parka", costume:"Veste de costume", jean:"Jean", pantalon:"Pantalon", chino:"Chino",
+  cargo:"Cargo", short:"Short", baskets:"Baskets", mocassins:"Mocassins", derbies:"Derbies", bottes:"Bottes", sandales:"Sandales",
+  casquette:"Casquette", bonnet:"Bonnet", chapeau:"Chapeau", sac:"Sac", ceinture:"Ceinture", "écharpe":"Écharpe", lunettes:"Lunettes" };
+function lensRegionLabel(region) {
+  return LENS_TYPE_LABELS[region.type] || outfitSlotLabel(region.slot);
+}
+function lensSafeColor(value) {
+  return /^#[0-9a-f]{6}$/i.test(String(value || "")) ? value : "#777777";
+}
+// Fiches proposables pour une zone : seulement des articles actifs du catalogue chargé, jamais de fiche inventée.
+function lensMatchProducts(region, limit) {
+  const seen = new Set();
+  return (Array.isArray(region.matches) ? region.matches : []).map(function(entry) { return productById(entry[0]); })
+    .filter(function(product) {
+      if (!product || seen.has(product.id) || product.catalogStatus === "stale" || product.catalogStatus === "expired" || product.availabilityStatus === "out_of_stock") return false;
+      if (product.expiresAt && Date.parse(product.expiresAt) <= Date.now()) return false;
+      seen.add(product.id);
+      return true;
+    }).slice(0, limit || 3);
+}
+// Repères posés sur la photo du Pin, recalculés pour un affichage « object-fit: cover » de ratio `frameAspect`.
+function lensHotspots(pin, frameAspect) {
+  const visual = pin && pin.visualMatch;
+  if (!visual || !Array.isArray(visual.regions) || !visual.aspect) return "";
+  const imageAspect = Number(visual.aspect), frame = Number(frameAspect) || 1;
+  return visual.regions.filter(function(region) { return Array.isArray(region.box) && region.box.length === 4 && lensMatchProducts(region, 1).length; }).map(function(region) {
+    let x = region.box[0] + region.box[2] / 2, y = region.box[1] + region.box[3] / 2;
+    if (imageAspect < frame) y = y * frame / imageAspect - (frame / imageAspect - 1) / 2;
+    else x = x * imageAspect / frame - (imageAspect / frame - 1) / 2;
+    if (x < .04 || x > .96 || y < .04 || y > .96) return "";
+    const label = lensRegionLabel(region) + (region.color ? " " + region.color : "");
+    return '<span class="lens-hotspot" style="left:' + (x * 100).toFixed(1) + '%;top:' + (y * 100).toFixed(1) + '%" title="' + esc(label) + '"><span class="sr-only">' + esc(label) + '</span></span>';
+  }).join("");
+}
+function renderLensPieces(pin, options) {
+  const visual = pin && pin.visualMatch;
+  if (!visual || !Array.isArray(visual.regions) || !visual.regions.length) return "";
+  const opts = options || {};
+  const order = { upper:0, dress:1, lower:2, shoes:3, hat:4, bag:5, belt:6, scarf:7, sunglasses:8 };
+  const rank = function(region) { return Object.prototype.hasOwnProperty.call(order, region.key) ? order[region.key] : 9; };
+  const rows = visual.regions.slice().sort(function(a,b) { return rank(a) - rank(b); }).map(function(region) {
+    const matches = lensMatchProducts(region, opts.limit || 3);
+    const thumbs = matches.map(function(product) {
+      return '<button class="lens-match" type="button" data-action="details" data-id="' + esc(product.id) + '" aria-label="' + esc("Article ressemblant : " + product.name + (product.price != null ? ", " + formatPrice(product.price) : "")) + '" title="' + esc(product.name) + '">' + productImageMarkup(product, product.name) + '</button>';
+    }).join("");
+    return '<li class="lens-piece"><span class="lens-swatch" style="--swatch:' + lensSafeColor(region.hex) + '" aria-hidden="true"></span>' +
+      '<span class="lens-piece-label"><strong>' + esc(lensRegionLabel(region)) + '</strong>' + (region.color ? ' <span>' + esc(region.color) + '</span>' : '') +
+      (thumbs ? '' : '<small class="lens-no-match">Aucun article assez proche dans le catalogue</small>') + '</span>' +
+      (thumbs ? '<span class="lens-matches">' + thumbs + '</span>' : '') + '</li>';
+  }).join("");
+  return '<div class="lens-pieces"><small>' + esc(opts.title || "Repéré sur la photo · articles ressemblants") + '</small><ul>' + rows + '</ul></div>';
+}
 function renderPinterestPieceAnalysis(pin) {
+  // L'analyse photo (segmentation + comparaison d'images) remplace la liste textuelle quand elle est disponible.
+  const lens = renderLensPieces(pin);
+  if (lens) return lens;
   const visual = pin && pin.visualAnalysis;
   const pieces = visualPieces(visual).slice(0,12);
   if (!pieces.length) return "";
@@ -986,16 +1077,16 @@ function renderInspirations() {
     const link = safeExternalUrl(item.sourceUrl)
       ? '<a class="button-quiet button-small" data-mark-seen-on-open="' + esc(item.pinId || item.id) + '" href="' + esc(safeExternalUrl(item.sourceUrl)) + '" target="_blank" rel="noopener noreferrer">Voir le Pin ↗</a>'
       : '<span class="button-quiet button-small">Pin ajouté manuellement</span>';
-    return '<article class="inspiration-card"><div class="inspiration-image">' + imageMarkup(item.imageUrl,item.title) + newBadge + '</div><div class="inspiration-copy"><strong>' + esc(item.title || "Inspiration Pinterest") + '</strong><small>' + esc(sourceLabel) + '</small>' +
+    return '<article class="inspiration-card"><div class="inspiration-image">' + imageMarkup(item.imageUrl,item.title) + lensHotspots(item, 4 / 4.6) + newBadge + '</div><div class="inspiration-copy"><strong>' + esc(item.title || "Inspiration Pinterest") + '</strong><small>' + esc(sourceLabel) + '</small>' +
       '<div class="inspiration-tags">' + (item.tags || []).slice(0,8).map(function(tag) { return '<span>' + esc(tag) + '</span>'; }).join("") + '</div>' +
       renderPinterestPieceAnalysis(item) +
       '<div class="grid-bottom">' + link +
-      (item.fromFeed && !seen ? '<button class="button-secondary button-small" type="button" data-action="mark-pin-seen" data-id="' + esc(item.pinId) + '">Marquer vu</button>' : '') +
-      (item.kind !== "detail" ? '<button class="mini-icon-button" type="button" data-action="use-pin-outfit" data-id="' + esc(item.pinId || item.id) + '" aria-label="Composer une tenue depuis cette référence">✦</button>' : '') +
+      (item.fromFeed && !seen ? '<button class="button-secondary button-small" type="button" data-action="mark-pin-seen" data-id="' + esc(item.pinId) + '">Marquer comme vu</button>' : '') +
+      (item.kind !== "detail" ? '<button class="button-primary button-small pin-compose-button" type="button" data-action="use-pin-outfit" data-id="' + esc(item.pinId || item.id) + '"><span aria-hidden="true">✦</span> Composer la tenue</button>' : '') +
       '</div></div></article>';
   }).join("") + '</div>' : '<div class="empty-state"><div class="empty-mark">⌁</div><h2>Aucune épingle Pinterest chargée</h2><p>Synchronise ton tableau mode ou ajoute directement une inspiration pour commencer à personnaliser tes propositions.</p><div class="empty-actions"><a class="button-primary" href="' + esc(PINTEREST_BOARD_URL) + '" target="_blank" rel="noopener noreferrer">Ouvrir mon tableau Pinterest ↗</a><button class="button-secondary" type="button" data-action="add-inspiration">Ajouter un Pin</button></div></div>';
   const pinterestStatus = pinterestFeed.privacy === "PUBLIC"
-    ? "Tableau Pinterest confirmé par l’API"
+    ? "Tableau Pinterest synchronisé"
     : "En attente de la prochaine synchronisation Pinterest";
   return heading +
     '<div class="pinterest-status-strip"><div><strong>' + items.length + '</strong><span>épingle(s) disponibles</span><strong>' + unseen.length + '</strong><span>nouvelle(s) épingle(s)</span></div><div><small>' + esc(pinterestStatus) + '</small><small>Dernière synchronisation : ' + esc(lastSync) + '</small></div></div>' +
@@ -1020,16 +1111,16 @@ function renderOutfitFilters() {
   const filters = getOutfitFilters();
   const selected = new Set(filters.styles);
   return '<section class="panel outfit-filter-panel">' +
-    '<div class="outfit-filter-heading"><div><span class="eyebrow">Personnalise les propositions</span><strong>Quels looks te correspondent ?</strong><small>Pinterest reste la seule source d’inspiration des tenues.</small></div>' +
+    '<div class="outfit-filter-heading"><div><span class="eyebrow">Personnalise les propositions</span><strong>Quels looks te correspondent ?</strong><small>Chaque look part d’une de tes épingles Pinterest.</small></div>' +
     '<button class="button-quiet button-small" type="button" data-action="reset-outfit-filters">Réinitialiser</button></div>' +
     '<div class="outfit-filter-row"><div class="outfit-style-filter"><span class="outfit-filter-label">Styles</span><div class="outfit-style-options">' +
     STYLES.map(function(style) {
       return '<label class="outfit-style-option' + (selected.has(style) ? ' is-selected' : '') + '"><input type="checkbox" data-outfit-style value="' + esc(style) + '"' + (selected.has(style) ? ' checked' : '') + '><span>' + esc(style) + '</span></label>';
     }).join("") +
     '</div></div><div class="outfit-extra-filters"><div class="field"><label for="outfit-season">Saison</label><select id="outfit-season" data-outfit-filter="season">' +
-    selectOption("Toute saison",filters.season) + SEASONS.map(function(item) { return selectOption(item,filters.season); }).join("") +
+    selectOption("Toute saison",filters.season) + SEASONS.filter(function(item) { return item !== "Toute saison"; }).map(function(item) { return selectOption(item,filters.season); }).join("") +
     '</select></div><div class="field outfit-budget-field"><label for="outfit-budget">Budget total du look</label><div class="price-input-wrap"><input id="outfit-budget" data-outfit-filter="maxPrice" type="number" min="0" step="1" value="' + (filters.maxPrice == null ? "" : esc(filters.maxPrice)) + '" placeholder="Sans limite"><span class="price-input-currency" aria-hidden="true">€</span></div></div></div></div>' +
-    '<p class="field-hint outfit-filter-note">Tes inspirations Pinterest, tes préférences de profil, tes tailles et ton budget servent à sélectionner les pièces. Les filtres ne remplacent jamais les caractéristiques réellement disponibles dans les fiches produit.</p>' +
+    '<p class="field-hint outfit-filter-note">Les pièces sont choisies d’après tes épingles, ton profil, tes tailles et ce budget.</p>' +
     '</section>';
 }
 function renderOutfitProposalCard(idea) {
@@ -1100,12 +1191,12 @@ function renderOutfits() {
   const heading = renderPageHeading("Des looks guidés par tes inspirations", "Tenues", "Chaque proposition part d’un Pin Pinterest, puis sélectionne des pièces du catalogue et de ta garde-robe selon ton style, tes préférences et ton budget.",
     '<a class="button-secondary" href="' + esc(PINTEREST_BOARD_URL) + '" target="_blank" rel="noopener noreferrer">Voir Pinterest ↗</a>');
   const tabs = '<div class="outfit-library-tabs" role="tablist" aria-label="Tenues proposées et favorites">' +
-    '<button type="button" role="tab" data-action="toggle-outfit-library" data-view-mode="discover" aria-selected="' + String(!savedView) + '" class="' + (!savedView ? "is-active" : "") + '">Pour toi <span>' + ideas.length + '</span></button>' +
+    '<button type="button" role="tab" data-action="toggle-outfit-library" data-view-mode="discover" aria-selected="' + String(!savedView) + '" class="' + (!savedView ? "is-active" : "") + '">Suggestions <span>' + ideas.length + '</span></button>' +
     '<button type="button" role="tab" data-action="toggle-outfit-library" data-view-mode="saved" aria-selected="' + String(savedView) + '" class="' + (savedView ? "is-active" : "") + '">Mes tenues <span>' + savedOutfits.length + '</span></button></div>';
   if (savedView) {
     return heading + tabs + (savedOutfits.length
       ? '<div class="outfit-proposal-grid">' + savedOutfits.slice().sort(function(a,b) { return new Date(b.savedAt || 0) - new Date(a.savedAt || 0); }).map(function(saved) { return renderSavedOutfitCard(saved,pinsById); }).join("") + '</div>'
-      : '<div class="empty-state"><div class="empty-mark">♡</div><h2>Pas encore de tenue favorite</h2><p>Ouvre un look dans « Pour toi », puis enregistre la tenue complète. Ses pièces rejoindront aussi ta garde-robe.</p><div class="empty-actions"><button class="button-primary" type="button" data-action="toggle-outfit-library" data-view-mode="discover">Découvrir les tenues</button></div></div>');
+      : '<div class="empty-state"><div class="empty-mark">♡</div><h2>Pas encore de tenue favorite</h2><p>Ouvre un look dans « Suggestions », puis enregistre la tenue complète. Ses pièces rejoindront aussi ta garde-robe.</p><div class="empty-actions"><button class="button-primary" type="button" data-action="toggle-outfit-library" data-view-mode="discover">Découvrir les tenues</button></div></div>');
   }
   if (!pinterestPins.length) {
     return heading + tabs + '<div class="empty-state"><div class="empty-mark">⌁</div><h2>Aucune inspiration Pinterest disponible</h2><p>Les propositions de tenues sont exclusivement générées depuis les épingles Pinterest synchronisées ou ajoutées manuellement dans tes inspirations. </p><div class="empty-actions"><button class="button-primary" type="button" data-view="training">Voir mes inspirations Pinterest</button><a class="button-secondary" href="' + esc(PINTEREST_BOARD_URL) + '" target="_blank" rel="noopener noreferrer">Ouvrir Pinterest ↗</a></div></div>';
@@ -1138,7 +1229,8 @@ function openOutfitDetail(idea) {
     const liked = isLiked(product.id);
     const url = safeExternalUrl(product.url);
     return '<article class="outfit-carousel-card" data-outfit-slide="' + index + '">' +
-      '<div class="outfit-carousel-image">' + productImageMarkup(product,product.name) + '<span class="outfit-carousel-slot">' + esc(outfitSlotLabel(entry.slot)) + '</span><span class="outfit-carousel-index">' + (index+1) + ' / ' + items.length + '</span></div>' +
+      '<div class="outfit-carousel-image">' + productImageMarkup(product,product.name) + '<span class="outfit-carousel-slot">' + esc(outfitSlotLabel(entry.slot)) + '</span>' +
+      (entry.visual >= .55 ? '<span class="outfit-visual-match is-strong">Très proche de la photo</span>' : entry.visual >= .3 ? '<span class="outfit-visual-match">Proche de la photo</span>' : '') + '<span class="outfit-carousel-index">' + (index+1) + ' / ' + items.length + '</span></div>' +
       '<div class="outfit-carousel-copy"><span class="product-brand">' + esc(product.brand || product.merchant || "Marque non renseignée") + '</span><h3>' + esc(product.name) + '</h3>' +
       '<strong class="outfit-carousel-price">' + esc(formatPrice(product.price)) + '</strong><p>' + esc(product.description || (product.colors || []).join(" · ") || "Fiche produit enregistrée dans le catalogue.") + '</p>' +
       '<div class="outfit-carousel-actions">' +
@@ -1153,6 +1245,7 @@ function openOutfitDetail(idea) {
     (summary ? '<p>' + esc(String(summary).slice(0,220)) + '</p>' : '') +
     '<div class="inspiration-tags">' + (idea.tags || []).slice(0,6).map(function(tag) { return '<span>' + esc(tag) + '</span>'; }).join("") + '</div>' +
     '<strong class="outfit-detail-total">' + esc(total) + '</strong>' +
+    renderLensPieces(pin, { limit: 4, title: "Repéré sur la photo · autres articles ressemblants" }) +
     (missingLabels ? '<p class="outfit-missing-note">Pièces essentielles à compléter : ' + esc(missingLabels) + '.</p>' : '<p class="outfit-missing-note is-complete">✓ Haut, bas et chaussures réunis</p>') +
     '</div></div>' +
     '<button class="close-button" type="button" data-action="close-modal" aria-label="Fermer">×</button></div>' +
@@ -1161,7 +1254,7 @@ function openOutfitDetail(idea) {
     (items.length ? '<div class="outfit-product-carousel" id="outfit-product-carousel">' + slides + '</div>' : '<div class="empty-state"><h2>Aucune pièce disponible</h2><p>Le catalogue ne contient pas encore d’article suffisamment proche de cette inspiration.</p></div>') +
     '<div class="outfit-detail-footer"><p>Enregistrer le look ajoute la tenue à <strong>Mes tenues</strong> et chaque article à <strong>Vêtements</strong>. Tu peux aussi ne garder que certaines pièces.</p>' +
     (isSaved ? '<button class="button-secondary" type="button" data-action="remove-saved-outfit" data-id="' + esc(pinId) + '">Retirer de Mes tenues</button>' :
-      '<button class="button-primary" type="button" data-action="save-full-outfit" data-id="' + esc(pinId) + '"' + (items.length < 2 ? " disabled" : "") + '>♡ Ajouter toute la tenue aux favoris</button>') +
+      '<button class="button-primary" type="button" data-action="save-full-outfit" data-id="' + esc(pinId) + '"' + (items.length < 2 ? " disabled" : "") + '>♡ Enregistrer toute la tenue</button>') +
     '</div></section></div>';
   const backdrop = modalRoot.querySelector(".modal-backdrop");
   backdrop.addEventListener("click",function(event) { if(event.target === backdrop) closeModal(); });
@@ -1251,7 +1344,7 @@ function scrollOutfitCarousel(direction) {
 function renderProfile() {
   const profile = state.profile;
   const sizes = profile.sizes || {};
-  return renderPageHeading("Personnalisation", "Mon profil", "Décris librement tes préférences. Tous les champs sont facultatifs et les changements influencent le classement des prochaines pièces.", "") +
+  return renderPageHeading("Personnalisation", "Mon profil", "Décris librement tes préférences. Tous les champs sont facultatifs ; une fois enregistrés, ils influencent le classement des prochaines pièces.", "") +
     '<form id="profile-form"><section class="panel section-panel"><h2 class="section-title">Mes tailles</h2><div class="form-grid three">' +
     profileField("Tops", "size-tops", sizes.tops) + profileField("Bas", "size-bottoms", sizes.bottoms) + profileField("Vestes & manteaux", "size-outerwear", sizes.outerwear) +
     profileField("Chaussures", "size-shoes", sizes.shoes) + profileField("Sous-vêtements", "size-underwear", sizes.underwear) + '</div></section>' +
@@ -1265,25 +1358,26 @@ function renderProfile() {
     '<div class="field"><label for="profile-comfort">Confort souhaité</label><select id="profile-comfort" name="comfort">' + ["Sans préférence","Confort prioritaire","Équilibré","Structure et maintien"].map(function(item) { return selectOption(item, profile.comfort); }).join("") + '</select></div>' +
     '<div class="field"><label for="profile-fit">Coupe préférée</label><select id="profile-fit" name="fit">' + ["Sans préférence","Ample","Ajustée","Classique","Oversized","Variable selon la pièce"].map(function(item) { return selectOption(item, profile.fit); }).join("") + '</select></div></div>' +
     '<div class="field" style="margin-top:15px"><label for="profile-notes">Notes personnelles</label><textarea id="profile-notes" name="notes" placeholder="Ce que tu recherches, ce que tu souhaites éviter…">' + esc(profile.notes) + '</textarea></div>' +
-    '<div class="form-actions"><button class="button-primary" type="submit">Enregistrer mon profil</button><button class="button-quiet" type="button" data-action="reset-profile">Réinitialiser le profil algorithmique</button></div></section></form>';
+    '<div class="form-actions"><button class="button-primary" type="submit">Enregistrer mon profil</button><button class="button-quiet" type="button" data-action="reset-profile">Réinitialiser mes goûts appris</button></div></section></form>';
 }
 function profileField(label, name, value) {
   return '<div class="field"><label for="' + name + '">' + esc(label) + '</label><input id="' + name + '" name="' + name + '" value="' + esc(value) + '" placeholder="Non renseigné"></div>';
 }
 function preferenceField(label, name, values) {
-  return '<div class="preference-block"><h3>' + esc(label) + '</h3><div class="field"><input name="' + esc(name) + '" value="' + esc((values || []).join(", ")) + '" placeholder="Sépare les valeurs par des virgules"></div></div>';
+  const fieldId = "pref-" + String(name).replace(/[^a-z0-9_-]/gi, "");
+  return '<div class="preference-block"><h3><label for="' + esc(fieldId) + '">' + esc(label) + '</label></h3><div class="field"><input id="' + esc(fieldId) + '" name="' + esc(name) + '" value="' + esc((values || []).join(", ")) + '" placeholder="Sépare les valeurs par des virgules" autocomplete="off"></div></div>';
 }
 function renderDiscoveryInsights() {
   const yesCount = state.interactions.likes.length;
   const rejectedCount = state.interactions.dislikes.length;
   const savedCount = state.likedProducts.length;
   const level = state.settings.discoveryLevel;
-  return '<section class="discovery-insights-settings"><div class="discovery-insights-heading"><span class="eyebrow">Toutes les informations de Pour toi</span><h2>Ton expérience de découverte</h2><p>Retrouve ici les statistiques, le fonctionnement du personal shopper, l’état du catalogue et les boutiques disponibles. Ces informations ne prennent plus de place dans le swipe.</p></div>' +
+  return '<section class="discovery-insights-settings"><div class="discovery-insights-heading"><span class="eyebrow">Coulisses de Découvrir</span><h2>Ton expérience de découverte</h2><p>Retrouve ici tes statistiques, le fonctionnement du personal shopper, l’état du catalogue et les boutiques disponibles.</p></div>' +
     '<div class="discovery-insights-grid"><section class="panel aside-card"><h2 class="aside-title">Ton évolution <span>en direct</span></h2>' +
     '<p>Chaque décision affine ton profil. Une consultation reste un signal léger ; tes réponses Oui et Non comptent davantage.</p>' +
     '<div class="aside-stat"><div class="stat-box"><strong>' + yesCount + '</strong><small>Oui</small></div><div class="stat-box"><strong>' + rejectedCount + '</strong><small>Non</small></div><div class="stat-box"><strong>' + savedCount + '</strong><small>Dans ma liste</small></div></div></section>' +
     '<section class="panel aside-card"><h2 class="aside-title">Équilibre du moment <span>' + esc(level) + '% découverte</span></h2>' +
-    '<p>Le curseur mélange tes goûts identifiés et des propositions plus inattendues. Ajuste-le depuis les filtres de Pour toi.</p></section></div>' +
+    '<p>Le curseur mélange tes goûts identifiés et des propositions plus inattendues. Ajuste-le depuis les filtres de Découvrir.</p></section></div>' +
     '<div class="source-note">Le classement combine ton profil, tes votes, les caractéristiques des Pins Pinterest analysés, la fraîcheur du catalogue et les avis d’article vérifiables. Les notes d’article ne représentent pas la fiabilité globale du marchand.</div>' +
     renderAiAgentPanel() + renderCatalogStatus() + renderRetailerDirectory() +
     '</section>';
@@ -1298,11 +1392,11 @@ function renderSettings() {
   const syncText = catalogMeta.syncedAt ? new Date(catalogMeta.syncedAt).toLocaleString("fr-FR") : "Pas encore lancée";
   const communityConfigured = communityConfig.enabled && communityConfig.apiKey && communityConfig.projectId;
   const communityLabel = state.settings.communitySharing ? communityStatus : "Partage désactivé";
-  return renderPageHeading("Contrôle & confidentialité", "Paramètres", "Gère tes inspirations, le catalogue multi-boutiques et les données utilisées par ton algorithme.", "") +
-    '<section class="panel section-panel"><h2 class="section-title">Pinterest · mon tableau mode</h2><div class="connector-item pinterest-connector"><div><strong>Pinterest</strong><small>' + esc(pinterestStatus) + '</small></div><p>Le tableau sopppx24/mode reste la référence stylistique principale. La synchronisation quotidienne utilise l’API officielle Pinterest v5 lorsque l’application est autorisée et ses secrets sont configurés sur GitHub.</p><a class="button-secondary button-small" href="' + esc(PINTEREST_BOARD_URL) + '" target="_blank" rel="noopener noreferrer">Ouvrir le tableau ↗</a></div>' +
-    '<p class="field-hint">Dernière synchronisation : ' + esc(lastPinterestSync) + '</p><div class="form-actions"><a class="button-primary button-small" href="https://github.com/sopp24/DRESSOPP/actions/workflows/pinterest-daily.yml" target="_blank" rel="noopener noreferrer">Voir / lancer le workflow ↗</a><a class="button-quiet button-small" href="https://github.com/sopp24/DRESSOPP/blob/main/docs/PINTEREST.md" target="_blank" rel="noopener noreferrer">Guide Pinterest ↗</a></div></section>' +
-    '<section class="panel section-panel"><h2 class="section-title">Catalogue gratuit multi-boutiques</h2><div class="connector-item"><div><strong>' + (catalogMeta.status === "connected" ? "Exploration terminée" : catalogMeta.status === "partial" ? "Certaines boutiques accessibles" : "Prêt à explorer les sources publiques") + '</strong><small>' + publicCount + ' fiche(s) produit publique(s) · ' + storeCount + ' boutique(s) productive(s)</small></div><p>DRESSOPP explore un répertoire de boutiques françaises et internationales, sans compte éditeur, affiliation, abonnement ni clé API payante. Le robot respecte robots.txt et importe uniquement les pages publiques qui exposent un prix en euros, une photo HTTPS et un lien produit exploitable. Les boutiques qui bloquent l’accès restent consultables par leurs liens officiels.</p><p class="field-hint">Dernière exploration : ' + esc(syncText) + '</p><p class="field-hint">Boutiques ayant fourni des produits : ' + esc((catalogMeta.sources || []).join(" · ") || "En attente du premier passage") + '</p><div class="form-actions"><a class="button-primary button-small" href="https://github.com/sopp24/DRESSOPP/actions/workflows/refresh-public-catalog.yml" target="_blank" rel="noopener noreferrer">Lancer / consulter l’exploration ↗</a><a class="button-quiet button-small" href="https://github.com/sopp24/DRESSOPP/blob/main/docs/SOURCES.md" target="_blank" rel="noopener noreferrer">Liste des sources & limites ↗</a></div></section>' +
-    '<section class="panel section-panel"><h2 class="section-title">Recommandations communautaires</h2><div class="connector-item"><div><strong>' + (communityConfigured ? "Firebase gratuit configuré" : "Configuration gratuite facultative") + '</strong><small>' + esc(communityLabel) + '</small></div><p>Avec ton accord, DRESSOPP compare des étiquettes générales de goûts et des identifiants hachés de fiches publiques aimées ou refusées par d’autres membres. Cela aide à recommander les mêmes articles aux profils proches. Aucun nom, e-mail, taille, budget, historique brut, URL de produit ou lien Pinterest n’est envoyé. Attention : ces identifiants ne sont pas chiffrés ; un membre qui connaît le code peut les rapprocher du catalogue public et déduire certains articles évalués. Sans Firebase, ton apprentissage individuel reste local.</p><label class="field-hint" style="display:flex;align-items:center;gap:10px;margin-top:12px"><input id="community-sharing" type="checkbox" ' + (state.settings.communitySharing ? "checked" : "") + '> J’accepte de partager mes goûts et des identifiants d’articles évalués</label><div class="form-actions"><a class="button-quiet button-small" href="https://github.com/sopp24/DRESSOPP/blob/main/docs/COMMUNITY.md" target="_blank" rel="noopener noreferrer">Guide Firebase gratuit & confidentialité ↗</a></div></div></section>' +
+  return renderPageHeading("Contrôle & confidentialité", "Réglages", "Gère tes inspirations, le catalogue multi-boutiques et les données utilisées pour personnaliser tes propositions.", "") +
+    '<section class="panel section-panel"><h2 class="section-title">Pinterest · mon tableau mode</h2><div class="connector-item pinterest-connector"><div><strong>Pinterest</strong><small>' + esc(pinterestStatus) + '</small></div><p>Ton tableau Pinterest sopppx24/mode est ta référence de style principale. Ses nouvelles épingles sont récupérées automatiquement une fois par jour.</p><a class="button-secondary button-small" href="' + esc(PINTEREST_BOARD_URL) + '" target="_blank" rel="noopener noreferrer">Ouvrir le tableau ↗</a></div>' +
+    '<p class="field-hint">Dernière synchronisation : ' + esc(lastPinterestSync) + '</p><div class="form-actions"><a class="button-secondary button-small" href="https://github.com/sopp24/DRESSOPP/actions/workflows/pinterest-daily.yml" target="_blank" rel="noopener noreferrer">Suivi des synchronisations ↗</a><a class="button-quiet button-small" href="https://github.com/sopp24/DRESSOPP/blob/main/docs/PINTEREST.md" target="_blank" rel="noopener noreferrer">Guide Pinterest ↗</a></div></section>' +
+    '<section class="panel section-panel"><h2 class="section-title">Catalogue gratuit multi-boutiques</h2><div class="connector-item"><div><strong>' + (catalogMeta.status === "connected" ? "Exploration terminée" : catalogMeta.status === "partial" ? "Certaines boutiques accessibles" : "Prêt à explorer les sources publiques") + '</strong><small>' + publicCount + ' fiche(s) produit publique(s) · ' + storeCount + ' boutique(s) productive(s)</small></div><p>DRESSOPP explore un répertoire de boutiques françaises et internationales, sans compte éditeur, affiliation, abonnement ni clé API payante. Le robot respecte robots.txt et importe uniquement les pages publiques qui exposent un prix en euros, une photo HTTPS et un lien produit exploitable. Les boutiques qui bloquent l’accès restent consultables par leurs liens officiels.</p><p class="field-hint">Dernière exploration : ' + esc(syncText) + '</p><p class="field-hint">Boutiques ayant fourni des produits : ' + esc((catalogMeta.sources || []).join(" · ") || "En attente du premier passage") + '</p><div class="form-actions"><a class="button-secondary button-small" href="https://github.com/sopp24/DRESSOPP/actions/workflows/refresh-public-catalog.yml" target="_blank" rel="noopener noreferrer">Suivi de l’exploration ↗</a><a class="button-quiet button-small" href="https://github.com/sopp24/DRESSOPP/blob/main/docs/SOURCES.md" target="_blank" rel="noopener noreferrer">Liste des sources & limites ↗</a></div></section>' +
+    '<section class="panel section-panel"><h2 class="section-title">Recommandations communautaires</h2><div class="connector-item"><div><strong>' + (communityConfigured ? "Firebase gratuit configuré" : "Configuration gratuite facultative") + '</strong><small>' + esc(communityLabel) + '</small></div><p>Avec ton accord, DRESSOPP compare des étiquettes générales de goûts et des identifiants hachés de fiches publiques aimées ou refusées par d’autres membres. Cela aide à recommander les mêmes articles aux profils proches. Aucun nom, e-mail, taille, budget, historique brut, URL de produit ou lien Pinterest n’est envoyé. Attention : ces identifiants ne sont pas chiffrés ; un membre qui connaît le code peut les rapprocher du catalogue public et déduire certains articles évalués. Sans Firebase, ton apprentissage individuel reste local.</p><label class="field-hint settings-checkbox" style="display:flex;align-items:center;gap:10px;margin-top:12px"><input id="community-sharing" type="checkbox" ' + (state.settings.communitySharing ? "checked" : "") + '> J’accepte de partager mes goûts et des identifiants d’articles évalués</label><div class="form-actions"><a class="button-quiet button-small" href="https://github.com/sopp24/DRESSOPP/blob/main/docs/COMMUNITY.md" target="_blank" rel="noopener noreferrer">Guide Firebase gratuit & confidentialité ↗</a></div></div></section>' +
     '<section class="panel section-panel"><h2 class="section-title">Fiabilité et avis</h2><p class="field-hint">DRESSOPP conserve séparément les notes d’un produit et les avis concernant une boutique. Les notes sont affichées uniquement lorsqu’elles sont publiées dans une source produit autorisée. Les scores Trustpilot, Google, Avis Vérifiés, Trusted Shops et Custplace ne sont jamais inventés ni extraits par contournement.</p></section>' +
     '<section class="panel section-panel"><h2 class="section-title">Publicités Instagram</h2><p class="field-hint">L’application ne peut pas lire ton fil publicitaire personnalisé. La Meta Ad Library permet uniquement de consulter des campagnes publiques. Les produits repérés manuellement peuvent être ajoutés à tes inspirations ou à ton catalogue.</p><div class="form-actions"><a class="button-secondary button-small" href="https://www.facebook.com/ads/library/?active_status=active&ad_type=ALL&country=FR" target="_blank" rel="noopener noreferrer">Ouvrir Meta Ad Library ↗</a></div></section>' +
     '<section class="panel section-panel"><h2 class="section-title">Sauvegarde des données</h2><div class="source-note">' + esc(getPersistenceNotice()) + '</div>' +
@@ -1381,6 +1475,8 @@ function renderNow() {
   });
   const count = document.querySelector("#wardrobe-count");
   if (count) count.textContent = String(state.likedProducts.length);
+  const wardrobeCountMobile = document.querySelector("#wardrobe-count-mobile");
+  if (wardrobeCountMobile) { wardrobeCountMobile.textContent = String(state.likedProducts.length); wardrobeCountMobile.hidden = !state.likedProducts.length; }
   const outfitCount = document.querySelector("#outfit-count");
   if (outfitCount) { outfitCount.textContent = String((state.savedOutfits || []).length); outfitCount.hidden = !(state.savedOutfits || []).length; }
   const outfitCountMobile = document.querySelector("#outfit-count-mobile");
@@ -1582,7 +1678,7 @@ function openProductDetails(productId) {
     ["Catégorie", product.objective || product.category],
     ["Style", (product.styleTags || []).join(", ") || "Information non disponible"],
     ["Couleur", (product.colors || []).join(", ") || "Information non disponible"],
-    ["Matière", (product.materials || []).join(", ") || "Information non disponible"],
+    ["Matière", Array.from(new Set((product.materials || []).map(readableMaterial))).join(", ") || "Information non disponible"],
     ["Coupe", (product.cuts || []).join(", ") || "Information non disponible"],
     ["Saison", (product.seasonTags || []).join(", ") || "Information non disponible"],
     ["Tailles", (product.sizes || []).join(", ") || "Information non disponible"],
@@ -1863,7 +1959,7 @@ function resetProfile() {
   state.learnedPreferences = {};
   persist();
   render();
-  showToast("Profil algorithmique réinitialisé", false);
+  showToast("Goûts appris réinitialisés", false);
 }
 async function deleteAllData() {
   if (showcaseView) {
@@ -1890,6 +1986,10 @@ async function deleteAllData() {
     : "Les données locales ont été supprimées", false);
 }
 function setView(nextView) {
+  // Les modifications du profil non enregistrées ne sont pas perdues en changeant d'écran.
+  const profileForm = currentView === "profile" && nextView !== "profile" ? main.querySelector("#profile-form") : null;
+  if (profileForm && profileForm.dataset.dirty === "1") saveProfile(profileForm);
+  if (nextView !== currentView) discoveryFiltersOpen = false;
   currentView = nextView;
   closeModal();
   render();
@@ -1951,8 +2051,17 @@ function handleClick(event) {
   else if (action === "outfit-carousel-prev") scrollOutfitCarousel(-1);
   else if (action === "outfit-carousel-next") scrollOutfitCarousel(1);
   else if (action === "remove-favorite") removeFavorite(actionButton.dataset.id);
+  else if (action === "reset-wardrobe-filters") {
+    state.settings.wardrobeFilters = { objective: "Tout", style: "Tous", season: "Toute saison", maxPrice: null };
+    persist(); render();
+  }
   else if (action === "toggle-discovery-view") toggleDiscoveryView();
   else if (action === "toggle-filters") { discoveryFiltersOpen = !discoveryFiltersOpen; render(); }
+  else if (action === "toggle-training-pins") {
+    trainingPinsExpanded = !trainingPinsExpanded;
+    render();
+    if (!trainingPinsExpanded) { const panel = main.querySelector("#training-pins"); if (panel) panel.scrollIntoView({ block: "start" }); }
+  }
   else if (action === "save-filters") saveFilters();
   else if (action === "reset-discovery-filters") {
     Object.assign(state.settings, DEFAULT_DISCOVERY_FILTERS(), { seasonAuto: true });
@@ -1961,7 +2070,16 @@ function handleClick(event) {
   }
   else if (action === "export") exportData();
   else if (action === "import-backup") document.querySelector("#backup-file").click();
-  else if (action === "import-catalog") document.querySelector("#catalog-file")?.click();
+  else if (action === "import-catalog") {
+    // Le champ fichier n'existe que dans Réglages : on le crée à la demande depuis les autres écrans (état vide de Découvrir).
+    let input = document.querySelector("#catalog-file");
+    if (!input) {
+      input = document.createElement("input");
+      input.type = "file"; input.id = "catalog-file"; input.accept = ".json,application/json"; input.hidden = true;
+      document.body.appendChild(input);
+    }
+    input.click();
+  }
   else if (action === "reset-profile") resetProfile();
   else if (action === "delete-data") deleteAllData();
   else if (action === "mark-pin-seen") {
@@ -1969,8 +2087,15 @@ function handleClick(event) {
     if (!state.seenPinterestPins.includes(String(actionButton.dataset.id))) state.seenPinterestPins.push(String(actionButton.dataset.id));
     persist(); render(); showToast("Épingle marquée comme parcourue", false);
   } else if (action === "use-pin-outfit") {
-    state.selectedPinterestPin = String(actionButton.dataset.id);
+    const pinKey = String(actionButton.dataset.id);
+    state.selectedPinterestPin = pinKey;
+    state.settings.outfitLibraryView = "discover";
+    modalReturnFocus = null;
     persist(); setView("outfits");
+    // Retour immédiat : la tenue composée depuis ce Pin s'ouvre directement, ou un message explique pourquoi elle manque.
+    const idea = currentOutfitIdeas.find(function(item) { return outfitPinKey(item.pin) === pinKey; });
+    if (idea) openOutfitDetail(idea);
+    else showToast("Pas assez d’articles pour composer une tenue depuis ce Pin avec tes critères actuels. Élargis le style, la saison ou le budget.", false);
   } else if (action === "remove-inspiration") {
     state.inspirations = state.inspirations.filter(function(item) { return item.id !== actionButton.dataset.id; });
     persist(); render(); showToast("Inspiration supprimée", false);
@@ -2082,6 +2207,7 @@ function handleChange(event) {
   if (target.id === "catalog-file" && target.files && target.files[0]) {
     importCatalogFile(target.files[0]).catch(function(error) { showToast(error.message, false); });
     target.value = "";
+    if (target.parentNode === document.body) target.remove();
   }
   if (target.id === "backup-file" && target.files && target.files[0]) {
     importBackupFile(target.files[0]).catch(function(error) { showToast(error.message, false); });
@@ -2097,11 +2223,33 @@ function handleInput(event) {
   if (target.matches("[data-search='wardrobe'],[data-search='discover']")) {
     const query = target.value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
     const selector = target.dataset.search === "discover" ? ".deck-column .grid-card" : "#wardrobe-grid .grid-card";
+    let visibleCount = 0;
     document.querySelectorAll(selector).forEach(function(card) {
       const haystack = card.textContent.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
       card.hidden = !haystack.includes(query);
+      if (!card.hidden) visibleCount += 1;
     });
+    if (target.dataset.search === "wardrobe") {
+      const resultCount = document.querySelector(".toolbar .result-count");
+      if (resultCount) resultCount.textContent = visibleCount + " pi\u00e8ce" + (visibleCount > 1 ? "s" : "");
+      const grid = document.querySelector("#wardrobe-grid");
+      let empty = document.querySelector("#wardrobe-search-empty");
+      const hasCards = Boolean(grid && grid.querySelector(".grid-card"));
+      if (hasCards && query && !visibleCount) {
+        if (!empty && grid) {
+          empty = document.createElement("div");
+          empty.id = "wardrobe-search-empty";
+          empty.className = "empty-state empty-state--compact";
+          empty.setAttribute("role", "status");
+          grid.appendChild(empty);
+        }
+        if (empty) empty.innerHTML = '<div class="empty-mark" aria-hidden="true">\u2315</div><h2>Aucune pi\u00e8ce trouv\u00e9e</h2><p>Aucun article de ta garde-robe ne correspond \u00e0 \u00ab ' + esc(target.value.trim()) + ' \u00bb. Essaie un autre mot : nom, marque, mati\u00e8re ou couleur.</p>';
+      } else if (empty) {
+        empty.remove();
+      }
+    }
   }
+  if (target.closest && target.closest("#profile-form")) target.closest("#profile-form").dataset.dirty = "1";
 }
 function handleSubmit(event) {
   const form = event.target;
@@ -2290,10 +2438,24 @@ document.addEventListener("keydown", function(event) {
     }
     return;
   }
+  if (event.key === "Escape" && discoveryFiltersOpen) {
+    event.preventDefault();
+    discoveryFiltersOpen = false;
+    render();
+    const trigger = main.querySelector(".filter-menu-trigger");
+    if (trigger) trigger.focus({ preventScroll: true });
+    return;
+  }
   if (["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;
   if (currentView === "discover" || currentView === "training") {
     const card = document.querySelector("#active-product-card");
     if (!card) return;
+    // Les flèches ne votent que lorsque le clavier est sur la carte (ou nulle part ailleurs sur Découvrir) :
+    // sur la page Entraînement, plus longue, ↓ doit continuer à faire défiler la page et non ajouter l'article à la liste.
+    const active = document.activeElement;
+    const focusOnDeck = Boolean(active && active.closest && active.closest(".deck-card-wrap"));
+    const focusNowhere = !active || active === document.body || active === main;
+    if (!focusOnDeck && !(currentView === "discover" && focusNowhere)) return;
     if (event.key === "ArrowRight") { event.preventDefault(); animateDeckDecision(card.dataset.productId, "yes"); }
     else if (event.key === "ArrowLeft") { event.preventDefault(); animateDeckDecision(card.dataset.productId, "no"); }
     else if (event.key === "ArrowDown") { event.preventDefault(); animateDeckDecision(card.dataset.productId, "save"); }
@@ -2342,6 +2504,13 @@ async function boot() {
       if (payload.privacy === "PUBLIC" && Array.isArray(payload.pins)) pinterestFeed = payload;
     }
   } catch (error) { console.warn("Flux Pinterest non chargé.", error); }
+  try {
+    const visualResponse = await fetch("./data/pinterest-visual.json", { cache: "no-store" });
+    if (visualResponse.ok) {
+      pinterestVisual = await visualResponse.json();
+      attachPinterestVisual(pinterestFeed.pins);
+    }
+  } catch (error) { console.warn("Analyse visuelle des Pins non chargée.", error); }
   try {
   try {
     const directoryResponse = await fetch("./data/merchant-directory.json", { cache:"no-store" });
