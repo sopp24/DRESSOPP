@@ -4,10 +4,2636 @@
   "boardName": "mode",
   "boardId": "780952460324562575",
   "privacy": "PUBLIC",
-  "lastSync": "2026-12-02T08:21:52.672Z",
-  "totalPins": 60,
-  "newPinIds": [],
+  "lastSync": "2026-12-03T13:02:20.683Z",
+  "totalPins": 78,
+  "newPinIds": [
+    "780952391682367836",
+    "780952391682367834",
+    "780952391682367826",
+    "780952391682367824",
+    "780952391682367823",
+    "780952391682367820",
+    "780952391682367819",
+    "780952391682367818",
+    "780952391682367812",
+    "780952391682367809",
+    "780952391682367806",
+    "780952391682367796",
+    "780952391682367792",
+    "780952391682367788",
+    "780952391682367785",
+    "780952391682367783",
+    "780952391682367782",
+    "780952391682367779"
+  ],
   "pins": [
+    {
+      "id": "780952391682367836",
+      "title": "Bruce Wayne Style Breakdown | The Ultimate Gothic Formal Look",
+      "description": "Get the moody, sophisticated look of Gotham’s billionaire. This ensemble features a heavy herringbone wool overcoat layered over a sleek worsted suit waistcoat and trousers. The monochromatic black and charcoal palette is sharpened by a crisp cotton dress shirt and a subtle patterned silk tie. It's the perfect blueprint for an imposing, modern-classic winter outfit. #RobertPattinson #BruceWayne #TheBatman #DarkAcademia #MensFormalwear #WinterOvercoat #Herringbone #GothicAesthetic #MensTailoring #BatmanStyle",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367836/",
+      "imageUrl": "https://i.pinimg.com/1200x/75/7d/77/757d77ba67d5fa2e9718226d3f05403e.jpg",
+      "dominantColor": "#2b2c25",
+      "createdAt": "2026-12-02T15:07:42",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:00:15.542Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/75/7d/77/757d77ba67d5fa2e9718226d3f05403e.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Tenue formelle sophistiquée composée d'un long manteau en laine à motif chevrons anthracite, porté sur un gilet de costume noir et une chemise blanche avec cravate noire à motifs. Silhouette structurée et élégante dans une palette de tons sombres.",
+        "styleTags": [
+          "Classique",
+          "Classe"
+        ],
+        "colors": [
+          "anthracite",
+          "noir",
+          "blanc"
+        ],
+        "materials": [
+          "laine",
+          "coton",
+          "soie"
+        ],
+        "cuts": [
+          "long",
+          "structurée",
+          "fitted"
+        ],
+        "patterns": [
+          "carreaux",
+          "uni",
+          "graphique"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "manteau",
+            "color": "anthracite",
+            "material": "laine",
+            "cut": "long",
+            "pattern": "carreaux",
+            "details": [
+              "revers",
+              "poches latérales"
+            ],
+            "keywords": [
+              "manteau laine anthracite",
+              "manteau chevrons homme"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "gilet",
+            "color": "noir",
+            "material": "laine",
+            "cut": "fitted",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "gilet costume noir",
+              "waistcoat noir"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "top",
+            "type": "chemise",
+            "color": "blanc",
+            "material": "coton",
+            "cut": "fitted",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "chemise blanche coton",
+              "chemise habillée"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "cravate",
+            "color": "noir",
+            "material": "soie",
+            "cut": "regular",
+            "pattern": "graphique",
+            "details": [],
+            "keywords": [
+              "cravate soie noire",
+              "cravate motifs"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "noir",
+            "material": "laine",
+            "cut": "straight",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "pantalon costume noir",
+              "pantalon laine noir"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "manteau laine chevrons anthracite homme",
+          "gilet costume noir homme",
+          "chemise blanche coton homme",
+          "cravate soie noire homme",
+          "pantalon costume noir homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "structurée",
+          "longue"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Hiver"
+        ],
+        "occasionTags": [
+          "Cérémonie",
+          "Sortie",
+          "Travail"
+        ],
+        "paletteTags": [
+          "Désaturé",
+          "Neutres froids"
+        ],
+        "layering": "Manteau sur gilet, chemise et cravate.",
+        "outfitFormula": "manteau + gilet + chemise + cravate + pantalon",
+        "confidence": 1
+      }
+    },
+    {
+      "id": "780952391682367834",
+      "title": "",
+      "description": "Christian Bale",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367834/",
+      "imageUrl": "https://i.pinimg.com/1200x/4f/05/a0/4f05a0ce502e2a3c4b4265b3902ea4ca.jpg",
+      "dominantColor": "#2e282a",
+      "createdAt": "2026-12-02T15:07:35",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:00:13.858Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/4f/05/a0/4f05a0ce502e2a3c4b4265b3902ea4ca.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Un costume bleu marine structuré porté avec une chemise blanche et une cravate marron, créant une silhouette classique et élégante.",
+        "styleTags": [
+          "Classique",
+          "Classe"
+        ],
+        "colors": [
+          "bleu",
+          "marine",
+          "blanc",
+          "marron"
+        ],
+        "materials": [
+          "coton"
+        ],
+        "cuts": [
+          "structurée",
+          "droit"
+        ],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "veste",
+            "color": "bleu",
+            "material": "coton",
+            "cut": "structurée",
+            "pattern": "uni",
+            "details": [
+              "revers"
+            ],
+            "keywords": [
+              "veste costume bleu marine"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "chemise",
+            "color": "blanc",
+            "material": "coton",
+            "cut": "fitted",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "chemise blanche classique"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "top",
+            "type": "cravate",
+            "color": "marron",
+            "material": "soie",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "cravate marron"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "bleu",
+            "material": "coton",
+            "cut": "droit",
+            "pattern": "uni",
+            "details": [
+              "poches latérales"
+            ],
+            "keywords": [
+              "pantalon costume bleu marine"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "shoes",
+            "type": "chaussures",
+            "color": "marron",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "lacets"
+            ],
+            "keywords": [
+              "chaussures cuir marron"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "veste costume bleu marine homme",
+          "chemise blanche coton homme",
+          "cravate marron soie homme",
+          "pantalon costume bleu marine homme",
+          "chaussures cuir marron homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "structurée",
+          "équilibrée"
+        ],
+        "seasonTags": [
+          "Toute saison"
+        ],
+        "occasionTags": [
+          "Travail",
+          "Cérémonie"
+        ],
+        "paletteTags": [
+          "Contraste doux"
+        ],
+        "layering": "chemise sous la veste avec cravate",
+        "outfitFormula": "veste + chemise + cravate + pantalon + chaussures",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "780952391682367826",
+      "title": "",
+      "description": " ",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367826/",
+      "imageUrl": "https://i.pinimg.com/1200x/7c/0b/b6/7c0bb63fdc81dd8e4890e7aa309bc9a4.jpg",
+      "dominantColor": "#151a1d",
+      "createdAt": "2026-12-02T15:06:48",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:00:38.284Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/7c/0b/b6/7c0bb63fdc81dd8e4890e7aa309bc9a4.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Tenue formelle sombre composée d'un costume anthracite à la coupe structurée, porté avec une chemise bleu marine boutonnée et une ceinture noire à détails métalliques.",
+        "styleTags": [
+          "Classique",
+          "Classe",
+          "Smart Casual"
+        ],
+        "colors": [
+          "anthracite",
+          "marine",
+          "noir"
+        ],
+        "materials": [
+          "laine",
+          "coton"
+        ],
+        "cuts": [
+          "structurée",
+          "droit"
+        ],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "veste",
+            "color": "anthracite",
+            "material": "laine",
+            "cut": "structurée",
+            "pattern": "uni",
+            "details": [
+              "revers",
+              "poches latérales"
+            ],
+            "keywords": [
+              "veste de costume anthracite"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "chemise",
+            "color": "marine",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "chemise bleu marine"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "anthracite",
+            "material": "laine",
+            "cut": "droit",
+            "pattern": "uni",
+            "details": [
+              "poches latérales"
+            ],
+            "keywords": [
+              "pantalon de costume anthracite"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "ceinture",
+            "color": "noir",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "ceinture noire détails métalliques"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "veste de costume anthracite homme",
+          "chemise bleu marine homme",
+          "pantalon de costume anthracite homme",
+          "ceinture noire homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "structurée",
+          "droite"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Hiver"
+        ],
+        "occasionTags": [
+          "Travail",
+          "Soirée",
+          "Cérémonie"
+        ],
+        "paletteTags": [
+          "Neutres froids",
+          "Désaturé"
+        ],
+        "layering": "veste sur chemise",
+        "outfitFormula": "veste + chemise + pantalon",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "780952391682367824",
+      "title": "ROCKY",
+      "description": "dj rocky",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367824/",
+      "imageUrl": "https://i.pinimg.com/1200x/3a/90/39/3a9039eb99fea5aad66fdadf6b416587.jpg",
+      "dominantColor": "#44482f",
+      "createdAt": "2026-12-02T15:06:33",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:01:14.445Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/3a/90/39/3a9039eb99fea5aad66fdadf6b416587.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Un costume gris anthracite à la coupe large et structurée, composé d'un blazer et d'un pantalon à pinces, porté avec une chemise blanche et une cravate noire. La silhouette est élégante et ample.",
+        "styleTags": [
+          "Classique",
+          "Smart Casual",
+          "Vintage"
+        ],
+        "colors": [
+          "gris",
+          "noir",
+          "blanc"
+        ],
+        "materials": [
+          "laine",
+          "coton"
+        ],
+        "cuts": [
+          "oversized",
+          "large",
+          "droit",
+          "taille haute"
+        ],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "veste",
+            "color": "gris",
+            "material": "laine",
+            "cut": "oversized",
+            "pattern": "uni",
+            "details": [
+              "revers",
+              "boutonnage",
+              "coupe structurée"
+            ],
+            "keywords": [
+              "blazer gris anthracite",
+              "veste costume large"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "gris",
+            "material": "laine",
+            "cut": "wide leg",
+            "pattern": "uni",
+            "details": [
+              "pinces"
+            ],
+            "keywords": [
+              "pantalon large gris",
+              "pantalon à pinces"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "chemise",
+            "color": "blanc",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "chemise blanche classique"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "cravate",
+            "color": "noir",
+            "material": "soie",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "cravate noire"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "ceinture",
+            "color": "noir",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "ceinture noire cuir"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "shoes",
+            "type": "chaussures",
+            "color": "noir",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "lacets"
+            ],
+            "keywords": [
+              "chaussures noires cuir"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "blazer gris anthracite homme",
+          "pantalon large gris homme",
+          "chemise blanche homme",
+          "cravate noire homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "ample",
+          "structurée",
+          "longue"
+        ],
+        "seasonTags": [
+          "Printemps",
+          "Automne"
+        ],
+        "occasionTags": [
+          "Sortie",
+          "Cérémonie"
+        ],
+        "paletteTags": [
+          "Neutres froids",
+          "Désaturé"
+        ],
+        "layering": "chemise sous veste avec cravate",
+        "outfitFormula": "veste + chemise + cravate + pantalon",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "780952391682367823",
+      "title": "",
+      "description": " ",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367823/",
+      "imageUrl": "https://i.pinimg.com/1200x/55/e2/a9/55e2a97b0bb1498703527b56e993e560.jpg",
+      "dominantColor": "#312c2c",
+      "createdAt": "2026-12-02T15:06:31",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:00:47.179Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/55/e2/a9/55e2a97b0bb1498703527b56e993e560.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Un costume noir à la coupe large et structurée, porté avec une chemise blanche et une cravate bordeaux, complété par des chaussures en cuir bordeaux et des lunettes de soleil noires.",
+        "styleTags": [
+          "Classique",
+          "Classe",
+          "Smart Casual"
+        ],
+        "colors": [
+          "noir",
+          "blanc",
+          "bordeaux"
+        ],
+        "materials": [
+          "coton",
+          "cuir"
+        ],
+        "cuts": [
+          "large",
+          "droit",
+          "structurée"
+        ],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "veste",
+            "color": "noir",
+            "material": "laine",
+            "cut": "structurée",
+            "pattern": "uni",
+            "details": [
+              "revers",
+              "boutonnage"
+            ],
+            "keywords": [
+              "veste de costume noire"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "chemise",
+            "color": "blanc",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "chemise blanche classique"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "cravate",
+            "color": "bordeaux",
+            "material": "soie",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "cravate bordeaux"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "noir",
+            "material": "laine",
+            "cut": "large",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "pantalon noir large"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "shoes",
+            "type": "chaussures",
+            "color": "bordeaux",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "lacets"
+            ],
+            "keywords": [
+              "chaussures cuir bordeaux"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "lunettes",
+            "color": "noir",
+            "material": "",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "lunettes de soleil noires"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "veste de costume noire homme",
+          "chemise blanche coton homme",
+          "cravate bordeaux homme",
+          "pantalon noir large homme",
+          "chaussures cuir bordeaux homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "ample",
+          "structurée",
+          "longue"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Hiver"
+        ],
+        "occasionTags": [
+          "Travail",
+          "Sortie",
+          "Cérémonie"
+        ],
+        "paletteTags": [
+          "Contraste fort"
+        ],
+        "layering": "chemise sous la veste avec cravate",
+        "outfitFormula": "veste + chemise + cravate + pantalon + chaussures",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "780952391682367820",
+      "title": "",
+      "description": " ",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367820/",
+      "imageUrl": "https://i.pinimg.com/1200x/96/ca/55/96ca55735024dc0b6927910c5f5dcd95.jpg",
+      "dominantColor": "#6b6a6a",
+      "createdAt": "2026-12-02T15:06:24",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:00:48.264Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/96/ca/55/96ca55735024dc0b6927910c5f5dcd95.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Tenue formelle noire composée d'un long manteau structuré, d'un costume trois pièces avec gilet et d'une chemise blanche accompagnée d'une cravate sombre. Silhouette élégante et superposée.",
+        "styleTags": [
+          "Classique",
+          "Classe"
+        ],
+        "colors": [
+          "noir",
+          "blanc"
+        ],
+        "materials": [
+          "laine",
+          "coton"
+        ],
+        "cuts": [
+          "long",
+          "structurée",
+          "regular"
+        ],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "manteau",
+            "color": "noir",
+            "material": "laine",
+            "cut": "long",
+            "pattern": "uni",
+            "details": [
+              "revers",
+              "coupe structurée"
+            ],
+            "keywords": [
+              "long manteau noir",
+              "manteau laine noir"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "gilet",
+            "color": "noir",
+            "material": "laine",
+            "cut": "fitted",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "gilet costume noir"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "top",
+            "type": "chemise",
+            "color": "blanc",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "chemise blanche homme"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "cravate",
+            "color": "noir",
+            "material": "soie",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "cravate noire homme"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "noir",
+            "material": "laine",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "pantalon costume noir"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "manteau long noir laine homme",
+          "costume trois pièces noir homme",
+          "chemise blanche coton homme",
+          "cravate noire homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "structurée",
+          "longue",
+          "superposée"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Hiver"
+        ],
+        "occasionTags": [
+          "Cérémonie",
+          "Travail",
+          "Soirée"
+        ],
+        "paletteTags": [
+          "Monochrome",
+          "Neutres froids"
+        ],
+        "layering": "Superposition d'un manteau sur un gilet, une chemise et une cravate.",
+        "outfitFormula": "manteau + gilet + chemise + cravate + pantalon",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "780952391682367819",
+      "title": "",
+      "description": " ",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367819/",
+      "imageUrl": "https://i.pinimg.com/1200x/6c/6a/49/6c6a4931e3ee2c136d51292a750a5366.jpg",
+      "dominantColor": "#827c75",
+      "createdAt": "2026-12-02T15:06:17",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:01:29.593Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/6c/6a/49/6c6a4931e3ee2c136d51292a750a5366.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Tenue élégante en tons bruns composée d'un blouson en cuir marron, d'une chemise blanche, d'une cravate marron et d'un pantalon à pinces large, créant une silhouette structurée et sophistiquée.",
+        "styleTags": [
+          "Smart Casual",
+          "Classique",
+          "Classe"
+        ],
+        "colors": [
+          "marron",
+          "blanc"
+        ],
+        "materials": [
+          "cuir",
+          "coton"
+        ],
+        "cuts": [
+          "droit",
+          "large",
+          "structurée"
+        ],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "blouson",
+            "color": "marron",
+            "material": "cuir",
+            "cut": "structurée",
+            "pattern": "uni",
+            "details": [
+              "fermeture zippée",
+              "revers"
+            ],
+            "keywords": [
+              "blouson cuir marron",
+              "veste cuir homme"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "chemise",
+            "color": "blanc",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "chemise blanche coton",
+              "chemise habillée"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "top",
+            "type": "cravate",
+            "color": "marron",
+            "material": "soie",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "cravate marron"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "marron",
+            "material": "laine",
+            "cut": "large",
+            "pattern": "uni",
+            "details": [
+              "pinces"
+            ],
+            "keywords": [
+              "pantalon marron large",
+              "pantalon à pinces"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "accessory",
+            "type": "ceinture",
+            "color": "marron",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "ceinture cuir marron"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "shoes",
+            "type": "chaussures",
+            "color": "marron",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "lacets"
+            ],
+            "keywords": [
+              "mocassins marron cuir"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "montre",
+            "color": "marron",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "montre bracelet cuir"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "blouson cuir marron homme",
+          "pantalon large marron homme",
+          "chemise blanche homme",
+          "cravate marron homme",
+          "mocassins cuir marron homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "structurée",
+          "longue",
+          "équilibrée"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Hiver"
+        ],
+        "occasionTags": [
+          "Travail",
+          "Sortie",
+          "Cérémonie"
+        ],
+        "paletteTags": [
+          "Terreux",
+          "Ton sur ton"
+        ],
+        "layering": "Superposition d'un blouson en cuir sur une chemise et une cravate.",
+        "outfitFormula": "blouson + chemise + cravate + pantalon",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "780952391682367818",
+      "title": "MENS SUITS",
+      "description": "MENS SUITS",
+      "altText": "",
+      "link": "https://novaire-newsletter.netlify.app/",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367818/",
+      "imageUrl": "https://i.pinimg.com/1200x/d8/62/2e/d8622e1cada9fafec21339ab99fccb79.jpg",
+      "dominantColor": "#2d1e22",
+      "createdAt": "2026-12-02T15:06:12",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:01:24.447Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/d8/62/2e/d8622e1cada9fafec21339ab99fccb79.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Un costume bordeaux à la coupe structurée composé d'un blazer et d'un pantalon à pinces, porté sur une chemise en soie de couleur crème. La silhouette est élégante et sophistiquée.",
+        "styleTags": [
+          "Classe",
+          "Smart Casual"
+        ],
+        "colors": [
+          "bordeaux",
+          "crème"
+        ],
+        "materials": [
+          "laine",
+          "soie"
+        ],
+        "cuts": [
+          "structurée",
+          "droit",
+          "large"
+        ],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "veste",
+            "color": "bordeaux",
+            "material": "laine",
+            "cut": "structurée",
+            "pattern": "uni",
+            "details": [
+              "revers",
+              "poches latérales"
+            ],
+            "keywords": [
+              "blazer bordeaux laine"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "chemise",
+            "color": "crème",
+            "material": "soie",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "chemise soie crème"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "bordeaux",
+            "material": "laine",
+            "cut": "large",
+            "pattern": "uni",
+            "details": [
+              "pinces"
+            ],
+            "keywords": [
+              "pantalon bordeaux pinces"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "montre",
+            "color": "",
+            "material": "",
+            "cut": "",
+            "pattern": "",
+            "details": [],
+            "keywords": [
+              "montre dorée"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "blazer bordeaux laine homme",
+          "chemise soie crème homme",
+          "pantalon bordeaux pinces homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "structurée",
+          "équilibrée"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Hiver"
+        ],
+        "occasionTags": [
+          "Soirée",
+          "Cérémonie"
+        ],
+        "paletteTags": [
+          "Contraste doux"
+        ],
+        "layering": "Veste portée sur une chemise.",
+        "outfitFormula": "veste + chemise + pantalon",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "780952391682367812",
+      "title": "",
+      "description": " ",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367812/",
+      "imageUrl": "https://i.pinimg.com/1200x/84/40/51/844051ff46f8136c112ab3ff10aa2f31.jpg",
+      "dominantColor": "#7d7e81",
+      "createdAt": "2026-12-02T15:05:48",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:01:27.414Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/84/40/51/844051ff46f8136c112ab3ff10aa2f31.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Costume deux pièces à rayures tennis bleu marine, silhouette oversize avec pantalon large, porté avec une chemise blanche et une cravate à rayures bordeaux et or.",
+        "styleTags": [
+          "Classique",
+          "Vintage",
+          "Smart Casual"
+        ],
+        "colors": [
+          "bleu",
+          "marine",
+          "blanc",
+          "bordeaux",
+          "noir"
+        ],
+        "materials": [
+          "laine",
+          "coton"
+        ],
+        "cuts": [
+          "oversized",
+          "large",
+          "droit"
+        ],
+        "patterns": [
+          "rayures"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "veste",
+            "color": "bleu",
+            "material": "laine",
+            "cut": "oversized",
+            "pattern": "rayures",
+            "details": [
+              "revers",
+              "boutonnage"
+            ],
+            "keywords": [
+              "veste costume rayures marine"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "bleu",
+            "material": "laine",
+            "cut": "large",
+            "pattern": "rayures",
+            "details": [],
+            "keywords": [
+              "pantalon costume large rayé"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "chemise",
+            "color": "blanc",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "chemise blanche coton"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "cravate",
+            "color": "bordeaux",
+            "material": "soie",
+            "cut": "regular",
+            "pattern": "rayures",
+            "details": [],
+            "keywords": [
+              "cravate rayée bordeaux"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "ceinture",
+            "color": "noir",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "ceinture cuir noir"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "shoes",
+            "type": "chaussures",
+            "color": "noir",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "semelle épaisse"
+            ],
+            "keywords": [
+              "chaussures cuir noir"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "sac",
+            "color": "noir",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "sac cuir noir"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "costume rayures bleu marine homme",
+          "pantalon large rayé bleu homme",
+          "chemise blanche coton homme",
+          "cravate rayée bordeaux homme",
+          "chaussures cuir noir homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "oversize",
+          "ample",
+          "équilibrée"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Hiver"
+        ],
+        "occasionTags": [
+          "Travail",
+          "Sortie",
+          "Cérémonie"
+        ],
+        "paletteTags": [
+          "Contraste doux",
+          "Neutres froids"
+        ],
+        "layering": "Chemise sous la veste de costume.",
+        "outfitFormula": "veste + chemise + cravate + pantalon",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "780952391682367809",
+      "title": "",
+      "description": " ",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367809/",
+      "imageUrl": "https://i.pinimg.com/1200x/9e/d8/5a/9ed85aa0064bb8b1d3117d0417e8f53e.jpg",
+      "dominantColor": "#cebeaa",
+      "createdAt": "2026-12-02T15:05:33",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:01:43.306Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/9e/d8/5a/9ed85aa0064bb8b1d3117d0417e8f53e.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Tenue décontractée aux tons terreux composée d'un pull en maille marron chocolat sur une chemise blanche, d'un pantalon large beige en coton, de mocassins en daim marron et d'une casquette marron.",
+        "styleTags": [
+          "Casual",
+          "Heritage",
+          "Smart Casual"
+        ],
+        "colors": [
+          "marron",
+          "chocolat",
+          "beige",
+          "blanc"
+        ],
+        "materials": [
+          "laine",
+          "coton",
+          "daim"
+        ],
+        "cuts": [
+          "oversize",
+          "large",
+          "relaxed"
+        ],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "top",
+            "type": "pull",
+            "color": "marron",
+            "material": "laine",
+            "cut": "oversize",
+            "pattern": "uni",
+            "details": [
+              "col rond",
+              "maille texturée"
+            ],
+            "keywords": [
+              "pull marron laine",
+              "pull col rond marron"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "chemise",
+            "color": "blanc",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "chemise blanche coton"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "beige",
+            "material": "coton",
+            "cut": "large",
+            "pattern": "uni",
+            "details": [
+              "poches latérales"
+            ],
+            "keywords": [
+              "pantalon large beige",
+              "chino beige ample"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "shoes",
+            "type": "mocassins",
+            "color": "marron",
+            "material": "daim",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "lacets"
+            ],
+            "keywords": [
+              "mocassins daim marron"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "casquette",
+            "color": "marron",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "logo apparent"
+            ],
+            "keywords": [
+              "casquette marron"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "lunettes",
+            "color": "noir",
+            "material": "",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "lunettes de vue noires"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "ceinture",
+            "color": "marron",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "ceinture cuir marron"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "pull marron laine homme",
+          "pantalon large beige homme",
+          "mocassins daim marron homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "ample",
+          "superposée"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Hiver"
+        ],
+        "occasionTags": [
+          "Quotidien",
+          "Sortie"
+        ],
+        "paletteTags": [
+          "Terreux",
+          "Neutres chauds"
+        ],
+        "layering": "Chemise blanche sous un pull en maille marron.",
+        "outfitFormula": "chemise + pull + pantalon + mocassins",
+        "confidence": 1
+      }
+    },
+    {
+      "id": "780952391682367806",
+      "title": "❤️💙",
+      "description": " ",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367806/",
+      "imageUrl": "https://i.pinimg.com/1200x/a9/47/33/a94733e6286e2a21ac1edeb68cebe13d.jpg",
+      "dominantColor": "#402924",
+      "createdAt": "2026-12-02T15:05:20",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:01:46.295Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/a9/47/33/a94733e6286e2a21ac1edeb68cebe13d.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Tenue décontractée composée d'un pull en maille torsadée bleu marine, d'un jean large brut et de baskets de running colorées, complétée par des accessoires comme une casquette et une écharpe rouge.",
+        "styleTags": [
+          "Casual",
+          "Streetwear",
+          "Heritage"
+        ],
+        "colors": [
+          "bleu",
+          "rouge",
+          "gris",
+          "blanc"
+        ],
+        "materials": [
+          "laine",
+          "denim",
+          "coton"
+        ],
+        "cuts": [
+          "oversize",
+          "large",
+          "ample"
+        ],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "top",
+            "type": "pull",
+            "color": "",
+            "material": "laine",
+            "cut": "oversize",
+            "pattern": "uni",
+            "details": [
+              "col v",
+              "maille texturée",
+              "logo discret"
+            ],
+            "keywords": [
+              "pull maille torsadée bleu marine",
+              "pull col v laine"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "bottom",
+            "type": "jean",
+            "color": "bleu",
+            "material": "denim",
+            "cut": "large",
+            "pattern": "uni",
+            "details": [
+              "effet délavé"
+            ],
+            "keywords": [
+              "jean large brut",
+              "pantalon denim large"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "shoes",
+            "type": "baskets",
+            "color": "gris",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "graphique",
+            "details": [
+              "lacets",
+              "semelle épaisse"
+            ],
+            "keywords": [
+              "baskets running gris",
+              "chaussures sport gris"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "casquette",
+            "color": "bleu",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "logo",
+            "details": [
+              "logo apparent"
+            ],
+            "keywords": [
+              "casquette baseball bleue",
+              "casquette ny"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "écharpe",
+            "color": "rouge",
+            "material": "laine",
+            "cut": "long",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "écharpe rouge laine",
+              "écharpe à franges"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "lunettes",
+            "color": "marron",
+            "material": "",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "lunettes de soleil marron"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "montre",
+            "color": "",
+            "material": "",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "montre dorée homme"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "bijoux",
+            "color": "",
+            "material": "",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "chaîne dorée",
+              "bagues dorées"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "pull maille torsadée bleu marine homme",
+          "jean large denim brut homme",
+          "baskets running gris homme",
+          "casquette baseball bleue homme",
+          "écharpe rouge laine homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "ample",
+          "oversize",
+          "équilibrée"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Hiver"
+        ],
+        "occasionTags": [
+          "Quotidien",
+          "Extérieur"
+        ],
+        "paletteTags": [
+          "Contraste fort",
+          "Désaturé"
+        ],
+        "layering": "Superposition d'un pull sur un haut non visible avec un jean large.",
+        "outfitFormula": "pull + jean + baskets",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "780952391682367796",
+      "title": "",
+      "description": " ",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367796/",
+      "imageUrl": "https://i.pinimg.com/1200x/1a/ac/80/1aac80ef549e3924f64d72ecff94e537.jpg",
+      "dominantColor": "#778d9d",
+      "createdAt": "2026-12-02T15:04:53",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:01:32.870Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/1a/ac/80/1aac80ef549e3924f64d72ecff94e537.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Baskets de sport bleu ciel en daim et mesh, présentant une silhouette technique et robuste avec une semelle épaisse à amorti visible.",
+        "styleTags": [
+          "Sport",
+          "Streetwear"
+        ],
+        "colors": [
+          "bleu"
+        ],
+        "materials": [
+          "daim"
+        ],
+        "cuts": [],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "shoes",
+            "type": "baskets",
+            "color": "bleu",
+            "material": "daim",
+            "cut": "",
+            "pattern": "uni",
+            "details": [
+              "semelle épaisse",
+              "lacets"
+            ],
+            "keywords": [
+              "baskets bleu ciel daim",
+              "sneakers bleu ciel"
+            ],
+            "prominence": "hero"
+          }
+        ],
+        "searchQueries": [
+          "baskets bleu ciel daim homme",
+          "sneakers bleu ciel homme",
+          "chaussures sport bleu ciel homme"
+        ],
+        "details": [],
+        "silhouetteTags": [],
+        "seasonTags": [],
+        "occasionTags": [
+          "Quotidien",
+          "Sport",
+          "Extérieur"
+        ],
+        "paletteTags": [
+          "Monochrome"
+        ],
+        "layering": "",
+        "outfitFormula": "",
+        "confidence": 1
+      }
+    },
+    {
+      "id": "780952391682367792",
+      "title": "Men Knitted Polo Sweater Turn Down Collar Long Sleeve Pullover Waffle Texture Casual Loose Knit Top",
+      "description": "Men Knitted Polo Sweater Turn Down Collar Long Sleeve Pullover Waffle Texture Casual Loose Knit Top",
+      "altText": "",
+      "link": "https://s.click.aliexpress.com/deep_link.htm?dl_target_url=https://www.aliexpress.com/ssr/300001872/pinterest-all%3FdisableNav%3DYES%26pha_manifest%3Dssr%26_immersiveMode%3Dtrue%26businessCode%3Dug%26productIds%3D1005013531849781&src=pinterest&aff_short_key=_onZ6vYN&aff_platform=true&isdl=y",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367792/",
+      "imageUrl": "https://i.pinimg.com/1200x/4d/1a/a6/4d1aa6411d22c2206bd0ed1d057f7d9c.jpg",
+      "dominantColor": "#2a221e",
+      "createdAt": "2026-12-02T15:04:46",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:01:58.292Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/4d/1a/a6/4d1aa6411d22c2206bd0ed1d057f7d9c.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Un pull polo à col ouvert en maille gaufrée marron chocolat porté sur un t-shirt blanc, associé à un jean brut foncé pour une silhouette décontractée et texturée.",
+        "styleTags": [
+          "Casual",
+          "Smart Casual"
+        ],
+        "colors": [
+          "marron",
+          "blanc",
+          "bleu"
+        ],
+        "materials": [
+          "maille",
+          "coton",
+          "denim"
+        ],
+        "cuts": [
+          "relaxed",
+          "droit"
+        ],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "top",
+            "type": "pull",
+            "color": "marron",
+            "material": "maille",
+            "cut": "relaxed",
+            "pattern": "uni",
+            "details": [
+              "col polo",
+              "maille texturée"
+            ],
+            "keywords": [
+              "pull polo marron maille",
+              "pull col polo marron",
+              "pull maille gaufrée marron"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "t-shirt",
+            "color": "blanc",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "col rond"
+            ],
+            "keywords": [
+              "t-shirt blanc coton"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "bottom",
+            "type": "jean",
+            "color": "bleu",
+            "material": "denim",
+            "cut": "droit",
+            "pattern": "uni",
+            "details": [
+              "coutures contrastées"
+            ],
+            "keywords": [
+              "jean brut bleu",
+              "jean denim foncé"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "pull polo maille marron homme",
+          "pull col polo marron homme",
+          "t-shirt blanc coton homme",
+          "jean brut bleu homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "ample",
+          "équilibrée",
+          "superposée"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Hiver"
+        ],
+        "occasionTags": [
+          "Quotidien",
+          "Sortie"
+        ],
+        "paletteTags": [
+          "Terreux",
+          "Contraste doux"
+        ],
+        "layering": "Un t-shirt blanc sous un pull polo en maille.",
+        "outfitFormula": "t-shirt + pull + jean",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "780952391682367788",
+      "title": "",
+      "description": "Outfit of the day \nCrewneck➕Glacier\n#autumnstyle #ootd #hoodies #jeans",
+      "altText": "",
+      "link": "https://www.instagram.com/p/DdMaKzUm3EC/?img_index=4",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367788/",
+      "imageUrl": "",
+      "dominantColor": "#827d71",
+      "createdAt": "2026-12-02T15:04:36",
+      "boardId": "780952460324562575"
+    },
+    {
+      "id": "780952391682367785",
+      "title": "« MOONLIGHT »  Mohair Blue - WEYZ",
+      "description": " ",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367785/",
+      "imageUrl": "https://i.pinimg.com/1200x/58/8f/43/588f43cc8f68f9210cc4af718b903bdf.jpg",
+      "dominantColor": "#65656e",
+      "createdAt": "2026-12-02T15:04:32",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:01:56.619Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/58/8f/43/588f43cc8f68f9210cc4af718b903bdf.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Un cardigan zippé en maille mohair bleu ciel à la texture duveteuse, porté sur un pantalon noir en coton. La silhouette est décontractée et texturée.",
+        "styleTags": [
+          "Casual",
+          "Streetwear"
+        ],
+        "colors": [
+          "bleu",
+          "noir"
+        ],
+        "materials": [
+          "mohair",
+          "coton"
+        ],
+        "cuts": [
+          "oversized",
+          "relaxed"
+        ],
+        "patterns": [
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "cardigan",
+            "color": "bleu",
+            "material": "mohair",
+            "cut": "oversized",
+            "pattern": "uni",
+            "details": [
+              "fermeture zippée",
+              "col montant",
+              "maille texturée"
+            ],
+            "keywords": [
+              "cardigan mohair bleu",
+              "gilet zippé bleu ciel"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "noir",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "ceinture visible"
+            ],
+            "keywords": [
+              "pantalon noir coton",
+              "jean noir"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "bijoux",
+            "color": "",
+            "material": "",
+            "cut": "",
+            "pattern": "",
+            "details": [],
+            "keywords": [
+              "boucle d'oreille dorée"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "bijoux",
+            "color": "noir",
+            "material": "",
+            "cut": "",
+            "pattern": "",
+            "details": [],
+            "keywords": [
+              "chaîne pendentif noir"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "cardigan mohair bleu homme",
+          "gilet zippé bleu ciel homme",
+          "pantalon noir coton homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "oversize",
+          "ample",
+          "superposée"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Hiver"
+        ],
+        "occasionTags": [
+          "Quotidien",
+          "Sortie"
+        ],
+        "paletteTags": [
+          "Contraste doux"
+        ],
+        "layering": "Un cardigan en maille sur un haut et un pantalon.",
+        "outfitFormula": "cardigan + pantalon",
+        "confidence": 0.9
+      }
+    },
+    {
+      "id": "780952391682367783",
+      "title": "Men's Pink Zip-Up Hoodie | Y2K Streetwear Outfit with Baggy Jeans",
+      "description": "Men's pink zip-up hoodie adds a bold pop of color to Y2K streetwear. With tonal raised lettering and a relaxed fit, it layers over a white tee and pairs with baggy faded jeans and white sneakers. Wear this pink hoodie outfit for campus days, casual meetups or cool fall afternoons. Tap to explore the hoodie and recreate the look. Affiliate link — I may earn a commission at no extra cost to you.\n\nmen's pink zip up hoodie, oversized pink hoodie men, Y2K streetwear outfit, pink graphic hoodie, men's fall streetwear, baggy jeans outfit men, pink and grey outfit, raised lettering hoodie, men's pastel streetwear, casual college outfits, oversized zip up hoodie outfit, men's colorful streetwear\n#PinkHoodie #MensStreetwear #Y2KFashion #ZipUpHoodie #BaggyJeans",
+      "altText": "Adult man taking a bedroom mirror selfie wearing a bright pink zip-up hoodie with raised tonal pink graphic lettering, a white T-shirt, baggy faded blue-grey jeans and white sneakers, accessorized with silver necklaces.",
+      "link": "https://onelink.shein.com/59/674an5b676u5?ismg_ol=34IanbJkfuN_01_KOC-C",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367783/",
+      "imageUrl": "https://i.pinimg.com/1200x/cc/5c/6a/cc5c6acdb142a26713ba7a93b7967184.jpg",
+      "dominantColor": "#857370",
+      "createdAt": "2026-12-02T15:04:27",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:02:00.226Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/cc/5c/6a/cc5c6acdb142a26713ba7a93b7967184.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Tenue streetwear composée d'un hoodie rose zippé avec motifs texturés, porté sur un t-shirt blanc, avec un jean large délavé et des baskets blanches.",
+        "styleTags": [
+          "Streetwear",
+          "Casual"
+        ],
+        "colors": [
+          "rose",
+          "blanc",
+          "bleu"
+        ],
+        "materials": [
+          "coton",
+          "denim"
+        ],
+        "cuts": [
+          "oversized",
+          "baggy",
+          "large"
+        ],
+        "patterns": [
+          "graphique",
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "sweat",
+            "color": "rose",
+            "material": "coton",
+            "cut": "oversized",
+            "pattern": "graphique",
+            "details": [
+              "fermeture zippée",
+              "capuche"
+            ],
+            "keywords": [
+              "sweat à capuche rose zippé",
+              "hoodie rose graphique"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "t-shirt",
+            "color": "blanc",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "col rond"
+            ],
+            "keywords": [
+              "t-shirt blanc col rond"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "bottom",
+            "type": "jean",
+            "color": "bleu",
+            "material": "denim",
+            "cut": "baggy",
+            "pattern": "uni",
+            "details": [
+              "effet délavé"
+            ],
+            "keywords": [
+              "jean baggy bleu délavé",
+              "jean large délavé"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "shoes",
+            "type": "baskets",
+            "color": "blanc",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "lacets"
+            ],
+            "keywords": [
+              "baskets blanches cuir"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "bijoux",
+            "color": "",
+            "material": "",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "chaîne argent homme"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "sweat à capuche rose zippé homme",
+          "jean baggy bleu délavé homme",
+          "baskets blanches homme",
+          "t-shirt blanc coton homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "oversize",
+          "ample",
+          "superposée"
+        ],
+        "seasonTags": [
+          "Printemps",
+          "Automne"
+        ],
+        "occasionTags": [
+          "Quotidien",
+          "Sortie"
+        ],
+        "paletteTags": [
+          "Contraste doux"
+        ],
+        "layering": "Sweat à capuche porté sur un t-shirt blanc.",
+        "outfitFormula": "sweat + t-shirt + jean + baskets",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "780952391682367782",
+      "title": "🤍🩶💙",
+      "description": " ",
+      "altText": "",
+      "link": "",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367782/",
+      "imageUrl": "https://i.pinimg.com/1200x/f2/dd/79/f2dd7944dbebe59bc630ed3248ae5dc0.jpg",
+      "dominantColor": "#4b3f43",
+      "createdAt": "2026-12-02T15:04:19",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:02:20.670Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/f2/dd/79/f2dd7944dbebe59bc630ed3248ae5dc0.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Deux tenues décontractées de style streetwear composées de hoodies zippés, de pantalons larges et de baskets. La première mise sur des tons gris délavés, la seconde sur un contraste bleu marine et denim à carreaux.",
+        "styleTags": [
+          "Streetwear",
+          "Casual"
+        ],
+        "colors": [
+          "gris",
+          "bleu",
+          "marine",
+          "blanc"
+        ],
+        "materials": [
+          "coton",
+          "denim"
+        ],
+        "cuts": [
+          "oversized",
+          "large"
+        ],
+        "patterns": [
+          "uni",
+          "carreaux"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "veste",
+            "color": "gris",
+            "material": "coton",
+            "cut": "oversized",
+            "pattern": "uni",
+            "details": [
+              "fermeture zippée",
+              "capuche",
+              "poches latérales"
+            ],
+            "keywords": [
+              "sweat à capuche gris zippé"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "bottom",
+            "type": "jean",
+            "color": "gris",
+            "material": "denim",
+            "cut": "large",
+            "pattern": "uni",
+            "details": [
+              "effet délavé"
+            ],
+            "keywords": [
+              "jean large gris délavé"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "shoes",
+            "type": "baskets",
+            "color": "blanc",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "lacets"
+            ],
+            "keywords": [
+              "baskets blanches et grises"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "outerwear",
+            "type": "veste",
+            "color": "bleu",
+            "material": "coton",
+            "cut": "oversized",
+            "pattern": "uni",
+            "details": [
+              "fermeture zippée",
+              "capuche",
+              "poches latérales"
+            ],
+            "keywords": [
+              "sweat à capuche bleu marine"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "bottom",
+            "type": "jean",
+            "color": "bleu",
+            "material": "denim",
+            "cut": "large",
+            "pattern": "carreaux",
+            "details": [],
+            "keywords": [
+              "jean large bleu à carreaux"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "shoes",
+            "type": "baskets",
+            "color": "bleu",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [
+              "lacets"
+            ],
+            "keywords": [
+              "baskets bleu marine"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "casquette",
+            "color": "bleu",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "casquette bleue"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "sac",
+            "color": "noir",
+            "material": "polyester",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "sac bandoulière noir"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "lunettes",
+            "color": "noir",
+            "material": "",
+            "cut": "",
+            "pattern": "",
+            "details": [],
+            "keywords": [
+              "lunettes de soleil noires"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "montre",
+            "color": "",
+            "material": "",
+            "cut": "",
+            "pattern": "",
+            "details": [],
+            "keywords": [
+              "montre argentée"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "sweat à capuche gris zippé homme",
+          "jean large gris délavé homme",
+          "baskets blanches et grises homme",
+          "sweat à capuche bleu marine homme",
+          "jean large bleu à carreaux homme",
+          "baskets bleu marine homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "ample",
+          "oversize",
+          "superposée"
+        ],
+        "seasonTags": [
+          "Automne",
+          "Printemps"
+        ],
+        "occasionTags": [
+          "Quotidien",
+          "Sortie"
+        ],
+        "paletteTags": [
+          "Désaturé",
+          "Neutres froids"
+        ],
+        "layering": "Superposition d'un hoodie zippé sur un haut non visible.",
+        "outfitFormula": "veste + pantalon + chaussures",
+        "confidence": 0.95
+      }
+    },
+    {
+      "id": "780952391682367779",
+      "title": "Men’s Outfit Inspiration | Old Money Style & Modern Streetwear | VVK Studios",
+      "description": "Discover timeless men’s outfit inspiration by VVK Studios. From old money aesthetics and smart casual looks to modern streetwear, minimalist fashion and elegant everyday outfits.\n\nExplore our style and sign up for early access to our first clothing collection.\n\nShop & discover: https://www.vvkstudios.com\n\n#MensFashion #OutfitInspiration #MensStyle #OldMoneyStyle #Streetwear #SmartCasual #VVKStudios ",
+      "altText": "",
+      "link": "https://www.vvkstudios.com/",
+      "pinUrl": "https://www.pinterest.com/pin/780952391682367779/",
+      "imageUrl": "https://i.pinimg.com/1200x/1a/ac/09/1aac0979d431f5c3334954f5da009f04.jpg",
+      "dominantColor": "#6a5b4f",
+      "createdAt": "2026-12-02T15:04:04",
+      "boardId": "780952460324562575",
+      "visualAnalysis": {
+        "version": 5,
+        "audience": "men",
+        "analyzedAt": "2026-12-03T13:02:13.784Z",
+        "sourceImageUrl": "https://i.pinimg.com/1200x/1a/ac/09/1aac0979d431f5c3334954f5da009f04.jpg",
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "isFashion": true,
+        "summary": "Tenue élégante dans les tons terreux composée d'un cardigan beige en maille, d'une chemise en coton bleu ciel à rayures et d'un pantalon large marron chocolat. La silhouette est décontractée et structurée avec des accessoires en cuir.",
+        "styleTags": [
+          "Smart Casual",
+          "Classique",
+          "Heritage"
+        ],
+        "colors": [
+          "beige",
+          "bleu ciel",
+          "marron",
+          "camel"
+        ],
+        "materials": [
+          "maille",
+          "coton",
+          "cuir"
+        ],
+        "cuts": [
+          "relaxed",
+          "large",
+          "droit"
+        ],
+        "patterns": [
+          "rayures",
+          "uni"
+        ],
+        "pieces": [
+          {
+            "slot": "outerwear",
+            "type": "cardigan",
+            "color": "beige",
+            "material": "maille",
+            "cut": "relaxed",
+            "pattern": "uni",
+            "details": [
+              "boutonnage",
+              "maille texturée"
+            ],
+            "keywords": [
+              "cardigan beige maille"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "top",
+            "type": "chemise",
+            "color": "bleu ciel",
+            "material": "coton",
+            "cut": "regular",
+            "pattern": "rayures",
+            "details": [
+              "boutonnage"
+            ],
+            "keywords": [
+              "chemise rayée bleu ciel"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "bottom",
+            "type": "pantalon",
+            "color": "marron",
+            "material": "flanelle",
+            "cut": "large",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "pantalon large marron"
+            ],
+            "prominence": "hero"
+          },
+          {
+            "slot": "accessory",
+            "type": "sac",
+            "color": "camel",
+            "material": "daim",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "sac bandoulière daim camel"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "ceinture",
+            "color": "marron",
+            "material": "cuir",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "ceinture cuir marron"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "lunettes",
+            "color": "noir",
+            "material": "",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "lunettes de soleil noires"
+            ],
+            "prominence": "supporting"
+          },
+          {
+            "slot": "accessory",
+            "type": "montre",
+            "color": "",
+            "material": "",
+            "cut": "regular",
+            "pattern": "uni",
+            "details": [],
+            "keywords": [
+              "montre dorée homme"
+            ],
+            "prominence": "supporting"
+          }
+        ],
+        "searchQueries": [
+          "cardigan beige maille homme",
+          "chemise rayée bleu ciel homme",
+          "pantalon large marron homme",
+          "sac bandoulière daim camel homme",
+          "ceinture cuir marron homme"
+        ],
+        "details": [],
+        "silhouetteTags": [
+          "ample",
+          "équilibrée",
+          "superposée"
+        ],
+        "seasonTags": [
+          "Automne"
+        ],
+        "occasionTags": [
+          "Sortie",
+          "Travail",
+          "Voyage"
+        ],
+        "paletteTags": [
+          "Terreux",
+          "Ton sur ton"
+        ],
+        "layering": "Superposition d'un cardigan sur une chemise boutonnée.",
+        "outfitFormula": "cardigan + chemise + pantalon",
+        "confidence": 0.95
+      }
+    },
     {
       "id": "780952391682036018",
       "title": "How to Style a Cream Quarter-Zip Sweater with Baggy Denim | Men’s Outfit Idea",
