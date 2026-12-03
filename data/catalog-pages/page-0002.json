@@ -3,7 +3,7 @@
   "page": 2,
   "pageSize": 120,
   "totalProducts": 519,
-  "generatedAt": "2026-12-02T04:34:28.721Z",
+  "generatedAt": "2026-12-03T09:07:13.585Z",
   "products": [
     {
       "id": "web-12ckab4",
@@ -3436,7 +3436,7 @@
       "availabilityStatus": "available",
       "source": "Patta",
       "sourceType": "public-web",
-      "catalogStatus": "active",
+      "catalogStatus": "stale",
       "verifiedAt": "2026-11-25T18:01:23.799Z",
       "syncedAt": "2026-11-25T18:01:23.799Z",
       "priceUpdatedAt": "2026-11-25T18:01:23.799Z",
