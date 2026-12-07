@@ -2,31 +2,30 @@
   "schemaVersion": 3,
   "provider": "Pages produits publiques autorisées (Schema.org / Open Graph)",
   "status": "partial",
-  "syncedAt": "2026-12-06T16:25:52.000Z",
-  "productCount": 535,
-  "liveProductCount": 202,
-  "publicProductCount": 202,
+  "syncedAt": "2026-12-07T20:51:07.049Z",
+  "productCount": 541,
+  "liveProductCount": 192,
+  "publicProductCount": 192,
   "curatedProductCount": 16,
-  "staleProductCount": 317,
+  "staleProductCount": 333,
   "sourceCount": 22,
   "attemptedSourceCount": 255,
   "scannedSourceCount": 36,
-  "pagesChecked": 296,
+  "pagesChecked": 352,
   "sources": [
     "A Kind of Guise",
-    "Armor Lux",
     "Asket",
     "Asphalte",
+    "Beige Habilleur",
     "C.P. Company",
+    "Care of Carl",
     "Carhartt WIP",
     "Courir",
     "Drôle de Monsieur",
-    "Edwin",
     "Jules",
     "L'Exception",
     "LEMAIRE",
     "Lothaire",
-    "Montlimart",
     "NN07",
     "Officine Générale",
     "Patta",
@@ -169,7 +168,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-02T04:34:28.721Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Puma",
@@ -177,7 +176,7 @@
       "products": 0,
       "pages": 3,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-12-02T04:34:28.721Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "adidas",
@@ -185,7 +184,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-02T04:34:28.721Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Converse",
@@ -193,7 +192,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-02T04:34:28.721Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "ARKET",
@@ -217,7 +216,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Nike",
@@ -225,7 +224,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-12-02T04:34:28.721Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Undiz",
@@ -233,7 +232,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Louis Vuitton",
@@ -249,7 +248,7 @@
       "products": 18,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-12-02T04:34:28.721Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Calvin Klein",
@@ -257,7 +256,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Charles Tyrwhitt",
@@ -281,7 +280,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Tommy Hilfiger",
@@ -345,7 +344,7 @@
       "products": 0,
       "pages": 3,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "24S",
@@ -377,7 +376,7 @@
       "products": 0,
       "pages": 18,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Decathlon",
@@ -465,7 +464,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-28T16:14:28.234Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "SSENSE",
@@ -481,7 +480,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-28T16:14:28.234Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Urban Outfitters",
@@ -489,7 +488,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-28T16:14:28.234Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "NEXT",
@@ -497,7 +496,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-28T16:14:28.234Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Flannels",
@@ -505,7 +504,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-28T16:14:28.234Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Boozt",
@@ -513,7 +512,7 @@
       "products": 0,
       "pages": 1,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Browns",
@@ -529,7 +528,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-28T16:14:28.234Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Marks & Spencer",
@@ -537,7 +536,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-28T16:14:28.234Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "GAP",
@@ -545,7 +544,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Primark",
@@ -553,15 +552,15 @@
       "products": 0,
       "pages": 21,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Care of Carl",
       "status": "ok",
-      "products": 8,
+      "products": 7,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Abercrombie & Fitch",
@@ -569,7 +568,7 @@
       "products": 0,
       "pages": 1,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Hollister",
@@ -577,7 +576,7 @@
       "products": 0,
       "pages": 1,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Cotton On",
@@ -585,7 +584,7 @@
       "products": 0,
       "pages": 3,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "J.Crew",
@@ -593,7 +592,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Only & Sons",
@@ -601,7 +600,7 @@
       "products": 0,
       "pages": 1,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "GU",
@@ -625,7 +624,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "PacSun",
@@ -633,7 +632,7 @@
       "products": 0,
       "pages": 11,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "The Iconic",
@@ -649,7 +648,7 @@
       "products": 0,
       "pages": 20,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "River Island",
@@ -1913,15 +1912,15 @@
       "products": 0,
       "pages": 3,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Beige Habilleur",
       "status": "ok",
-      "products": 7,
+      "products": 8,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "BODE",
@@ -1969,7 +1968,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-12-02T04:34:28.721Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Casablanca",
@@ -1985,7 +1984,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-12-02T04:34:28.721Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "Dime",
@@ -2041,7 +2040,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-07T20:51:07.049Z"
     },
     {
       "name": "A Kind of Guise",
@@ -2084,8 +2083,8 @@
     "Les prix et stocks sont datés ; vérification finale sur la boutique avant achat.",
     "Les notes produit ne sont jamais présentées comme une note de fiabilité du marchand."
   ],
-  "priorityCursor": 43,
-  "regularCursor": 11,
+  "priorityCursor": 55,
+  "regularCursor": 35,
   "directoryCount": 255,
   "nextBatchSize": 36,
   "pageSize": 120,
