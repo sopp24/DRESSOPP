@@ -4625,3 +4625,44 @@ body.showcase-embed--export.showcase-embed--mobile .mobile-nav button small { le
   .outfit-detail-reference .lens-piece { grid-template-columns: 14px minmax(0, 1fr); }
   .outfit-detail-reference .lens-matches { grid-column: 1 / -1; flex-wrap: wrap; }
 }
+
+/* Passe 2 — débloque les actions Pinterest, lisibilité et confort tactile. */
+.training-pins-panel .page-heading { display: block; margin: 0; }
+.training-pins-panel .page-heading > div:first-child { display: none; }
+.training-pins-panel .heading-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start; }
+@media (max-width: 640px) {
+  .training-pins-panel .heading-actions > * { flex: 1 1 100%; justify-content: center; text-align: center; }
+}
+
+.outfits-more { display: grid; justify-items: center; gap: 10px; margin: 22px 0 calc(96px + env(safe-area-inset-bottom)); text-align: center; }
+.outfits-more p { margin: 0; color: #a8a8a8; font-size: 11px; }
+@media (min-width: 851px) { .outfits-more { margin-bottom: 40px; } }
+
+/* Textes minuscules : minimum 10 px. */
+.pin-new-badge,
+.outfit-source-pill,
+.outfit-piece-count,
+.outfit-carousel-slot,
+.outfit-carousel-index,
+.outfit-extra-filters .field label,
+.outfit-filter-heading .eyebrow,
+.outfit-detail-reference .eyebrow,
+.field label, .field-label { font-size: 10px; }
+.outfit-proposal-copy .eyebrow { font-size: 10px; letter-spacing: .1em; }
+.catalog-status .eyebrow, .retailer-directory .eyebrow { font-size: 10px; }
+.outfit-filter-label { font-size: 10px; }
+.footer-legal-link, .footer-privacy-link { font-size: 10px; }
+
+/* Cible tactile du guide agent. */
+.ai-agent-guide { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+
+/* Pastille de la nav : anneau de la couleur du fond pour rester lisible sur le cœur actif. */
+.mobile-nav button .nav-count { border: 2px solid rgb(18,18,21); box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+body:not(.showcase-embed--export) .mobile-nav button .nav-count { font-size: 10px; min-width: 18px; height: 18px; }
+
+/* Panneau de filtres : fond plus opaque pour la lecture. */
+.discovery-filter-menu .filter-bar { background: rgba(18,18,22,.92); }
+.discovery-insights-heading .eyebrow,
+.outfit-proposal-copy .eyebrow,
+.outfit-tabs button span,
+.footer-brand span { font-size: 10px; }

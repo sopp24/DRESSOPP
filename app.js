@@ -44,6 +44,9 @@ let discoveryFiltersOpen = false;
 // Entraînement : les épingles Pinterest sont repliées par défaut pour garder la page lisible.
 const TRAINING_PINS_PREVIEW = 8;
 let trainingPinsExpanded = false;
+// Tenues : les propositions s'affichent par lots pour que la page reste fluide (69 looks ≈ 40 000 px sur mobile).
+const OUTFITS_PAGE_SIZE = 12;
+let outfitsVisibleCount = OUTFITS_PAGE_SIZE;
 let modalReturnFocus = null;
 const modalFocusObserver = typeof MutationObserver === "function" ? new MutationObserver(function() {
   const dialog = modalRoot.querySelector('[role="dialog"]');
@@ -1205,10 +1208,13 @@ function renderOutfits() {
     (filters.styles.length ? "Styles : " + esc(filters.styles.join(", ")) + " · " : "Tous les styles · ") +
     esc(filters.season) + (filters.maxPrice == null ? " · Sans budget maximum" : " · " + esc(formatPrice(filters.maxPrice)) + " maximum par tenue") +
     '</p><div class="outfit-feedback-summary"><span>' + approvedCount + ' style(s) aimé(s)</span><span>' + rejectedCount + ' à éviter</span></div></div><button class="button-secondary button-small" type="button" data-view="wardrobe">Voir mes vêtements · ' + wardrobe.length + '</button></div>';
-  const cards = ideas.map(renderOutfitProposalCard).join("");
+  const visibleIdeas = ideas.slice(0,outfitsVisibleCount);
+  const cards = visibleIdeas.map(renderOutfitProposalCard).join("");
+  const moreOutfits = ideas.length > visibleIdeas.length
+    ? '<div class="outfits-more"><p>' + visibleIdeas.length + ' looks affichés sur ' + ideas.length + '</p><button class="button-secondary" type="button" data-action="show-more-outfits">Afficher ' + Math.min(OUTFITS_PAGE_SIZE,ideas.length - visibleIdeas.length) + ' looks de plus</button></div>' : '';
   const noMatches = '<div class="empty-state"><div class="empty-mark">✦</div><h2>Aucune composition ne passe ces critères</h2><p>Essaie un autre style, une autre saison ou un budget plus souple. Les inspirations restent exclusivement issues de Pinterest.</p><button class="button-secondary" type="button" data-action="reset-outfit-filters">Élargir les critères</button></div>';
   return heading + tabs + renderOutfitFilters() + intro +
-    (ideas.length ? '<div class="outfit-proposal-grid">' + cards + '</div>' : noMatches);
+    (ideas.length ? '<div class="outfit-proposal-grid">' + cards + '</div>' + moreOutfits : noMatches);
 }
 function outfitSlotLabel(slot) {
   return ({top:"Haut",bottom:"Bas",shoes:"Chaussures",outerwear:"Veste / manteau",accessory:"Accessoire"})[slot] || "Pièce";
@@ -2046,6 +2052,7 @@ function handleClick(event) {
   }
   else if (action === "reset-outfit-filters") {
     state.settings.outfitFilters = {styles:[],season:"Toute saison",maxPrice:null};
+    outfitsVisibleCount = OUTFITS_PAGE_SIZE;
     persist(); render();
   }
   else if (action === "outfit-carousel-prev") scrollOutfitCarousel(-1);
@@ -2061,6 +2068,12 @@ function handleClick(event) {
     trainingPinsExpanded = !trainingPinsExpanded;
     render();
     if (!trainingPinsExpanded) { const panel = main.querySelector("#training-pins"); if (panel) panel.scrollIntoView({ block: "start" }); }
+  }
+  else if (action === "show-more-outfits") {
+    outfitsVisibleCount += OUTFITS_PAGE_SIZE;
+    const scrollY = window.scrollY;
+    render();
+    window.scrollTo(0,scrollY);
   }
   else if (action === "save-filters") saveFilters();
   else if (action === "reset-discovery-filters") {
@@ -2109,6 +2122,7 @@ function handleChange(event) {
     if (target.checked) selected.add(target.value);
     else selected.delete(target.value);
     state.settings.outfitFilters = Object.assign({},filters,{styles:Array.from(selected)});
+    outfitsVisibleCount = OUTFITS_PAGE_SIZE;
     persist();
     render();
     return;
@@ -2119,6 +2133,7 @@ function handleChange(event) {
     if (key === "maxPrice") filters.maxPrice = target.value.trim() === "" ? null : Math.max(0,Number(target.value));
     else filters[key] = target.value;
     state.settings.outfitFilters = filters;
+    outfitsVisibleCount = OUTFITS_PAGE_SIZE;
     persist();
     render();
     return;
