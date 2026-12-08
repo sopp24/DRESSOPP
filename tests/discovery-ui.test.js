@@ -81,7 +81,7 @@ test("all local files referenced by the application shell exist", function() {
 });
 
 test("the PWA refreshes its cache and preloads the app icons and first catalogue page", function() {
-  assert.ok(sw.includes('dressopp-static-v29'));
+  assert.ok(sw.includes('dressopp-static-v30'));
   for (const path of [
     "./assets/logo-horizontal.png",
     "./assets/logo-square.png",
@@ -205,7 +205,7 @@ test("the restored swipe layout keeps the product card separate from the action 
   assert.ok(css.includes(".product-info {"));
   assert.ok(css.includes(".deck-actions {"));
   assert.ok(css.includes("min-width: 44px"));
-  assert.ok(!css.includes("Maquette DRESSOPP — carte mobile verticale"));
+  assert.ok(!css.includes("Maquette SLEEK — carte mobile verticale"));
   assert.ok(app.includes("isMenswearPin(pin)"));
   assert.ok(app.includes('name="menswear" required'));
   assert.ok(app.includes('if (data.get("menswear") !== "on") throw new Error("Confirme que la fiche source classe explicitement cet article dans la collection homme.")'));
@@ -457,8 +457,8 @@ test("la vue ordinateur et les vues mobiles gardent leurs largeurs propres", fun
 
 
 test("les boutons PDF du header pointent vers les fichiers canoniques à la racine", function() {
-  assert.ok(board.includes('href="./DRESSOPP-Board-A3.pdf"'));
-  assert.ok(board.includes('href="./DRESSOPP-Board-Imprimeur-SRA3.pdf"'));
+  assert.ok(board.includes('href="./SLEEK-Board-A3.pdf"'));
+  assert.ok(board.includes('href="./SLEEK-Board-Imprimeur-SRA3.pdf"'));
   assert.ok(!board.includes('href="./board.pdf"'));
   assert.ok(!board.includes('href="./board-print-a3.pdf"'));
   assert.ok(board.includes('class="pdf-reader-button"'));
@@ -512,8 +512,8 @@ test("les trois titres de fonctionnalité et leurs sous-titres sont lisibles sur
 });
 
 test("les nouveaux PDF disposent de noms propres, de fond perdu et de traits de coupe", function() {
-  assert.ok(boardPdfScript.includes('"DRESSOPP-Board-A3.pdf"'));
-  assert.ok(boardPdfScript.includes('"DRESSOPP-Board-Imprimeur-SRA3.pdf"'));
+  assert.ok(boardPdfScript.includes('"SLEEK-Board-A3.pdf"'));
+  assert.ok(boardPdfScript.includes('"SLEEK-Board-Imprimeur-SRA3.pdf"'));
   assert.ok(boardPdfScript.includes("fond perdu réel de 3 mm"));
   assert.ok(workflow.includes("python scripts/prepress-pdfs.py"));
   assert.ok(workflow.includes("git push origin HEAD:main"));
@@ -566,7 +566,7 @@ test("la fenêtre ordinateur du board utilise un vrai viewport desktop ajusté �
   assert.ok(boardPdfScript.includes("desktopLogo.width < 120"));
   assert.ok(boardPdfScript.includes("desktopNav.bottom > desktop.viewportHeight"));
   assert.ok(boardPdfScript.includes("desktopVisualRect.width / desktop.desktopVisualRect.height < 1.35"));
-  assert.ok(sw.includes('dressopp-static-v29'));
+  assert.ok(sw.includes('dressopp-static-v30'));
 });
 
 test("la démo affiche un écran de fin après les dix articles et peut être relancée", function() {

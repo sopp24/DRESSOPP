@@ -1,4 +1,4 @@
-# Sources et alimentation du catalogue DRESSOPP
+# Sources et alimentation du catalogue SLEEK
 
 ## Répertoire permanent
 

@@ -1,4 +1,4 @@
-name: Deploy DRESSOPP to GitHub Pages
+name: Deploy SLEEK to GitHub Pages
 
 on:
   push:
@@ -51,11 +51,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A -- DRESSOPP-Board-A3.pdf DRESSOPP-Board-Imprimeur-SRA3.pdf
+          git add -A -- SLEEK-Board-A3.pdf SLEEK-Board-Imprimeur-SRA3.pdf
           if git diff --cached --quiet; then
             echo "The generated print files are already up to date."
           else
-            git commit -m "Regenerate DRESSOPP presentation and printer PDFs"
+            git commit -m "Regenerate SLEEK presentation and printer PDFs"
             git push origin HEAD:main
           fi
       - name: Configure GitHub Pages

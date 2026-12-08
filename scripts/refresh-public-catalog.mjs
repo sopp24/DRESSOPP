@@ -555,7 +555,7 @@ export async function cacheProductImages(items, options = {}) {
         if (!bytes.length || bytes.length > maxBytes) throw new Error("Image vide ou trop volumineuse");
         return { url,extension,bytes };
       } catch (error) {
-        console.warn("[DRESSOPP] Source photo indisponible pour " + (product.id || product.name) + " : " + error.message);
+        console.warn("[SLEEK] Source photo indisponible pour " + (product.id || product.name) + " : " + error.message);
         return null;
       }
     };
@@ -587,7 +587,7 @@ export async function cacheProductImages(items, options = {}) {
           }
         }
       } catch (error) {
-        console.warn("[DRESSOPP] Impossible de relire la fiche produit " + (product.id || product.name) + " : " + error.message);
+        console.warn("[SLEEK] Impossible de relire la fiche produit " + (product.id || product.name) + " : " + error.message);
       }
     }
 
@@ -632,7 +632,7 @@ async function writeCatalogPages(items,generatedAt) {
   await writeJson(MANIFEST,manifest);
   const firstPage = items.slice(0,PAGE_SIZE);
   await writeJson(CATALOG,{
-    schemaVersion:2,description:"Aperçu de compatibilité du catalogue DRESSOPP ; le catalogue complet est découpé en pages.",
+    schemaVersion:2,description:"Aperçu de compatibilité du catalogue SLEEK ; le catalogue complet est découpé en pages.",
     syncedAt:generatedAt,products:firstPage
   });
   return manifest;
@@ -661,7 +661,7 @@ export async function main() {
     config.batchSize || DEFAULT_BATCH_SIZE,
     config.prioritySlots || DEFAULT_PRIORITY_SLOTS
   );
-  console.log("[DRESSOPP] " + sources.length + " enseignes au répertoire ; " +
+  console.log("[SLEEK] " + sources.length + " enseignes au répertoire ; " +
     rotation.sources.length + " enseignes dans ce lot ; robots.txt respecté.");
   const results = []; let cursor = 0;
   async function worker() {
@@ -669,11 +669,11 @@ export async function main() {
       const source = rotation.sources[cursor++];
       try {
         const result = await scan(source); results.push(result);
-        console.log("[DRESSOPP] " + result.name + " : " + result.status + ", " +
+        console.log("[SLEEK] " + result.name + " : " + result.status + ", " +
           result.products.length + " produit(s), " + result.pages + " page(s).");
       } catch (error) {
         results.push({name:source.name,status:"error",products:[],pages:0,reason:error.message || String(error)});
-        console.log("[DRESSOPP] " + source.name + " : " + (error.message || String(error)));
+        console.log("[SLEEK] " + source.name + " : " + (error.message || String(error)));
       }
     }
   }
@@ -698,7 +698,7 @@ export async function main() {
   merged.meta.pageSize = PAGE_SIZE;
   merged.meta.pageCount = manifest.pageCount;
   await writeJson(META,merged.meta);
-  console.log("[DRESSOPP] " + merged.meta.liveProductCount + " fiche(s) publiques actives ; " +
+  console.log("[SLEEK] " + merged.meta.liveProductCount + " fiche(s) publiques actives ; " +
     merged.meta.curatedProductCount + " référence(s) éditoriale(s) ; " +
     manifest.pageCount + " page(s) de catalogue publiées.");
 }

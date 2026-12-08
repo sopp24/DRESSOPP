@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add page boxes and metadata without rasterizing DRESSOPP's browser-generated PDFs."""
+"""Add page boxes and metadata without rasterizing SLEEK's browser-generated PDFs."""
 from __future__ import annotations
 
 import os
@@ -11,18 +11,18 @@ ROOT = Path(__file__).resolve().parents[1]
 PT_PER_MM = 72.0 / 25.4
 
 FILES = {
-    "DRESSOPP-Board-A3.pdf": {
+    "SLEEK-Board-A3.pdf": {
         "media": (0, 0, 420, 297),
         "bleed": (0, 0, 420, 297),
         "trim": (0, 0, 420, 297),
-        "title": "DRESSOPP - Board de présentation - A3 paysage",
+        "title": "SLEEK - Board de présentation - A3 paysage",
         "subject": "PDF de présentation A3 paysage, format fini 420 x 297 mm."
     },
-    "DRESSOPP-Board-Imprimeur-SRA3.pdf": {
+    "SLEEK-Board-Imprimeur-SRA3.pdf": {
         "media": (0, 0, 450, 320),
         "bleed": (12, 8.5, 438, 311.5),
         "trim": (15, 11.5, 435, 308.5),
-        "title": "DRESSOPP - Board imprimeur - SRA3 avec fond perdu",
+        "title": "SLEEK - Board imprimeur - SRA3 avec fond perdu",
         "subject": "SRA3 450 x 320 mm; coupe A3 420 x 297 mm; fond perdu 3 mm; traits de coupe."
     }
 }
@@ -48,11 +48,11 @@ def set_boxes(pdf_path: Path, config: dict[str, object]) -> None:
 
     writer.add_metadata({
         "/Title": str(config["title"]),
-        "/Author": "DRESSOPP",
+        "/Author": "SLEEK",
         "/Subject": str(config["subject"]),
-        "/Creator": "DRESSOPP - Board export pipeline",
+        "/Creator": "SLEEK - Board export pipeline",
         "/Producer": "Chromium / Playwright + pypdf",
-        "/Keywords": "DRESSOPP, A3, SRA3, bleed, crop marks, print"
+        "/Keywords": "SLEEK, A3, SRA3, bleed, crop marks, print"
     })
 
     temp_path = pdf_path.with_suffix(".prepress.tmp.pdf")
@@ -76,7 +76,7 @@ def verify(pdf_path: Path, config: dict[str, object]) -> None:
     assert_box(page, "mediabox", config["media"])
     assert_box(page, "bleedbox", config["bleed"])
     assert_box(page, "trimbox", config["trim"])
-    if not reader.metadata or reader.metadata.get("/Author") != "DRESSOPP":
+    if not reader.metadata or reader.metadata.get("/Author") != "SLEEK":
         raise RuntimeError(f"{pdf_path.name}: métadonnées d'impression absentes.")
     print(
         f"{pdf_path.name}: MediaBox={config['media'][2]}x{config['media'][3]} mm; "

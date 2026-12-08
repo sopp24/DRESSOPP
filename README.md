@@ -1,12 +1,19 @@
-# DRESSOPP
+# SLEEK
 
 **Mode diligente.**
 
-DRESSOPP est un personal shopper visuel consacré au vestiaire masculin. L'application aide à découvrir des vêtements, à préciser ses goûts et à composer des tenues à partir d'un catalogue multi-boutiques et d'inspirations Pinterest.
+SLEEK est un personal shopper visuel consacré au vestiaire masculin. L'application aide à découvrir des vêtements, à préciser ses goûts et à composer des tenues à partir d'un catalogue multi-boutiques et d'inspirations Pinterest.
 
 Son principe : **tu découvres une pièce, tu réponds Oui, Non ou tu l'ajoutes à ta liste ; la sélection apprend progressivement ce qui te correspond.** Les inspirations Pinterest donnent une direction stylistique, tandis que les fiches produits servent à retrouver des pièces réelles.
 
-> DRESSOPP est un outil de découverte et de composition. Il renvoie vers les fiches des marchands, mais ne gère ni panier, ni paiement, ni commande.
+> SLEEK est un outil de découverte et de composition. Il renvoie vers les fiches des marchands, mais ne gère ni panier, ni paiement, ni commande.
+
+## Identité visuelle
+
+- Titre **SLEEK** : police *Perandory Condensed*, en rouge `#ff0000`.
+- Slogan **mode diligente.** : *Poppins Regular* (fichier déjà fourni dans `assets/fonts/`).
+- Le fichier de police Perandory Condensed n'est pas inclus dans le dépôt (licence commerciale) : dépose-le sous `assets/fonts/perandory-condensed.woff2`, puis lance `node scripts/generate-brand-assets.mjs` pour régénérer `assets/logo-*.png`. Tant qu'il est absent, une didone de secours est utilisée. Si la police est plus étroite que la police de secours, ajuste `--brand-wordmark-size` (27cqw par défaut) dans `styles.css`.
+- Le nom technique reste `dressopp` pour les clés de stockage local, l'URL GitHub Pages et le dépôt : le renommage n'efface aucune donnée enregistrée.
 
 ## Accès
 
@@ -14,8 +21,8 @@ Son principe : **tu découvres une pièce, tu réponds Oui, Non ou tu l'ajoutes 
 |---|---|
 | Application | [sopp24.github.io/DRESSOPP](https://sopp24.github.io/DRESSOPP/) |
 | Board de présentation interactif | [board.html](https://sopp24.github.io/DRESSOPP/board.html) |
-| PDF A3 présentation | [DRESSOPP-Board-A3.pdf](https://sopp24.github.io/DRESSOPP/DRESSOPP-Board-A3.pdf) |
-| PDF imprimeur SRA3 | [DRESSOPP-Board-Imprimeur-SRA3.pdf](https://sopp24.github.io/DRESSOPP/DRESSOPP-Board-Imprimeur-SRA3.pdf) |
+| PDF A3 présentation | [SLEEK-Board-A3.pdf](https://sopp24.github.io/DRESSOPP/SLEEK-Board-A3.pdf) |
+| PDF imprimeur SRA3 | [SLEEK-Board-Imprimeur-SRA3.pdf](https://sopp24.github.io/DRESSOPP/SLEEK-Board-Imprimeur-SRA3.pdf) |
 
 Le PDF imprimeur est fourni sur une feuille SRA3 (450 × 320 mm), avec un format fini A3 paysage (420 × 297 mm), 3 mm de fond perdu sur les quatre côtés, traits de coupe et boîtes PDF MediaBox / BleedBox / TrimBox. Les fichiers sont exportés depuis Chromium / Playwright à l'échelle 1, avec les fonds activés, sans réduction de résolution des images source. Les couleurs restent en RVB ; le profil CMJN doit être choisi par l'imprimeur selon sa presse et son papier.
 | Politique de confidentialité | [privacy.html](https://sopp24.github.io/DRESSOPP/privacy.html) |
@@ -55,7 +62,7 @@ Les inspirations Pinterest synchronisées ou ajoutées manuellement sont accessi
 
 ### Tenues
 
-Les propositions de tenues partent exclusivement d'une inspiration Pinterest. DRESSOPP rapproche les pièces identifiées dans le Pin des produits du catalogue et des articles de ta garde-robe.
+Les propositions de tenues partent exclusivement d'une inspiration Pinterest. SLEEK rapproche les pièces identifiées dans le Pin des produits du catalogue et des articles de ta garde-robe.
 
 Tu peux préciser les styles souhaités, la saison et le budget total du look. Les propositions tiennent également compte de tes préférences et de tes tailles lorsqu'elles sont renseignées. Tu peux donner un avis positif ou négatif, ouvrir le détail d'un look, enregistrer une tenue complète ou conserver certaines pièces.
 
@@ -182,7 +189,7 @@ Guide : [docs/AI-AGENT.md](./docs/AI-AGENT.md).
 
 ## Confidentialité et stockage
 
-DRESSOPP ne demande pas de compte, de mot de passe ou d'adresse e-mail pour les fonctions principales.
+SLEEK ne demande pas de compte, de mot de passe ou d'adresse e-mail pour les fonctions principales.
 
 - Le profil, les votes, les filtres, les favoris, les tenues et les inspirations manuelles sont conservés sur l'appareil, principalement dans **IndexedDB**, avec un repli dans **localStorage**.
 - Les sauvegardes sont exportées en JSON et peuvent être réimportées depuis les paramètres.
@@ -198,7 +205,7 @@ Politique complète : [privacy.html](https://sopp24.github.io/DRESSOPP/privacy.h
 
 ## PWA, responsive et interface
 
-DRESSOPP est une application web statique conçue pour ordinateur, tablette et mobile :
+SLEEK est une application web statique conçue pour ordinateur, tablette et mobile :
 
 - le manifeste `manifest.webmanifest` décrit l'application installable en mode autonome ;
 - le service worker `sw.js` met en cache les ressources essentielles, les polices, les icônes et la première page du catalogue ;
@@ -212,7 +219,7 @@ Le cache hors ligne porte sur les ressources déjà mises en cache ; il ne garan
 
 | Workflow | Déclenchement | Rôle |
 |---|---|---|
-| [Deploy DRESSOPP to GitHub Pages](https://github.com/sopp24/DRESSOPP/actions/workflows/deploy-pages.yml) | Push sur `main` ou lancement manuel | Lance `npm test`, installe Chromium, génère les PDF manquants si besoin, publie le site et déclenche le contrôle visuel responsive. |
+| [Deploy SLEEK to GitHub Pages](https://github.com/sopp24/DRESSOPP/actions/workflows/deploy-pages.yml) | Push sur `main` ou lancement manuel | Lance `npm test`, installe Chromium, génère les PDF manquants si besoin, publie le site et déclenche le contrôle visuel responsive. |
 | [Catalogue public multi-sources](https://github.com/sopp24/DRESSOPP/actions/workflows/refresh-public-catalog.yml) | Chaque jour à **08:17** (Europe/Paris), certains changements de fichiers ou lancement manuel | Examine un lot de 36 enseignes : 12 priorités et 24 en rotation. Met à jour les pages, le manifeste et les métadonnées du catalogue si des données changent. |
 | [Synchronisation Pinterest quotidienne](https://github.com/sopp24/DRESSOPP/actions/workflows/pinterest-daily.yml) | Chaque jour à **12:00** (Europe/Paris), changement du workflow ou lancement manuel | Synchronise le tableau public via Pinterest API v5, enrichit les images éligibles avec l'analyse visuelle et publie le flux si celui-ci change. |
 | [Responsive QA (pre-merge)](https://github.com/sopp24/DRESSOPP/actions/workflows/responsive-qa.yml) | Pull request vers `main`, branche de QA dédiée ou lancement manuel | Lance les tests et vérifie les mises en page et interactions dans Chromium. |
@@ -317,7 +324,7 @@ Les compteurs et dates de ce README sont issus des fichiers JSON publiés au 27 
 
 ## Verrouillage d’accès
 
-DRESSOPP est conçu pour être ouvert depuis [SOPP Agents](https://sopp24.github.io/SOPP-agents/), qui se déverrouille par un code d’accès puis par Face ID / Touch ID, et ouvre l’application avec un jeton signé dans le fragment d’URL (`#sopp-access=…`). Ouverte directement, l’application affiche un écran de verrouillage (module `sopp-gate.js`, chargé en premier dans `index.html` et `privacy.html`). Le fragment est retiré de l’adresse avant le démarrage de l’application.
+SLEEK est conçu pour être ouvert depuis [SOPP Agents](https://sopp24.github.io/SOPP-agents/), qui se déverrouille par un code d’accès puis par Face ID / Touch ID, et ouvre l’application avec un jeton signé dans le fragment d’URL (`#sopp-access=…`). Ouverte directement, l’application affiche un écran de verrouillage (module `sopp-gate.js`, chargé en premier dans `index.html` et `privacy.html`). Le fragment est retiré de l’adresse avant le démarrage de l’application.
 
 - En développement, `localhost`, `127.0.0.1` et `file:` contournent le verrou ; `?soppgate=force` force son activation.
 - Un dépôt statique public ne peut pas réellement cacher son code : une vraie protection nécessite un dépôt privé derrière un serveur authentifié (voir `SECURITY.md` de SOPP Agents).

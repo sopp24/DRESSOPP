@@ -1,4 +1,4 @@
-# Pinterest dans DRESSOPP
+# Pinterest dans SLEEK
 
 ## Priorité stylistique
 
@@ -6,7 +6,7 @@ Le tableau de référence est :
 
 https://fr.pinterest.com/sopppx24/mode/
 
-Pinterest est une source d’inspiration prioritaire, pas un catalogue commercial. DRESSOPP ne conserve dans les recommandations que les références de mode masculine confirmées. Les Pins féminins, mixtes/unisexes, ambigus ou non vestimentaires sont exclus des inspirations et des compositions de tenues. Les signaux retenus (styles, couleurs, matières, coupes, motifs et détails) construisent les préférences ; les Pins ne sont jamais convertis automatiquement en fiches marchandes, prix ou liens produit inventés.
+Pinterest est une source d’inspiration prioritaire, pas un catalogue commercial. SLEEK ne conserve dans les recommandations que les références de mode masculine confirmées. Les Pins féminins, mixtes/unisexes, ambigus ou non vestimentaires sont exclus des inspirations et des compositions de tenues. Les signaux retenus (styles, couleurs, matières, coupes, motifs et détails) construisent les préférences ; les Pins ne sont jamais convertis automatiquement en fiches marchandes, prix ou liens produit inventés.
 
 Le moteur accorde davantage de poids aux signaux stylistiques Pinterest. Les réponses Oui/Non sur les produits et le feedback sur les tenues peuvent ensuite corriger ou confirmer ces inspirations.
 
@@ -19,7 +19,7 @@ Il utilise Pinterest API v5 :
 - `GET /boards/{board_id}/pins` pour lire les Pins ;
 - comparaison des identifiants pour repérer les nouvelles épingles.
 
-Le script actuel n’écrit dans `data/pinterest-pins.json` que si l’API confirme que le tableau est **PUBLIC**. Le dépôt DRESSOPP est public ; le fichier publié est donc public également. Aucun tableau secret ou contenu privé ne doit y être publié.
+Le script actuel n’écrit dans `data/pinterest-pins.json` que si l’API confirme que le tableau est **PUBLIC**. Le dépôt SLEEK est public ; le fichier publié est donc public également. Aucun tableau secret ou contenu privé ne doit y être publié.
 
 ## Activation avec l’application Pinterest
 

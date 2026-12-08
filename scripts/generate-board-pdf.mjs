@@ -47,7 +47,7 @@ async function loadBoard(page, url) {
   const response = await page.goto(url, { waitUntil: "domcontentloaded" });
   if (!response || !response.ok()) throw new Error("Le board HTML n'a pas pu être chargé.");
   const frames = await page.locator("iframe").all();
-  if (frames.length < 3) throw new Error("Les trois aperçus DRESSOPP sont absents du board.");
+  if (frames.length < 3) throw new Error("Les trois aperçus SLEEK sont absents du board.");
   for (const locator of frames) {
     await locator.evaluate(async (frame) => {
       await new Promise((resolve, reject) => {
@@ -58,7 +58,7 @@ async function loadBoard(page, url) {
             const main = doc && doc.querySelector("#app-main");
             if (main && main.children.length && !main.querySelector(".boot-loader")) return resolve();
           } catch {}
-          if (Date.now() > deadline) return reject(new Error("Une vue embarquée DRESSOPP ne s'est pas initialisée."));
+          if (Date.now() > deadline) return reject(new Error("Une vue embarquée SLEEK ne s'est pas initialisée."));
           setTimeout(poll, 300);
         };
         poll();
@@ -216,7 +216,7 @@ async function verifyPrintGeometry(page) {
 
 async function verifyShowcaseViews(page) {
   const frames = await page.locator("iframe").all();
-  if (frames.length !== 3) throw new Error("Les trois vues DRESSOPP ne sont pas présentes.");
+  if (frames.length !== 3) throw new Error("Les trois vues SLEEK ne sont pas présentes.");
   const views = await Promise.all(frames.map(frame => frame.evaluate(node => {
     const url = new URL(node.contentWindow.location.href);
     const main = node.contentDocument && node.contentDocument.querySelector("#app-main");
@@ -335,7 +335,7 @@ try {
     await loadBoard(page, "http://127.0.0.1:4173/board.html");
     await verifyShowcaseViews(page);
     await verifyExportEmbedVisibility(page);
-    await writePdf(page, path.join(root, "DRESSOPP-Board-A3.pdf"), 420, 297);
+    await writePdf(page, path.join(root, "SLEEK-Board-A3.pdf"), 420, 297);
 
     // Imprimeur : format SRA3 (450 x 320 mm), coupe A3 (420 x 297 mm),
     // fond perdu réel de 3 mm sur les quatre côtés et repères hors coupe.
@@ -345,9 +345,9 @@ try {
     if (!(await page.locator(".crop-sheet").count())) throw new Error("Les traits de coupe sont absents.");
     if (!(await page.locator(".bleed-underlay").count())) throw new Error("Le fond perdu est absent.");
     await verifyPrintGeometry(page);
-    await writePdf(page, path.join(root, "DRESSOPP-Board-Imprimeur-SRA3.pdf"), 450, 320);
+    await writePdf(page, path.join(root, "SLEEK-Board-Imprimeur-SRA3.pdf"), 450, 320);
 
-    console.log("Fresh DRESSOPP A3 and SRA3 printer PDFs are ready.");
+    console.log("Fresh SLEEK A3 and SRA3 printer PDFs are ready.");
   }
 } finally {
   if (browser) await browser.close();

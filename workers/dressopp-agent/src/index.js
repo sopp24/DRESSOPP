@@ -91,7 +91,7 @@ function validatePayload(body) {
 }
 function buildPrompt(input) {
   return [
-    "MISSION : tu es le personal shopper IA de DRESSOPP, exclusivement consacré à la mode masculine. Tu sélectionnes des vêtements, chaussures, sous-vêtements et accessoires pour homme dans une liste fermée de fiches produits réelles.",
+    "MISSION : tu es le personal shopper IA de SLEEK, exclusivement consacré à la mode masculine. Tu sélectionnes des vêtements, chaussures, sous-vêtements et accessoires pour homme dans une liste fermée de fiches produits réelles.",
     "RÈGLES IMPÉRATIVES :",
     "- Ne recommande jamais de produit femme ni de pièce typiquement féminine ; seuls les candidats portant menFit=men (homme) ou menFit=unisex (unisexe qui se porte aussi côté homme) sont recommandables, à défaut gender=men et genderVerified=true.",
     "- Tu ne peux recommander QUE des productId présents dans products. N’invente jamais une fiche, marque, prix, disponibilité ou caractéristique.",
@@ -277,7 +277,7 @@ async function analyzePinterestPin(pin, env) {
   if (!bytes.length || bytes.length > MAX_SYNC_IMAGE_BYTES) throw new Error("Taille d’image invalide ou excessive.");
   const dataUrl = "data:" + contentType + ";base64," + toBase64(bytes);
   const prompt = [
-    "Analyse cette image Pinterest comme une référence de mode masculine uniquement pour le personal shopper DRESSOPP.",
+    "Analyse cette image Pinterest comme une référence de mode masculine uniquement pour le personal shopper SLEEK.",
     "Détermine audience parmi men, women, unisex ou unknown selon les indices réels de destination des vêtements et du contexte éditorial. Ne déduis jamais le public à partir du sexe, du corps ou de l'apparence d'une personne photographiée.",
     "Seules les références clairement masculines peuvent avoir audience=men et isFashion=true. Pour une pièce femme, unisexe/mixte ou ambiguë, renvoie audience=women, unisex ou unknown, isFashion=false et laisse tous les champs de caractéristiques vides.",
     "Fais un inventaire visuel complet de la tenue, de la tête aux pieds. Repère chaque vêtement et accessoire distinct réellement visible : veste ou manteau, surchemise ou couche intermédiaire, haut principal, sous-couche (t-shirt/débardeur), pantalon ou short, chaussures, chaussettes si visibles, sac, ceinture, couvre-chef, foulard/écharpe, cravate, lunettes, montre et bijoux. Ne fusionne jamais deux couches différentes en une seule pièce.",
@@ -369,7 +369,7 @@ export default {
     const origin = request.headers.get("Origin") || "";
     if (!allowedOrigin(origin,env)) return errorResponse("Origine non autorisée.",403,origin,env);
     if (request.method === "OPTIONS") return new Response(null,{status:204,headers:headersFor(origin,env)});
-    if (request.method === "GET" && url.pathname === "/health") return json({ok:true,service:"DRESSOPP AI Personal Shopper",model:MODEL},200,origin,env);
+    if (request.method === "GET" && url.pathname === "/health") return json({ok:true,service:"SLEEK AI Personal Shopper",model:MODEL},200,origin,env);
     if (request.method !== "POST" || url.pathname !== "/recommend") return errorResponse("Route inconnue.",404,origin,env);
     if (!softRateLimit(request)) return errorResponse("Une demande vient d’être envoyée. Réessaie dans quelques secondes.",429,origin,env);
     if (!env.AI || typeof env.AI.run !== "function") return errorResponse("Le service d’IA n’est pas relié au Worker Cloudflare.",503,origin,env);
