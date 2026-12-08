@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-07T20:51:07.049Z",
-  "totalProducts": 541,
+  "generatedAt": "2026-12-08T19:35:56.209Z",
+  "totalProducts": 544,
   "pageSize": 120,
   "pageCount": 5,
   "pages": [
@@ -23,7 +23,7 @@
     },
     {
       "file": "catalog-pages/page-0005.json",
-      "count": 61
+      "count": 64
     }
   ]
 }

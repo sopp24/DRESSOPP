@@ -2,18 +2,18 @@
   "schemaVersion": 3,
   "provider": "Pages produits publiques autorisées (Schema.org / Open Graph)",
   "status": "partial",
-  "syncedAt": "2026-12-07T20:51:07.049Z",
-  "productCount": 541,
-  "liveProductCount": 192,
-  "publicProductCount": 192,
+  "syncedAt": "2026-12-08T19:35:56.209Z",
+  "productCount": 544,
+  "liveProductCount": 170,
+  "publicProductCount": 170,
   "curatedProductCount": 16,
-  "staleProductCount": 333,
+  "staleProductCount": 358,
   "sourceCount": 22,
   "attemptedSourceCount": 255,
   "scannedSourceCount": 36,
-  "pagesChecked": 352,
+  "pagesChecked": 441,
   "sources": [
-    "A Kind of Guise",
+    "Armor Lux",
     "Asket",
     "Asphalte",
     "Beige Habilleur",
@@ -26,10 +26,8 @@
     "L'Exception",
     "LEMAIRE",
     "Lothaire",
-    "NN07",
-    "Officine Générale",
+    "Montlimart",
     "Patta",
-    "Samsøe Samsøe",
     "Slam Jam",
     "Valentino"
   ],
@@ -40,7 +38,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-04T16:01:00.082Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Zalando",
@@ -48,7 +46,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Pull & Bear",
@@ -80,7 +78,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "UNIQLO",
@@ -88,7 +86,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-04T16:01:00.082Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Massimo Dutti",
@@ -264,7 +262,7 @@
       "products": 0,
       "pages": 3,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Lacoste",
@@ -312,7 +310,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Galeries Lafayette",
@@ -336,7 +334,7 @@
       "products": 0,
       "pages": 0,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "C&A",
@@ -368,7 +366,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Kiabi",
@@ -408,7 +406,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "MR PORTER",
@@ -608,7 +606,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "MUJI",
@@ -616,7 +614,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "American Eagle",
@@ -640,7 +638,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Selected Homme",
@@ -656,7 +654,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Industrie",
@@ -664,7 +662,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "GANT",
@@ -672,7 +670,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Barbour",
@@ -680,7 +678,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Maison Kitsuné",
@@ -688,7 +686,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Paul Smith",
@@ -696,15 +694,15 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Sandro",
       "status": "no-structured-products",
       "products": 0,
-      "pages": 21,
+      "pages": 20,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "A.P.C.",
@@ -712,7 +710,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Our Legacy",
@@ -720,7 +718,7 @@
       "products": 0,
       "pages": 18,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Acne Studios",
@@ -728,7 +726,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Norse Projects",
@@ -736,7 +734,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Stone Island",
@@ -760,7 +758,7 @@
       "products": 0,
       "pages": 0,
       "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Folk",
@@ -768,7 +766,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Percival",
@@ -776,7 +774,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "G-Star RAW",
@@ -1648,7 +1646,7 @@
       "products": 0,
       "pages": 1,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Olow",
@@ -1656,7 +1654,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-29T16:19:48.617Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "LePantalon",
@@ -1664,7 +1662,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Armor Lux",
@@ -1672,7 +1670,7 @@
       "products": 18,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Montlimart",
@@ -1680,7 +1678,7 @@
       "products": 1,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-11-30T20:19:09.301Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Hast",
@@ -1789,10 +1787,10 @@
     {
       "name": "L'Exception",
       "status": "ok",
-      "products": 10,
+      "products": 12,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Story MFG",
@@ -2004,11 +2002,11 @@
     },
     {
       "name": "Brain Dead",
-      "status": "blocked",
+      "status": "no-structured-products",
       "products": 0,
-      "pages": 0,
-      "reason": "robots.txt inaccessible ou accès refusé",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "pages": 19,
+      "reason": "Aucune fiche produit publique exploitable.",
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Goodhood",
@@ -2016,7 +2014,7 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-12-03T09:07:13.585Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Très Bien",
@@ -2024,15 +2022,15 @@
       "products": 0,
       "pages": 19,
       "reason": "Aucune fiche produit publique exploitable.",
-      "checkedAt": "2026-12-04T16:01:00.082Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Slam Jam",
       "status": "ok",
-      "products": 9,
+      "products": 8,
       "pages": 19,
       "reason": "",
-      "checkedAt": "2026-12-04T16:01:00.082Z"
+      "checkedAt": "2026-12-08T19:35:56.209Z"
     },
     {
       "name": "Kolroy Studio",
@@ -2083,8 +2081,8 @@
     "Les prix et stocks sont datés ; vérification finale sur la boutique avant achat.",
     "Les notes produit ne sont jamais présentées comme une note de fiabilité du marchand."
   ],
-  "priorityCursor": 55,
-  "regularCursor": 35,
+  "priorityCursor": 11,
+  "regularCursor": 59,
   "directoryCount": 255,
   "nextBatchSize": 36,
   "pageSize": 120,
