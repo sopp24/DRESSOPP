@@ -636,18 +636,18 @@ function renderProductAttributes(product) {
   const colors = Array.isArray(product.colors) ? product.colors.filter(Boolean).slice(0, 4) : [];
   const materials = Array.isArray(product.materials) ? Array.from(new Set(product.materials.filter(Boolean).map(readableMaterial))).slice(0, 4) : [];
   if (!colors.length && !materials.length) return "";
-  const colorValues = colors.length
-    ? colors.map(function(color) {
-        return '<span class="product-color-value"><i aria-hidden="true" style="background:' + productColorSwatch(color) + '"></i>' + esc(color) + '</span>';
-      }).join("")
-    : '<span class="product-attribute-missing">Non renseignée</span>';
-  const materialValues = materials.length
-    ? materials.map(function(material) { return esc(material); }).join('<span class="attribute-separator">·</span>')
-    : '<span class="product-attribute-missing">Non renseignée</span>';
-  return '<div class="product-attributes">' +
-    '<div class="product-attribute-group"><strong>Couleurs (' + colors.length + ') :</strong><span class="product-attribute-values">' + colorValues + '</span></div>' +
-    '<div class="product-attribute-group"><strong>Matière (' + materials.length + ') :</strong><span class="product-attribute-values">' + materialValues + '</span></div>' +
-    '</div>';
+  const groups = [];
+  if (colors.length) {
+    const colorValues = colors.map(function(color) {
+      return '<span class="product-color-value"><i aria-hidden="true" style="background:' + productColorSwatch(color) + '"></i>' + esc(color) + '</span>';
+    }).join("");
+    groups.push('<div class="product-attribute-group"><strong>Couleur' + (colors.length > 1 ? 's' : '') + ' :</strong><span class="product-attribute-values">' + colorValues + '</span></div>');
+  }
+  if (materials.length) {
+    const materialValues = materials.map(function(material) { return esc(material); }).join('<span class="attribute-separator">·</span>');
+    groups.push('<div class="product-attribute-group"><strong>Matière' + (materials.length > 1 ? 's' : '') + ' :</strong><span class="product-attribute-values">' + materialValues + '</span></div>');
+  }
+  return '<div class="product-attributes">' + groups.join("") + '</div>';
 }
 function renderProductReview(product) {
   const rating = Number(product.productRating);
@@ -1823,6 +1823,13 @@ async function submitProduct(form) {
   state.products.unshift(product);
   persist();
   closeModal();
+  if (currentView === "wardrobe") {
+    // Ajouté depuis « Ma garde-robe » : l'article rejoint directement la garde-robe, bien visible.
+    state.settings.wardrobeFilters = { objective: "Tout", style: "Tous", season: "Toute saison", maxPrice: null };
+    saveToList(product.id);
+    showToast("Article ajouté à ta garde-robe", false);
+    return;
+  }
   currentView = "discover";
   render();
   showToast("Article ajouté au catalogue", false);
