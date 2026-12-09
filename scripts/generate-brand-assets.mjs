@@ -30,5 +30,5 @@ const render = async (file, width, height, background, transparent) => {
   console.log("assets/" + file);
 };
 await render("logo-horizontal.png", 500, 240, "transparent", true);
-await render("logo-square.png", 512, 512, "#ffffff", false);
+await render("logo-square.png", 512, 512, "#000000", false);
 await browser.close();
