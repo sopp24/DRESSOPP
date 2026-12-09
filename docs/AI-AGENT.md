@@ -1,6 +1,6 @@
-# Agent IA DRESSOPP — Personal shopper
+# Agent IA SLEEK — Personal shopper
 
-DRESSOPP possède désormais un agent utilisable dès l’ouverture, sans déployer de service et sans accepter de transfert de données. La sélection reste masculine : seuls les produits confirmés pour homme, ou unisexes et adaptés à un homme (champ `menFit`), entrent dans le classement local ou distant ; les fiches femme, les pièces typiquement féminines et les fiches de public inconnu sont exclues. Après mise à jour du code, redéployer le Worker (`npx wrangler deploy`) pour qu’il accepte `menFit`.
+SLEEK possède désormais un agent utilisable dès l’ouverture, sans déployer de service et sans accepter de transfert de données. La sélection reste masculine : seuls les produits confirmés pour homme, ou unisexes et adaptés à un homme (champ `menFit`), entrent dans le classement local ou distant ; les fiches femme, les pièces typiquement féminines et les fiches de public inconnu sont exclues. Après mise à jour du code, redéployer le Worker (`npx wrangler deploy`) pour qu’il accepte `menFit`.
 
 ## Mode local — activé par défaut
 
@@ -15,7 +15,7 @@ Aucune donnée n’est envoyée au réseau dans ce mode. Aucun compte, secret, e
 
 ## Mode génératif Cloudflare — facultatif
 
-DRESSOPP peut aussi utiliser le modèle Cloudflare Workers AI configuré par `data/ai-agent-config.json`. Le modèle actuel est `@cf/google/gemma-4-26b-a4b-it`, fourni via le binding serveur `env.AI`. Le navigateur ne contient aucune clé privée.
+SLEEK peut aussi utiliser le modèle Cloudflare Workers AI configuré par `data/ai-agent-config.json`. Le modèle actuel est `@cf/google/gemma-4-26b-a4b-it`, fourni via le binding serveur `env.AI`. Le navigateur ne contient aucune clé privée.
 
 Pour utiliser ce mode, l’utilisateur doit activer explicitement la case d’autorisation dans le panneau du personal shopper. Sans cette case, aucune requête `/recommend` n’est envoyée. Si le Worker ou le modèle est indisponible, l’agent bascule sur le mode local au lieu de masquer le bouton ou de désactiver le personal shopper.
 
