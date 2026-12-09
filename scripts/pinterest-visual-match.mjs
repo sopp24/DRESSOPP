@@ -26,7 +26,7 @@ const OUTPUT = "data/pinterest-visual.json";
 const CACHE_FILE = process.env.VISUAL_CACHE_FILE || ".cache/visual-index/embeddings.json";
 const PIPELINE_KEY = "v" + VISUAL_MATCH_VERSION + ".2";
 const WORK_SIZE = 640;
-const USER_AGENT = "Mozilla/5.0 (compatible; DRESSOPP-visual-index/1.0; +https://sopp24.github.io/DRESSOPP/)";
+const USER_AGENT = "Mozilla/5.0 (compatible; DRESSOPP-visual-index/1.0; +https://sopp24.github.io/SLEEK/)";
 
 const args = process.argv.slice(2);
 const argValue = name => { const index = args.indexOf(name); return index >= 0 ? Number(args[index + 1]) : null; };

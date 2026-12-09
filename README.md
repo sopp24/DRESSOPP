@@ -13,20 +13,20 @@ Son principe : **tu découvres une pièce, tu réponds Oui, Non ou tu l'ajoutes 
 - Titre **SLEEK** : police *Perandory Condensed*, en rouge `#ff0000`.
 - Slogan **mode diligente.** : *Poppins Regular* (fichier déjà fourni dans `assets/fonts/`).
 - Le fichier de police Perandory Condensed n'est pas inclus dans le dépôt (licence commerciale) : dépose-le sous `assets/fonts/perandory-condensed.woff2`, puis lance `node scripts/generate-brand-assets.mjs` pour régénérer `assets/logo-*.png`. Tant qu'il est absent, une didone de secours est utilisée. Si la police est plus étroite que la police de secours, ajuste `--brand-wordmark-size` (27cqw par défaut) dans `styles.css`.
-- Le nom technique reste `dressopp` pour les clés de stockage local, l'URL GitHub Pages et le dépôt : le renommage n'efface aucune donnée enregistrée.
+- Le nom technique `dressopp` est conservé pour les clés de stockage local et le user-agent du robot.
 
 ## Accès
 
 | Ressource | Adresse |
 |---|---|
-| Application | [sopp24.github.io/DRESSOPP](https://sopp24.github.io/DRESSOPP/) |
-| Board de présentation interactif | [board.html](https://sopp24.github.io/DRESSOPP/board.html) |
-| PDF A3 présentation | [SLEEK-Board-A3.pdf](https://sopp24.github.io/DRESSOPP/SLEEK-Board-A3.pdf) |
-| PDF imprimeur SRA3 | [SLEEK-Board-Imprimeur-SRA3.pdf](https://sopp24.github.io/DRESSOPP/SLEEK-Board-Imprimeur-SRA3.pdf) |
+| Application | [sopp24.github.io/SLEEK](https://sopp24.github.io/SLEEK/) |
+| Board de présentation interactif | [board.html](https://sopp24.github.io/SLEEK/board.html) |
+| PDF A3 présentation | [SLEEK-Board-A3.pdf](https://sopp24.github.io/SLEEK/SLEEK-Board-A3.pdf) |
+| PDF imprimeur SRA3 | [SLEEK-Board-Imprimeur-SRA3.pdf](https://sopp24.github.io/SLEEK/SLEEK-Board-Imprimeur-SRA3.pdf) |
 
 Le PDF imprimeur est fourni sur une feuille SRA3 (450 × 320 mm), avec un format fini A3 paysage (420 × 297 mm), 3 mm de fond perdu sur les quatre côtés, traits de coupe et boîtes PDF MediaBox / BleedBox / TrimBox. Les fichiers sont exportés depuis Chromium / Playwright à l'échelle 1, avec les fonds activés, sans réduction de résolution des images source. Les couleurs restent en RVB ; le profil CMJN doit être choisi par l'imprimeur selon sa presse et son papier.
-| Politique de confidentialité | [privacy.html](https://sopp24.github.io/DRESSOPP/privacy.html) |
-| Dépôt GitHub | [sopp24/DRESSOPP](https://github.com/sopp24/DRESSOPP) |
+| Politique de confidentialité | [privacy.html](https://sopp24.github.io/SLEEK/privacy.html) |
+| Dépôt GitHub | [sopp24/SLEEK](https://github.com/sopp24/SLEEK) |
 
 ## L'expérience dans l'application
 
@@ -151,7 +151,7 @@ Ces analyses alimentent le moteur de découverte et les rapprochements entre les
 
 ### Mode démo du board
 
-La page [board.html](https://sopp24.github.io/DRESSOPP/board.html) contient trois vues interactives intégrées : Découvrir sur ordinateur, Entraînement sur mobile et Tenues sur mobile.
+La page [board.html](https://sopp24.github.io/SLEEK/board.html) contient trois vues interactives intégrées : Découvrir sur ordinateur, Entraînement sur mobile et Tenues sur mobile.
 
 La démonstration repose sur deux fichiers fixes :
 
@@ -201,7 +201,7 @@ SLEEK ne demande pas de compte, de mot de passe ou d'adresse e-mail pour les fon
 
 L'application ne peut pas lire ton compte Zalando, ta wishlist personnelle ou ton fil Instagram publicitaire personnalisé. La section Meta Ad Library ouvre une bibliothèque de publicités publiques ; elle ne constitue pas un collecteur automatique. Les notes de produit, lorsqu'elles existent dans une fiche source, restent distinctes de la fiabilité du marchand : aucun connecteur Trustpilot, Google Avis, Avis Vérifiés, Trusted Shops ou Custplace n'est intégré.
 
-Politique complète : [privacy.html](https://sopp24.github.io/DRESSOPP/privacy.html).
+Politique complète : [privacy.html](https://sopp24.github.io/SLEEK/privacy.html).
 
 ## PWA, responsive et interface
 
@@ -219,10 +219,10 @@ Le cache hors ligne porte sur les ressources déjà mises en cache ; il ne garan
 
 | Workflow | Déclenchement | Rôle |
 |---|---|---|
-| [Deploy SLEEK to GitHub Pages](https://github.com/sopp24/DRESSOPP/actions/workflows/deploy-pages.yml) | Push sur `main` ou lancement manuel | Lance `npm test`, installe Chromium, génère les PDF manquants si besoin, publie le site et déclenche le contrôle visuel responsive. |
-| [Catalogue public multi-sources](https://github.com/sopp24/DRESSOPP/actions/workflows/refresh-public-catalog.yml) | Chaque jour à **08:17** (Europe/Paris), certains changements de fichiers ou lancement manuel | Examine un lot de 36 enseignes : 12 priorités et 24 en rotation. Met à jour les pages, le manifeste et les métadonnées du catalogue si des données changent. |
-| [Synchronisation Pinterest quotidienne](https://github.com/sopp24/DRESSOPP/actions/workflows/pinterest-daily.yml) | Chaque jour à **12:00** (Europe/Paris), changement du workflow ou lancement manuel | Synchronise le tableau public via Pinterest API v5, enrichit les images éligibles avec l'analyse visuelle et publie le flux si celui-ci change. |
-| [Responsive QA (pre-merge)](https://github.com/sopp24/DRESSOPP/actions/workflows/responsive-qa.yml) | Pull request vers `main`, branche de QA dédiée ou lancement manuel | Lance les tests et vérifie les mises en page et interactions dans Chromium. |
+| [Deploy SLEEK to GitHub Pages](https://github.com/sopp24/SLEEK/actions/workflows/deploy-pages.yml) | Push sur `main` ou lancement manuel | Lance `npm test`, installe Chromium, génère les PDF manquants si besoin, publie le site et déclenche le contrôle visuel responsive. |
+| [Catalogue public multi-sources](https://github.com/sopp24/SLEEK/actions/workflows/refresh-public-catalog.yml) | Chaque jour à **08:17** (Europe/Paris), certains changements de fichiers ou lancement manuel | Examine un lot de 36 enseignes : 12 priorités et 24 en rotation. Met à jour les pages, le manifeste et les métadonnées du catalogue si des données changent. |
+| [Synchronisation Pinterest quotidienne](https://github.com/sopp24/SLEEK/actions/workflows/pinterest-daily.yml) | Chaque jour à **12:00** (Europe/Paris), changement du workflow ou lancement manuel | Synchronise le tableau public via Pinterest API v5, enrichit les images éligibles avec l'analyse visuelle et publie le flux si celui-ci change. |
+| [Responsive QA (pre-merge)](https://github.com/sopp24/SLEEK/actions/workflows/responsive-qa.yml) | Pull request vers `main`, branche de QA dédiée ou lancement manuel | Lance les tests et vérifie les mises en page et interactions dans Chromium. |
 
 Les horaires cron sont des heures cibles : GitHub Actions peut retarder le démarrage. Le contrôle visuel après déploiement teste six formats d'écran et les interactions essentielles ; les captures et rapports sont publiés comme artefacts de workflow.
 

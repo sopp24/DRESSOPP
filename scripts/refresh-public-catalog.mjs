@@ -13,7 +13,7 @@ const PRODUCT_IMAGE_DIR = resolve(ROOT, "assets/product-images");
 const SEEDS = resolve(ROOT, "data/catalog-seeds.json");
 const PINTEREST = resolve(ROOT, "data/pinterest-pins.json");
 const BOT = "DRESSOPPBot";
-const UA = "DRESSOPPBot/1.0 (+https://sopp24.github.io/DRESSOPP/)";
+const UA = "DRESSOPPBot/1.0 (+https://sopp24.github.io/SLEEK/)";
 const TTL = 7 * 86400000;
 const MAX_SITEMAPS = 6, MAX_PAGES = 18, MAX_STORE_PRODUCTS = 20;
 const DEFAULT_BATCH_SIZE = 36, DEFAULT_PRIORITY_SLOTS = 12, PAGE_SIZE = 120;
@@ -542,7 +542,7 @@ export async function cacheProductImages(items, options = {}) {
           headers:{
             "user-agent":UA,
             "accept":"image/avif,image/webp,image/png,image/jpeg,*/*;q=0.5",
-            "referer":String(product.url || "https://sopp24.github.io/DRESSOPP/")
+            "referer":String(product.url || "https://sopp24.github.io/SLEEK/")
           },
           signal:timeoutSignal()
         });
@@ -573,7 +573,7 @@ export async function cacheProductImages(items, options = {}) {
           headers:{
             "user-agent":UA,
             "accept":"text/html,application/xhtml+xml,*/*;q=0.5",
-            "referer":"https://sopp24.github.io/DRESSOPP/"
+            "referer":"https://sopp24.github.io/SLEEK/"
           },
           signal:timeoutSignal()
         });

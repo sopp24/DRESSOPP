@@ -3,7 +3,7 @@ import { readFile, stat, mkdir, writeFile } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { chromium } from "playwright";
 
-const baseUrl = process.env.DRESSOPP_BASE_URL || "https://sopp24.github.io/DRESSOPP/";
+const baseUrl = process.env.DRESSOPP_BASE_URL || "https://sopp24.github.io/SLEEK/";
 const artifactDir = process.env.VISUAL_QA_DIR || "artifacts/visual-qa";
 const results = [];
 const pageErrors = [];
