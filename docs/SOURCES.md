@@ -75,7 +75,7 @@ Les enseignes qui bloquent les robots ou ne publient pas de données structurée
 
 ## Lancer et diagnostiquer
 
-- Lancer le workflow : [Actions → Catalogue public](https://github.com/sopp24/DRESSOPP/actions/workflows/refresh-public-catalog.yml) → **Run workflow**.
+- Lancer le workflow : [Actions → Catalogue public](https://github.com/sopp24/SLEEK/actions/workflows/refresh-public-catalog.yml) → **Run workflow**.
 - Résultats détaillés : `data/catalog-meta.json`.
 - Liste de sources : `data/merchant-directory.json`.
 - Paramètres de rotation : `data/public-sources.json`.
