@@ -12,7 +12,7 @@ Son principe : **tu découvres une pièce, tu réponds Oui, Non ou tu l'ajoutes 
 
 - Titre **SLEEK** : police *Perandory Condensed*, en rouge `#ff0000`.
 - Slogan **mode diligente.** : *Poppins Regular* (fichier déjà fourni dans `assets/fonts/`).
-- Le fichier de police Perandory Condensed n'est pas inclus dans le dépôt (licence commerciale) : dépose-le sous `assets/fonts/perandory-condensed.woff2`, puis lance `node scripts/generate-brand-assets.mjs` pour régénérer `assets/logo-*.png`. Tant qu'il est absent, une didone de secours est utilisée. Si la police est plus étroite que la police de secours, ajuste `--brand-wordmark-size` (27cqw par défaut) dans `styles.css`.
+- Le fichier de police est `assets/fonts/perandory-condensed.otf` (variantes régulière et semi-condensée à côté). Après un changement de police ou de logo, lance `node scripts/generate-brand-assets.mjs` pour régénérer `assets/logo-*.png`. Si besoin, ajuste la taille du titre avec `--brand-wordmark-size` (30cqw par défaut) dans `styles.css`.
 - Le nom technique `dressopp` est conservé pour les clés de stockage local et le user-agent du robot.
 
 ## Accès

@@ -1,5 +1,5 @@
 // Régénère les logos PNG (en-tête, icône d'application) à partir du lockup SLEEK :
-// titre en Perandory Condensed (assets/fonts/perandory-condensed.woff2), slogan en Poppins Regular.
+// titre en Perandory Condensed (assets/fonts/perandory-condensed.otf), slogan en Poppins Regular.
 import { chromium } from "playwright";
 import { pathToFileURL, fileURLToPath } from "node:url";
 import path from "node:path";
@@ -10,12 +10,12 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const asset = (file) => pathToFileURL(path.join(root, "assets", file)).href;
 const html = (width, height, background) => `<!doctype html><meta charset="utf-8"><style>
 @font-face{font-family:Poppins;font-weight:400;src:url("${asset("fonts/poppins-latin-400-normal.woff2")}") format("woff2")}
-@font-face{font-family:"Perandory Condensed";font-weight:400;src:local("Perandory Condensed"),url("${asset("fonts/perandory-condensed.woff2")}") format("woff2")}
+@font-face{font-family:"Perandory Condensed";font-weight:400;src:local("Perandory Condensed"),url("${asset("fonts/perandory-condensed.otf")}") format("opentype")}
 html,body{margin:0;background:${background}}
 .logo{width:${width}px;height:${height}px;display:flex;align-items:center;justify-content:center}
 .lock{container-type:inline-size;width:78%;display:flex;flex-direction:column;align-items:center;color:#ff0000;text-align:center;line-height:1}
-.wm{font-family:"Perandory Condensed",Didot,"Bodoni 72","Bodoni MT","Playfair Display","DejaVu Serif",Georgia,serif;font-size:var(--wm,27cqw);line-height:.82;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
-.tag{margin-top:4cqw;font-family:Poppins,sans-serif;font-size:10.5cqw;font-weight:400;white-space:nowrap}
+.wm{font-family:"Perandory Condensed",Didot,"Bodoni 72","Bodoni MT","Playfair Display","DejaVu Serif",Georgia,serif;font-size:var(--wm,30cqw);line-height:.82;letter-spacing:.12em;margin-right:-.12em;text-transform:uppercase;white-space:nowrap}
+.tag{margin-top:3cqw;font-family:Poppins,sans-serif;font-size:9cqw;font-weight:400;white-space:nowrap}
 </style><div class="logo"><div class="lock"><div class="wm">SLEEK</div><div class="tag">mode diligente.</div></div></div>`;
 
 const browser = await chromium.launch();

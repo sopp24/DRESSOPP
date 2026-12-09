@@ -4668,14 +4668,13 @@ body:not(.showcase-embed--export) .mobile-nav button .nav-count { font-size: 10p
 .footer-brand span { font-size: 10px; }
 
 /* Identité SLEEK — titre en Perandory Condensed, slogan en Poppins Regular.
-   Dépose le fichier de police dans assets/fonts/perandory-condensed.woff2 ;
-   en attendant, une didone de secours est utilisée. */
+   Police : assets/fonts/perandory-condensed.otf (didone de secours si le fichier est absent). */
 @font-face {
   font-family: "Perandory Condensed";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: local("Perandory Condensed"), local("Perandory-Condensed"), url("./assets/fonts/perandory-condensed.woff2") format("woff2");
+  src: local("Perandory Condensed"), local("Perandory-Condensed"), url("./assets/fonts/perandory-condensed.otf") format("opentype");
 }
 .brand-lockup {
   container-type: inline-size;
@@ -4691,18 +4690,19 @@ body:not(.showcase-embed--export) .mobile-nav button .nav-count { font-size: 10p
 .brand-wordmark {
   display: block;
   font-family: "Perandory Condensed", Didot, "Bodoni 72", "Bodoni MT", "Playfair Display", "DejaVu Serif", Georgia, serif;
-  font-size: var(--brand-wordmark-size, 27cqw);
+  font-size: var(--brand-wordmark-size, 30cqw);
   font-weight: 400;
   line-height: .82;
-  letter-spacing: .02em;
+  letter-spacing: .12em;
+  margin-right: -.12em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 .brand-tagline {
   display: block;
-  margin-top: 4cqw;
+  margin-top: 3cqw;
   font-family: Poppins, system-ui, sans-serif;
-  font-size: max(8px, 10.5cqw);
+  font-size: max(8px, 9cqw);
   font-weight: 400;
   letter-spacing: 0;
   white-space: nowrap;

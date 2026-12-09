@@ -1,4 +1,4 @@
-const CACHE_NAME = "dressopp-static-v30";
+const CACHE_NAME = "dressopp-static-v31";
 const CORE_FILES = [
   "./", "./index.html", "./privacy.html", "./manifest.webmanifest", "./styles.css", "./app.js", "./sopp-gate.js",
   "./modules/store.js", "./modules/engine.js", "./modules/integrations.js", "./modules/outfits.js", "./modules/visual-match.js", "./modules/community.js", "./modules/agent.js", "./modules/audience.js", "./modules/diversify.js",
@@ -6,7 +6,7 @@ const CORE_FILES = [
   "./assets/logo-horizontal.png",
   "./assets/rewind.webp", "./assets/cross.webp", "./assets/star.webp", "./assets/fav.webp", "./assets/share.webp",
   "./assets/logo-square.png",
-  "./assets/fonts/poppins-latin-400-normal.woff2", "./assets/fonts/poppins-latin-500-normal.woff2", "./assets/fonts/poppins-latin-600-normal.woff2",
+  "./assets/fonts/perandory-condensed.otf", "./assets/fonts/poppins-latin-400-normal.woff2", "./assets/fonts/poppins-latin-500-normal.woff2", "./assets/fonts/poppins-latin-600-normal.woff2",
   "./assets/fonts/poppins-latin-700-normal.woff2", "./assets/fonts/poppins-latin-800-normal.woff2"
 ];
 self.addEventListener("install", function(event) {
