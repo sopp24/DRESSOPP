@@ -81,7 +81,7 @@ test("all local files referenced by the application shell exist", function() {
 });
 
 test("the PWA refreshes its cache and preloads the app icons and first catalogue page", function() {
-  assert.ok(sw.includes('dressopp-static-v33'));
+  assert.ok(sw.includes('dressopp-static-v34'));
   for (const path of [
     "./assets/logo-horizontal.png",
     "./assets/logo-square.png",
@@ -567,7 +567,7 @@ test("la fenêtre ordinateur du board utilise un vrai viewport desktop ajusté �
   assert.ok(boardPdfScript.includes("desktopLogo.width < 120"));
   assert.ok(boardPdfScript.includes("desktopNav.bottom > desktop.viewportHeight"));
   assert.ok(boardPdfScript.includes("desktopVisualRect.width / desktop.desktopVisualRect.height < 1.35"));
-  assert.ok(sw.includes('dressopp-static-v33'));
+  assert.ok(sw.includes('dressopp-static-v34'));
 });
 
 test("la démo affiche un écran de fin après les dix articles et peut être relancée", function() {

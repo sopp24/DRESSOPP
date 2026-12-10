@@ -4707,3 +4707,24 @@ body:not(.showcase-embed--export) .mobile-nav button .nav-count { font-size: 10p
   letter-spacing: 0;
   white-space: nowrap;
 }
+
+/* Pastille de compteur : le chiffre reste blanc, même sur l'onglet actif (le texte des onglets actifs passe en rouge). */
+.mobile-nav button.is-active .nav-count,
+.nav-link.is-active .nav-count { color: #fff; background: #e00000; }
+body:not(.showcase-embed--export) .mobile-nav button .nav-count { margin-right: -28px; }
+
+/* Panneau de filtres sur grand écran : assez large pour ne plus tronquer les listes déroulantes. */
+@media (min-width: 1000px) {
+  .discovery-app-controls .discovery-filter-menu .filter-bar {
+    width: min(1000px, calc(100vw - 56px));
+    grid-template-columns: .9fr .9fr 1.5fr .9fr 1.5fr;
+  }
+}
+@media (min-width: 641px) and (max-width: 999px) {
+  .discovery-app-controls .discovery-filter-menu .filter-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .discovery-filter-menu .filter-bar .field:has(#season-filter),
+  .discovery-filter-menu .filter-bar .field:has(#price-filter),
+  .discovery-filter-menu .filter-bar .field:has(#preset-filter) { grid-column: 1 / -1; }
+}
