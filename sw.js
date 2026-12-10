@@ -1,4 +1,4 @@
-const CACHE_NAME = "dressopp-static-v33";
+const CACHE_NAME = "dressopp-static-v34";
 const CORE_FILES = [
   "./", "./index.html", "./privacy.html", "./manifest.webmanifest", "./styles.css", "./app.js", "./sopp-gate.js",
   "./modules/store.js", "./modules/engine.js", "./modules/integrations.js", "./modules/outfits.js", "./modules/visual-match.js", "./modules/community.js", "./modules/agent.js", "./modules/audience.js", "./modules/diversify.js",
